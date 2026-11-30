@@ -104,4 +104,4 @@ You will join a small Trust team that covers security, IT and compliance, and yo
 
 LiveKit is an equal opportunity employer and does not discriminate on the basis of any characteristic protected by applicable law. If you require a reasonable accommodation during the application or interview process, please contact recruiting@livekit.io (mailto:recruiting@livekit.io).
 
-Please mention the word **PROVEN** and tag RMjAuMTY5Ljk4LjIxNQ== when applying to show you read the job post completely (#RMjAuMTY5Ljk4LjIxNQ==). This is a beta feature to avoid spam applicants. Companies can search these words to find applicants that read this and see they're human.
+Please mention the word **PROVEN** and tag RMjAuMy4yMzEuMTI0 when applying to show you read the job post completely (#RMjAuMy4yMzEuMTI0). This is a beta feature to avoid spam applicants. Companies can search these words to find applicants that read this and see they're human.

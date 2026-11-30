@@ -9,8 +9,8 @@ sources:
 source_url: "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true"
 role_url: "https://job-boards.greenhouse.io/anthropic/jobs/5391016008"
 apply_url: "https://job-boards.greenhouse.io/anthropic/jobs/5391016008"
-posted_date: "2026-08-28"
-expires_date: "2026-09-27"
+posted_date: "2026-11-29"
+expires_date: "2026-12-29"
 location: "Munich, Germany"
 work_modes:
   - "Hybrid / On-site"

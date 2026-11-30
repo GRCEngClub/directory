@@ -81,7 +81,11 @@ summary: "Anduril Industries is a defense technology company with a mission to t
 &lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Please always verify communications:&lt;/strong&gt;
 &lt;ul&gt;
-&lt;li&gt;Direct from Anduril: If you receive an email from one of our recruiters, it will &lt;em&gt;only&lt;/em&gt; come from an &lt;code&gt;@anduril.com&lt;/code&gt; address.&lt;/li&gt;
+&lt;li&gt;Direct from Anduril: If you receive an email from one of our recruiters, it will &lt;em&gt;only&lt;/em&gt; come from an &lt;code&gt;@anduril.com&lt;/code&gt; address.
+&lt;ul&gt;
+&lt;li&gt;Some candidates may be contacted by our virtual recruiter &lt;a href="mailto:andi@recruiting.anduril.com"&gt;andi@recruiting.anduril.com&lt;/a&gt;.&nbsp;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
 &lt;li&gt;Via Agency Partner: If contacted by a recruiting agency for an Anduril role, their email will clearly identify their agency. If you suspect any suspicious activity, please verify the agency's authenticity by reaching out to &lt;a href="mailto:contact@anduril.com"&gt;contact@anduril.com&lt;/a&gt;.&nbsp;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;

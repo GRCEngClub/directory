@@ -125,4 +125,4 @@ If you're applying for a role at Coder and have questions about how we use AI in
 
 We are committed to providing equal employment opportunities to qualified applicants and do not discriminate on the basis of race, color, ancestry, religion, sex, pregnancy, gender, gender identity, gender expression, sexual orientation, national origin, age, marital status, genetic information, disability, protected veteran status or any other characteristic protected by federal, state, or local laws.
 
-Please mention the word **TRANSPARENT** and tag RMjAuMTY5Ljk4LjIxNQ== when applying to show you read the job post completely (#RMjAuMTY5Ljk4LjIxNQ==). This is a beta feature to avoid spam applicants. Companies can search these words to find applicants that read this and see they're human.
+Please mention the word **TRANSPARENT** and tag RMjAuMy4yMzEuMTI0 when applying to show you read the job post completely (#RMjAuMy4yMzEuMTI0). This is a beta feature to avoid spam applicants. Companies can search these words to find applicants that read this and see they're human.
