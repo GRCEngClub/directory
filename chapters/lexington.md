@@ -14,4 +14,7 @@ leads:
   - name: Nick Oswalt
     role: Vice President
     linkedin: https://www.linkedin.com/in/nick-oswalt/
+  - name: Rebecah Miller
+    role: Secretary
+    linkedin: https://www.linkedin.com/in/rebecahmiller/
 ---
