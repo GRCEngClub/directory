@@ -79,7 +79,7 @@
 
   <div class="card-actions">
     {% for social in socials %}
-      {% if (social.key == "linkedin" and engineer.data.linkedin) or (social.key == "github" and not engineer.data.linkedin) %}
+      {% if (social.key == "linkedin" and engineer.data.linkedin) or (social.key == "github" and not engineer.data.linkedin) or (social.key == "portfolio" and engineer.data.portfolio) or (social.key == "website" and engineer.data.website and not engineer.data.portfolio) %}
       <a href="{{ social | socialUrl(engineer.data[social.key]) }}" class="card-contact" target="_blank" rel="noopener">
         <span class="card-contact-icon" aria-hidden="true">{{ social.icon | safe }}</span>
         <span>{{ social.label }}</span>

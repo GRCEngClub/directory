@@ -1126,6 +1126,7 @@ html:not(.js) .show-more {
 /* Single contact action per row */
 .card-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   margin-top: auto;
