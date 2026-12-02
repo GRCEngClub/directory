@@ -9,8 +9,8 @@ sources:
 source_url: "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true"
 role_url: "https://job-boards.greenhouse.io/anthropic/jobs/5471721008"
 apply_url: "https://job-boards.greenhouse.io/anthropic/jobs/5471721008"
-posted_date: "2026-11-04"
-expires_date: "2026-12-04"
+posted_date: "2026-12-01"
+expires_date: "2026-12-31"
 location: "Paris, France"
 work_modes:
   - "Hybrid / On-site"

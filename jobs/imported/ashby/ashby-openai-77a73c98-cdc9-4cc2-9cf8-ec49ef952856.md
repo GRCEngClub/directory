@@ -42,6 +42,8 @@ You’ll also help shape what OpenAI builds next. When you identify a gap betwee
 
 This role is based in Tokyo. We use a hybrid work model of 3 days in the office per week. We offer relocation assistance. Travel up to 50% is required.
 
+To succeed in this position you must be bilingual—fluent in both Japanese and English (spoken and written). Please note that your resume must be submitted in English, and the interview process will include conversations in both languages.
+
 In this role you will:
 
 - Partner with customer security leaders and OpenAI’s Go-to-Market team to scope engagements, establish responsibilities, and define measurable success criteria.

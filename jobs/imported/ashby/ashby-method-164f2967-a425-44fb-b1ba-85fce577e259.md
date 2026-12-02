@@ -1,16 +1,16 @@
 ---
 title: "Forward Deployed Engineer"
 company: "Method"
-slug: "ashby-method-5a24316b-24c8-4595-b889-a1650b54af8e"
+slug: "ashby-method-164f2967-a425-44fb-b1ba-85fce577e259"
 status: "published"
 source: "Ashby"
 sources:
   - "Ashby"
 source_url: "https://api.ashbyhq.com/posting-api/job-board/Method?includeCompensation=true"
-role_url: "https://jobs.ashbyhq.com/method/5a24316b-24c8-4595-b889-a1650b54af8e"
-apply_url: "https://jobs.ashbyhq.com/method/5a24316b-24c8-4595-b889-a1650b54af8e/application"
-posted_date: "2026-10-22"
-expires_date: "2026-11-21"
+role_url: "https://jobs.ashbyhq.com/method/164f2967-a425-44fb-b1ba-85fce577e259"
+apply_url: "https://jobs.ashbyhq.com/method/164f2967-a425-44fb-b1ba-85fce577e259/application"
+posted_date: "2026-12-02"
+expires_date: "2027-01-01"
 location: "New York, NY"
 work_modes:
   - "Remote"

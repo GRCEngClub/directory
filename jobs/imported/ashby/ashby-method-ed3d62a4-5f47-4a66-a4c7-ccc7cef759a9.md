@@ -1,16 +1,16 @@
 ---
 title: "Forward Deployed Product Manager"
 company: "Method"
-slug: "ashby-method-5343c88c-388c-4188-bcac-3e550c02c04e"
+slug: "ashby-method-ed3d62a4-5f47-4a66-a4c7-ccc7cef759a9"
 status: "published"
 source: "Ashby"
 sources:
   - "Ashby"
 source_url: "https://api.ashbyhq.com/posting-api/job-board/Method?includeCompensation=true"
-role_url: "https://jobs.ashbyhq.com/method/5343c88c-388c-4188-bcac-3e550c02c04e"
-apply_url: "https://jobs.ashbyhq.com/method/5343c88c-388c-4188-bcac-3e550c02c04e/application"
-posted_date: "2026-11-02"
-expires_date: "2026-12-02"
+role_url: "https://jobs.ashbyhq.com/method/ed3d62a4-5f47-4a66-a4c7-ccc7cef759a9"
+apply_url: "https://jobs.ashbyhq.com/method/ed3d62a4-5f47-4a66-a4c7-ccc7cef759a9/application"
+posted_date: "2026-12-02"
+expires_date: "2027-01-01"
 location: "New York, NY"
 work_modes:
   - "Remote"

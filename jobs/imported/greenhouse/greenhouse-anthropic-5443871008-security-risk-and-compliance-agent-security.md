@@ -9,8 +9,8 @@ sources:
 source_url: "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true"
 role_url: "https://job-boards.greenhouse.io/anthropic/jobs/5443871008"
 apply_url: "https://job-boards.greenhouse.io/anthropic/jobs/5443871008"
-posted_date: "2026-10-05"
-expires_date: "2026-11-04"
+posted_date: "2026-12-01"
+expires_date: "2026-12-31"
 location: "San Francisco, CA | New York City, NY"
 work_modes:
   - "Hybrid / On-site"
