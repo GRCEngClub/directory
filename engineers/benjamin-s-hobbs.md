@@ -68,16 +68,15 @@ available_for:
   - "freelance"
   - "collaboration"
 projects:
-  - name: "GRC Engineering Portfolio"
+-- name: "GRC Engineering Portfolio"
     url: "https://github.com/benjamin-s-hobbs/GRCEportfolio"
     description: "Built a secure CI/CD pipeline to automate real-time audit-grade evidence gathering, reducing audit prep time by up to 85%.  Created secure Cloud IaC using Terraform. Configured artifact signing using Cosign. Automated Security Gates via GitHub Actions (grc-gate workflow) utilizing OPA, Rego, and Conftest. Configured machine-readable documentation via OSCAL."
-  - name: "Azure-based CI/CD GRC-Engineered pipeline for evidence"
+-- name: "Azure-based CI/CD GRC-Engineered pipeline for evidence"
     url: "https://github.com/benjamin-s-hobbs/cgeaz"
-    description: "Built a secure CI/CD pipeline (in Microsoft Azure) to automate real-time audit-grade evidence gathering, reducing audit prep time significantly.  Using Terraform for IaC, artifact signing using Cosign, and Automated Security Gates via GitHub Actions, I created a searchable (KQL), immutable evidence-vault to preserve chain-of-custody-grade evidence. By leveraging Azure's native Entra ID IAM capability to create a separate governance layer in the engineering stack utilizing OPA, Rego, and Conftest. This is also the first project in which I built a narrative AI layer grounded in existing reports for executive summary reporting.
-  - name: "GCP-based CI/CD GRC-Engineered evidence pipeline"
-    url: "https://github.com/benjamin-s-hobbs/cgeaz"
-    description: "Built a secure CI/CD pipeline (in Google Cloud) Using Terraform for IaC, artifact signing using Cosign (for cyrptographic integrity), and Automated Security Gates via GitHub Actions, I created a secure CI/CD pipeline that protects production with automated security gates and ensures relevant events are stored in a immutable evidence-vault to preserve chain-of-custody-grade evidence. I also built a narrative AI layer (using Vertex AI) grounded in existing reports for executive summary reporting.
---
+    description: "Built a secure CI/CD pipeline (in Microsoft Azure) to automate real-time audit-grade evidence gathering, reducing audit prep time significantly.  Using Terraform for IaC, artifact signing using Cosign, and Automated Security Gates via GitHub Actions, I created a searchable (KQL), immutable evidence-vault to preserve chain-of-custody-grade evidence. By leveraging Azure's native Entra ID IAM capability to create a separate governance layer in the engineering stack utilizing OPA, Rego, and Conftest. This is also the first project in which I built a narrative AI layer grounded in existing reports for executive summary reporting."
+-- name: "GCP-based CI/CD GRC-Engineered evidence pipeline"
+    url: "https://github.com/benjamin-s-hobbs/cgegcp"
+    description: "Built a secure CI/CD pipeline (in Google Cloud) Using Terraform for IaC, artifact signing using Cosign (for cryptographic integrity), and Automated Security Gates via GitHub Actions, I created a secure CI/CD pipeline that protects production with automated security gates and ensures relevant events are stored in an immutable evidence-vault to preserve chain-of-custody-grade evidence. I also built a narrative AI layer (using Vertex AI) grounded in existing reports for executive summary reporting."
 
 ## About Me
 
