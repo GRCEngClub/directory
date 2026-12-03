@@ -17,4 +17,7 @@ leads:
   - name: Rebecah Miller
     role: Secretary
     linkedin: https://www.linkedin.com/in/rebecahmiller/
+  - name: Jim Czerwonka
+    role: Treasurer
+    linkedin: https://www.linkedin.com/in/jim-czerwonka-92a16a6/
 ---
