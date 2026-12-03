@@ -77,3 +77,139 @@ test("Reed discovery reads SSR results and preserves board attribution", () => {
   assert.deepEqual(job.work_modes, ["Hybrid / On-site"]);
   assert.ok(job.frameworks.includes("ISO 27001"));
 });
+
+test("looksRelevant accepts ISSO and ISSM titles", () => {
+  const body = "Information System Security Officer in Herndon, VA. Maintain RMF packages, NIST 800-53 controls, and authorization evidence.";
+  assert.equal(looksRelevant("Senior ISSO", body), true);
+  assert.equal(looksRelevant("Senior Information Systems Security Officer - ISSO", body), true);
+  assert.equal(looksRelevant("Information System Security Manager (ISSM)", body), true);
+});
+
+test("looksRelevant rejects titles that only resemble ISSO", () => {
+  assert.equal(
+    looksRelevant(
+      "Software Engineer",
+      "Partner with the ISSO on the RMF package, NIST 800-53 controls, and audit evidence."
+    ),
+    false
+  );
+  assert.equal(looksRelevant("Sales ISSO", "Sell RMF and FedRAMP advisory services."), false);
+});
+
+test("looksRelevant accepts AI governance titles and rejects nearby false positives", () => {
+  const body = "Advise customers on AI governance programs, risk assessments, and compliance with the NIST AI RMF.";
+  assert.equal(looksRelevant("AI Governance Advisor", body), true);
+  assert.equal(looksRelevant("Responsible AI Lead", "Own the responsible AI program, governance reviews, and compliance policy."), true);
+  assert.equal(looksRelevant("Data Governance Analyst", body), false);
+  assert.equal(looksRelevant("AI Governance Sales Lead", body), false);
+});
+
+test("looksRelevant keeps GRC pre-sales and still blocks generic sales", () => {
+  const body = "Run security questionnaires for SOC 2 and ISO 27001, collect audit evidence, and explain the control program.";
+  assert.equal(looksRelevant("GRC Pre-Sales Consultant / Solutions Engineer", body), true);
+  assert.equal(looksRelevant("Pre-Sales, Security Compliance", body), true);
+  assert.equal(looksRelevant("GRC Sales Manager", body), false);
+  assert.equal(looksRelevant("Enterprise Sales Executive", body), false);
+  assert.equal(looksRelevant("Solutions Engineer (Upmarket, Pre-Sales)", body), false);
+});
+
+test("looksRelevant accepts forward deployed titles only with an assurance term", () => {
+  const body = "Embed with customers to automate GRC evidence, SOC 2 controls, ISO 27001 audits, and Python compliance workflows.";
+  assert.equal(looksRelevant("Forward Deployed Engineer", body), false);
+  assert.equal(looksRelevant("Senior Forward Deployed Software Engineer", body), false);
+  assert.equal(looksRelevant("Forward Deployed Compliance Engineer", body), true);
+  assert.equal(looksRelevant("Forward Deployed Engineer, Security Assurance", body), true);
+});
+
+test("looksRelevant treats RMF, FedRAMP, and series 2210 as federal signals", () => {
+  assert.equal(
+    looksRelevant(
+      "RMF Cybersecurity Analyst",
+      "Prepare NIST 800-53 control assessments, authorization packages, and audit evidence."
+    ),
+    true
+  );
+  assert.equal(
+    looksRelevant(
+      "FedRAMP Program Manager",
+      "Lead the FedRAMP authorization program, NIST 800-53 controls, and audit evidence."
+    ),
+    true
+  );
+  assert.equal(
+    looksRelevant(
+      "IT Specialist (INFOSEC)",
+      "Series 2210. Implement the NIST RMF and FedRAMP baselines, maintain 800-53 assessments, and collect authorization evidence."
+    ),
+    true
+  );
+  assert.equal(
+    looksRelevant(
+      "IT Specialist (SYSADMIN)",
+      "Series 2210. Patch servers, manage Active Directory, and rotate credentials."
+    ),
+    false
+  );
+  assert.equal(
+    looksRelevant(
+      "Logistics Specialist GS-2210",
+      "Warehouse inventory, shipping, and property records."
+    ),
+    false
+  );
+});
+
+test("looksRelevant does not treat international as an internship", () => {
+  const body = "Lead FedRAMP authorization for the GRC platform, including NIST 800-53 controls, audit evidence, and risk assessments.";
+  assert.equal(
+    looksRelevant("Sr. Strategic Initiatives Manager, International Expansion & FedRAMP", body),
+    true
+  );
+  assert.equal(looksRelevant("GRC Engineering Intern", body), false);
+});
+
+test("looksRelevant rejects non-security compliance titles", () => {
+  const body = "Own the compliance program, control testing, audit evidence, and policy reviews.";
+  assert.equal(looksRelevant("Trade Compliance Manager", body), false);
+  assert.equal(looksRelevant("GxP Compliance Specialist", body), false);
+  assert.equal(looksRelevant("Export Compliance Specialist", body), false);
+  assert.equal(looksRelevant("Compliance Specialist", body), true);
+});
+
+test("catalog includes employer ATS boards and skips forward-deployed-heavy boards", () => {
+  ["gitlab", "onetrust", "securityscorecard", "okta", "twosixtechnologies", "hyperproof", "thoropass", "logicgate", "diligent", "appomni"].forEach(function(token) {
+    assert.equal(greenhouseBoards.includes(token), true, token);
+  });
+  ["Vanta", "drata", "secureframe", "regscale", "optro", "Credo.AI"].forEach(function(token) {
+    assert.equal(ashbyBoards.includes(token), true, token);
+  });
+  assert.equal(ashbyBoards.includes("vanta"), false);
+  assert.equal(ashbyBoards.includes("credo.ai"), false);
+  ["databricks", "scaleai", "datadog"].forEach(function(token) {
+    assert.equal(greenhouseBoards.includes(token), false, token);
+    assert.equal(ashbyBoards.includes(token), false, token);
+    assert.equal(leverBoards.includes(token), false, token);
+  });
+});
+
+test("catalog no longer includes stale 404 ATS boards", () => {
+  const { ripplingBoards } = require("../scripts/job-board-sources");
+  const stale = [
+    "appliedintuition",
+    "cerebrassystems",
+    "insightassurance",
+    "xai",
+    "zerofox",
+    "gearset",
+    "mistral",
+    "secureframe",
+    "agencycyber",
+    "brevian-careers"
+  ];
+  stale.forEach(function(token) {
+    assert.equal(greenhouseBoards.includes(token), false, "greenhouse " + token);
+    assert.equal(workableBoards.includes(token), false, "workable " + token);
+    assert.equal(leverBoards.includes(token), false, "lever " + token);
+    assert.equal(ripplingBoards.includes(token), false, "rippling " + token);
+  });
+});

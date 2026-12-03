@@ -59,7 +59,7 @@
   <div class="job-card-posted-cell">
     <span class="job-card-cell-label">Listed</span>
     <strong>{% if job.data.posted_date %}{{ job.data.posted_date | readableDate }}{% else %}Not listed{% endif %}</strong>
-    {% if job.data.sources and job.data.sources.length %}<span class="job-card-source">via {{ job.data.sources[0] }}</span>{% endif %}
+    {% if job.data.source == "Himalayas" %}<span class="job-card-source">via <a href="{{ job.data.source_url or 'https://himalayas.app' }}" target="_blank" rel="noopener">Himalayas</a></span>{% elif job.data.sources and job.data.sources.length %}<span class="job-card-source">via {{ job.data.sources[0] }}</span>{% endif %}
   </div>
 
   <div class="card-actions job-card-actions">
