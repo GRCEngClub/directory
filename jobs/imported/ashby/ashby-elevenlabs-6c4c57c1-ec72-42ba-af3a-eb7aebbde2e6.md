@@ -17,6 +17,7 @@ work_modes:
 job_types:
   - "Full-time"
 specializations:
+  - "Privacy"
   - "Security Operations"
   - "Forward Deployed Engineering"
 frameworks: []
@@ -75,4 +76,4 @@ What you will do:
 
 #LI-remote
 
-We are an equal opportunity employer and do not discriminate on the basis of race, religion, national origin, gender, sexual orientation, age, veteran status, disability or other legally protected statuses.
+We are an equal opportunity employer and do not discriminate on the basis of race, religion, national origin, gender, sexual orientation, age, veteran status, disability or other legally protected statuses. To find out how we use and protect your personal data during the hiring process, please see our Candidate Privacy Notice (https://elevenlabs.io/assets/pdf/candidate-privacy-notice.pdf).

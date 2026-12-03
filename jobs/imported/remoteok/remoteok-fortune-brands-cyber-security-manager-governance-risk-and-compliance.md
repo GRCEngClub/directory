@@ -197,4 +197,4 @@ Important Notice: Protect Yourself from Fraudulent Job Postings
 
 To protect yourself from fraudulent job postings or recruitment scams, please note that Fortune Brands job postings are exclusively hosted on our website at fbin.com/careers (https://fbin.com/careers) via our SmartRecruiters platform. Fortune Brands will never request banking information or sensitive personal details until an offer of employment has been accepted and the onboarding process begins.
 
-Please mention the word **GLITZ** and tag RNDAuMTI0LjIzNC43Ng== when applying to show you read the job post completely (#RNDAuMTI0LjIzNC43Ng==). This is a beta feature to avoid spam applicants. Companies can search these words to find applicants that read this and see they're human.
+Please mention the word **GLITZ** and tag RMTcyLjIwMy4xOTguMTQ1 when applying to show you read the job post completely (#RMTcyLjIwMy4xOTguMTQ1). This is a beta feature to avoid spam applicants. Companies can search these words to find applicants that read this and see they're human.

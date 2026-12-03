@@ -46,7 +46,7 @@ What you’ll do:
 
 - Own day-to-day security compliance operations, including drafting and maintaining security policies and procedures, access control governance and periodic user access reviews, the annual HIPAA Security Risk Assessment, security awareness training, and ongoing control monitoring.
 
-- Serve as the security “Design Authority”: setting the governance standards that engineering’s security team builds to.
+- Program design security: Setting the governance standards that engineering’s security team builds to.
 
 - Partner as a peer with engineering leadership to ensure that technical roadmaps align with the enterprise security strategy.
 

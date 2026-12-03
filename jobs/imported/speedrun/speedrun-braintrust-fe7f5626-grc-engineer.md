@@ -76,6 +76,8 @@ Benefits include
 
 - Daily lunch, snacks, and beverages
 
+- Commuter benefits
+
 - Flexible time off
 
 - Competitive salary and equity
