@@ -10,6 +10,7 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f2f1">
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDesc }}">
+  {% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <link rel="canonical" href="{{ pageUrl }}">
   <meta property="og:type" content="{{ "profile" if isEngineerProfile else "website" }}">
   <meta property="og:site_name" content="GRC Engineer Directory">

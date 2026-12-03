@@ -1,6 +1,6 @@
 const fs = require("fs/promises");
 const path = require("path");
-const { greenhouseBoards: catalogGreenhouseBoards, ashbyBoards: catalogAshbyBoards, workableBoards: catalogWorkableBoards, leverBoards: catalogLeverBoards, ripplingBoards: catalogRipplingBoards } = require("./job-board-sources");
+const { greenhouseBoards: catalogGreenhouseBoards, ashbyBoards: catalogAshbyBoards, workableBoards: catalogWorkableBoards, leverBoards: catalogLeverBoards, ripplingBoards: catalogRipplingBoards, boardCompanyNames } = require("./job-board-sources");
 
 const ROOT = process.cwd();
 const IMPORT_ROOT = path.join(ROOT, "jobs", "imported");
@@ -207,6 +207,90 @@ function includesAny(text, terms) {
   return terms.some((term) => normalized.includes(term));
 }
 
+const BLOCKED_TITLE_TERMS = [
+  "marketing", "social media", "payroll", "clinical",
+  "biology", "nutrition", "civil", "commercial",
+  "account executive", "customer success", "deal desk", "sales",
+  "content", "psychologist", "scientist", "intern",
+  "recruiter", "talent", "legal counsel"
+];
+
+const NON_SECURITY_COMPLIANCE_TITLE_TERMS = [
+  "trade compliance",
+  "export compliance",
+  "import compliance",
+  "customs compliance",
+  "good manufacturing practice",
+  "good clinical practice",
+  "good laboratory practice",
+  "gmp compliance",
+  "glp compliance"
+];
+
+// "pre-sales" contains "sales", but a GRC pre-sales title is still a GRC role.
+// Strip that token before the block list so generic sales titles stay blocked.
+function titleWithoutPresales(title) {
+  return String(title || "").toLowerCase().replace(/\bpre[\s-]?sales\b/g, " ");
+}
+
+function titleIsBlocked(title) {
+  const titleText = titleWithoutPresales(title);
+  return BLOCKED_TITLE_TERMS.some(function(term) {
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp("\\b" + escaped + "\\b", "i").test(titleText);
+  });
+}
+
+function titleIsNonSecurityCompliance(title) {
+  const titleText = String(title || "").toLowerCase();
+  if (/\bgxp\b/.test(titleText)) return true;
+  return includesAny(titleText, NON_SECURITY_COMPLIANCE_TITLE_TERMS);
+}
+
+// Forward-deployed titles match almost every defense and AI board. Keep one
+// only when the title itself also names GRC, compliance, or security assurance.
+function titleIsUnqualifiedForwardDeployed(title) {
+  const titleText = String(title || "").toLowerCase();
+  if (!/\bforward[\s-]+deployed\b/.test(titleText)) return false;
+  return !(/\bgrc\b/.test(titleText)
+    || /\bcompliance\b/.test(titleText)
+    || /\bsecurity[\s-]assurance\b/.test(titleText));
+}
+
+function titleHasIssoOrIssm(titleText) {
+  return /\b(?:isso|issm)\b/.test(titleText)
+    || includesAny(titleText, [
+      "information system security officer",
+      "information system security manager",
+      "information systems security officer",
+      "information systems security manager"
+    ]);
+}
+
+function titleHasStrongGrcSignal(titleText) {
+  return titleHasIssoOrIssm(titleText)
+    || includesAny(titleText, ["ai governance", "responsible ai", "model governance"]);
+}
+
+// Series 2210 is the federal IT family. Accept it only when the title is an
+// IT or cyber role and the posting also carries an assurance term.
+function relevantFederal2210(title, text) {
+  const full = [title, text].join(" ").toLowerCase();
+  if (!/\b2210\b/.test(full)) return false;
+  const titleText = String(title || "").toLowerCase();
+  if (!/\b(?:it specialist|information technology|cybersecurity|cyber security|infosec|information system)\b/.test(titleText)) {
+    return false;
+  }
+  const hits = ["fedramp", "rmf", "isso", "issm", "grc", "800-53", "cmmc", "authorization", "nist"]
+    .filter(function(term) { return full.includes(term); });
+  return hits.length >= 2;
+}
+
+function boardCompanyName(token) {
+  if (boardCompanyNames && boardCompanyNames[token]) return boardCompanyNames[token];
+  return titleCaseFromSlug(token);
+}
+
 function countMatches(text, terms) {
   const normalized = String(text || "").toLowerCase();
   return terms.reduce((count, term) => count + (normalized.includes(term) ? 1 : 0), 0);
@@ -215,13 +299,10 @@ function countMatches(text, terms) {
 function looksRelevant(title, text) {
   const titleText = String(title || "").toLowerCase();
   const fullText = [titleText, String(text || "").toLowerCase()].join(" ");
-  const blockedTitleTerms = [
-    "marketing", "social media", "payroll", "clinical",
-    "biology", "nutrition", "civil", "commercial",
-    "account executive", "customer success", "deal desk", "sales",
-    "content", "psychologist", "scientist", "intern",
-    "recruiter", "talent", "legal counsel"
-  ];
+  if (titleIsBlocked(titleText)) return false;
+  if (titleIsNonSecurityCompliance(titleText)) return false;
+  if (titleIsUnqualifiedForwardDeployed(titleText)) return false;
+  if (relevantFederal2210(titleText, fullText)) return true;
   const directRolelessSignals = [
     "grc",
     "governance, risk & compliance",
@@ -247,7 +328,16 @@ function looksRelevant(title, text) {
     "grc platforms",
     "grc system",
     "grc systems",
-    "grc automation"
+    "grc automation",
+    "ai governance",
+    "responsible ai",
+    "model governance",
+    "security assurance",
+    "information system security officer",
+    "information system security manager",
+    "information systems security officer",
+    "information systems security manager",
+    "cmmc"
   ];
   const directTechnicalSignals = [
     "compliance engineer",
@@ -274,9 +364,7 @@ function looksRelevant(title, text) {
     "fedramp cloud security",
     "rmf cybersecurity analyst",
     "controls monitoring analyst",
-    "it governance analyst",
-    "forward deployed engineer",
-    "forward deployed"
+    "it governance analyst"
   ];
   const adjacentSecuritySignals = [
     "security risk",
@@ -297,7 +385,7 @@ function looksRelevant(title, text) {
     "privacy compliance",
     "privacy engineering",
     "fedramp program",
-    "forward deployed"
+    "infosec"
   ];
   const grcContextTerms = [
     "grc", "governance", "risk", "compliance", "control",
@@ -315,7 +403,8 @@ function looksRelevant(title, text) {
     "automation", "control automation", "compliance as code",
     "drata", "vanta", "viso trust", "oscal", "python",
     "powershell", "snowflake", "databricks", "api",
-    "forward deployed"
+    "isso", "issm", "infosec", "information system security",
+    "ai governance", "responsible ai"
   ];
   const frameworkTerms = [
     "fedramp", "soc 2", "soc2", "iso 27001", "iso27001",
@@ -328,15 +417,15 @@ function looksRelevant(title, text) {
     "python", "powershell", "snowflake", "databricks", "oscal"
   ];
 
-  if (includesAny(titleText, blockedTitleTerms)) return false;
-
-  const hasDirectRolelessSignal = includesAny(titleText, directRolelessSignals);
+  const hasDirectRolelessSignal = includesAny(titleText, directRolelessSignals) || titleHasIssoOrIssm(titleText);
   const hasDirectTechnicalSignal = includesAny(titleText, directTechnicalSignals);
-  const hasAdjacentSecuritySignal = includesAny(titleText, adjacentSecuritySignals);
+  const hasAdjacentSecuritySignal = includesAny(titleText, adjacentSecuritySignals) || /\b2210\b/.test(titleText);
 
   if (!hasDirectRolelessSignal && !hasDirectTechnicalSignal && !hasAdjacentSecuritySignal) return false;
 
   const grcSignals = countMatches(fullText, grcContextTerms);
+  if (titleHasStrongGrcSignal(titleText)) return grcSignals >= 1;
+
   const frameworkSignals = countMatches(fullText, frameworkTerms);
   const automationSignals = countMatches(fullText, automationTerms);
 
@@ -352,15 +441,11 @@ function looksRelevant(title, text) {
 }
 
 function titleMayBeRelevant(title) {
+  if (titleIsBlocked(title)) return false;
+  if (titleIsNonSecurityCompliance(title)) return false;
+  if (titleIsUnqualifiedForwardDeployed(title)) return false;
   const t = String(title || "").toLowerCase();
-  const blockedTitleTerms = [
-    "marketing", "social media", "payroll", "clinical",
-    "biology", "nutrition", "civil", "commercial",
-    "account executive", "customer success", "deal desk", "sales",
-    "content", "psychologist", "scientist", "intern",
-    "recruiter", "talent", "legal counsel"
-  ];
-  if (includesAny(t, blockedTitleTerms)) return false;
+  if (titleHasIssoOrIssm(t) || /\b2210\b/.test(t) || /\binfosec\b/.test(t)) return true;
   const signals = [
     "grc", "governance", "compliance", "fedramp", "rmf",
     "risk management", "risk & compliance", "risk and compliance",
@@ -375,7 +460,8 @@ function titleMayBeRelevant(title) {
     "it risk", "privacy compliance", "privacy engineering",
     "assessor", "cmmc", "audit", "vendor risk", "third-party risk",
     "security assurance", "nist", "soc 2", "soc2", "iso 27001", "hipaa",
-    "forward deployed", "forward deployed engineer"
+    "ai governance", "responsible ai", "model governance",
+    "information system security"
   ];
   return includesAny(t, signals);
 }
@@ -455,22 +541,54 @@ function serializeJob(job) {
     yamlList("frameworks", job.frameworks),
     yamlList("languages", job.languages),
     "compensation: " + yamlString(job.compensation || ""),
-    "summary: " + yamlString(job.summary || ""),
+    "summary: " + yamlString(job.summary || "")
+  ];
+  if (job.job_posting_schema === false) frontmatter.push("job_posting_schema: false");
+  if (job.noindex) frontmatter.push("noindex: true");
+  frontmatter.push(
     "---",
     "",
     escapeTemplateSyntax(job.body || "No description was provided by the upstream source.")
-  ];
+  );
 
   return frontmatter.join("\n") + "\n";
 }
 
 async function fetchJson(url, headers) {
-  const response = await fetch(url, {
-    headers: Object.assign({ "User-Agent": USER_AGENT }, headers || {})
-  });
+  return fetchJsonStatus(url, headers);
+}
+
+// Throws on network errors and non-OK HTTP, after one 429 retry. Callers that
+// must fail soft catch this and log a warning instead of aborting the import.
+async function fetchJsonStatus(url, headers) {
+  async function once() {
+    let response;
+    try {
+      response = await fetch(url, {
+        headers: Object.assign({
+          "User-Agent": USER_AGENT,
+          "Accept": "application/json"
+        }, headers || {})
+      });
+    } catch (error) {
+      throw new Error("Network error for " + url + ": " + (error.message || error));
+    }
+    return response;
+  }
+
+  let response = await once();
+  if (response.status === 429) {
+    const retryAfter = Number(response.headers && response.headers.get && response.headers.get("retry-after"));
+    const delayMs = Number.isFinite(retryAfter) && retryAfter > 0
+      ? Math.min(retryAfter * 1000, 20000)
+      : 2000;
+    console.warn("[retry] 429 for " + url + "; waiting " + delayMs + "ms");
+    await sleep(delayMs);
+    response = await once();
+  }
 
   if (!response.ok) {
-    throw new Error("Request failed: " + response.status + " " + response.statusText + " for " + url);
+    throw new Error("Request failed: " + response.status + " " + (response.statusText || "") + " for " + url);
   }
 
   return response.json();
@@ -595,7 +713,7 @@ function normalizeGreenhouseJob(boardToken, job) {
 
   return buildNormalizedJob({
     title: job.title,
-    company: titleCaseFromSlug(boardToken),
+    company: boardCompanyName(boardToken),
     slug,
     source: "Greenhouse",
     sources: ["Greenhouse"],
@@ -627,7 +745,7 @@ function normalizeAshbyJob(boardName, job) {
 
   return buildNormalizedJob({
     title: job.title || job.jobTitle,
-    company: titleCaseFromSlug(boardName),
+    company: boardCompanyName(boardName),
     slug,
     source: "Ashby",
     sources: ["Ashby"],
@@ -720,6 +838,7 @@ function speedrunLooksRelevant(title, text) {
     "regulatory affairs", "kyc", "aml", "anti-money laundering"
   ];
   if (includesAny(titleText, nonGrcTitleTerms)) return false;
+  if (titleIsNonSecurityCompliance(titleText)) return false;
   if (!looksRelevant(title, text)) return false;
 
   const technicalTitleSignals = [
@@ -1323,6 +1442,321 @@ async function runSource(key, enabled, importer) {
   return jobs.length;
 }
 
+const HIMALAYAS_SEARCH_URL = "https://himalayas.app/jobs/api/search";
+const HIMALAYAS_SEARCH_TERMS = [
+  "grc",
+  "security compliance",
+  "ai governance",
+  "fedramp",
+  "isso",
+  "issm",
+  "security assurance",
+  "rmf"
+];
+// Marketplace and gig boards. Himalayas' ai_training=hide already drops
+// annotation and RLHF tasks; this list catches the ones that still show up.
+const HIMALAYAS_COMPANY_DENYLIST = ["mercor"];
+
+const USAJOBS_SEARCH_URL = "https://data.usajobs.gov/api/search";
+const USAJOBS_KEYWORDS = ["FedRAMP", "ISSO", "ISSM", "RMF", "GRC", "compliance"];
+
+function fromUnixTimestamp(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  const ms = n > 100000000000 ? n : n * 1000;
+  const date = new Date(ms);
+  if (Number.isNaN(date.getTime())) return null;
+  return date;
+}
+
+function himalayasCompanyDenied(job) {
+  const blob = [job && job.companyName, job && job.companySlug].join(" ").toLowerCase();
+  return HIMALAYAS_COMPANY_DENYLIST.some(function(name) { return blob.includes(name); });
+}
+
+function himalayasLocation(restrictions) {
+  const countries = (Array.isArray(restrictions) ? restrictions : [])
+    .map(function(country) { return String(country || "").trim(); })
+    .filter(Boolean);
+  if (!countries.length) return "Remote";
+  if (countries.length <= 3) return "Remote, " + countries.join(", ");
+  return "Remote, " + countries.slice(0, 3).join(", ") + " +" + (countries.length - 3);
+}
+
+function himalayasPublicUrl(job) {
+  const guid = String(job && job.guid || "").trim();
+  if (/^https?:\/\//i.test(guid)) return safeHttpUrl(guid) || "https://himalayas.app";
+  return "https://himalayas.app";
+}
+
+function normalizeHimalayasJob(job) {
+  if (!job || himalayasCompanyDenied(job)) return null;
+  // Terms require the Apply action to use applicationLink unchanged.
+  const applyUrl = safeHttpUrl(job.applicationLink);
+  if (!applyUrl) return null;
+
+  const expiry = fromUnixTimestamp(job.expiryDate);
+  if (expiry && expiry.getTime() < Date.now()) return null;
+
+  const title = job.title || "";
+  const body = htmlToMarkdown(job.description || job.excerpt || "");
+  const summary = stripHtml(job.excerpt || job.description || "");
+  const company = job.companyName || "Unknown company";
+  const location = himalayasLocation(job.locationRestrictions);
+  const text = [title, company, location, summary, body].join(" ");
+  if (!looksRelevant(title, text)) return null;
+
+  const posted = fromUnixTimestamp(job.pubDate);
+  const postedDate = posted ? posted.toISOString().slice(0, 10) : toIsoDate(Date.now());
+  const publicUrl = himalayasPublicUrl(job);
+  const slug = slugify(["himalayas", publicUrl, title].join("-")).slice(0, 120);
+  if (!slug) return null;
+
+  let compensation = formatCompensation(job.minSalary, job.maxSalary, job.currency || "USD");
+  const period = String(job.salaryPeriod || "").toLowerCase();
+  if (compensation && period && period !== "annual" && period !== "yearly") {
+    compensation = compensation + " (" + period + ")";
+  }
+
+  return buildNormalizedJob({
+    title: title,
+    company: company,
+    slug: slug,
+    source: "Himalayas",
+    sources: ["Himalayas"],
+    source_url: publicUrl,
+    role_url: publicUrl,
+    apply_url: applyUrl,
+    posted_date: postedDate,
+    expires_date: expiry ? expiry.toISOString().slice(0, 10) : addDays(postedDate, 30),
+    location: location,
+    work_modes: ["Remote"],
+    job_types: [normalizeJobType(job.employmentType)],
+    compensation: compensation,
+    summary: summary,
+    body: body,
+    // Himalayas terms: do not emit JobPosting structured data or resubmit
+    // these listings to Google, LinkedIn, or other aggregators.
+    job_posting_schema: false,
+    noindex: true
+  });
+}
+
+async function collectHimalayasJobs(fetcher, options) {
+  const settings = options || {};
+  const terms = settings.searchTerms || HIMALAYAS_SEARCH_TERMS;
+  const maxPages = settings.maxPages || 2;
+  const delayMs = settings.delayMs === undefined ? 1000 : settings.delayMs;
+  const seen = new Set();
+  const imported = [];
+  let requestIndex = 0;
+
+  for (let termIndex = 0; termIndex < terms.length; termIndex++) {
+    const term = terms[termIndex];
+    for (let page = 1; page <= maxPages; page++) {
+      if (requestIndex > 0 && delayMs > 0) await sleep(delayMs);
+      requestIndex += 1;
+      const url = new URL(HIMALAYAS_SEARCH_URL);
+      url.searchParams.set("q", term);
+      url.searchParams.set("page", String(page));
+      url.searchParams.set("ai_training", "hide");
+      url.searchParams.set("sort", "relevant");
+      const payload = await fetcher(url.toString());
+      const jobs = payload && Array.isArray(payload.jobs) ? payload.jobs : [];
+      if (!jobs.length) break;
+      jobs.forEach(function(job) {
+        const key = String(job.guid || job.applicationLink || "");
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        const normalized = normalizeHimalayasJob(job);
+        if (normalized) imported.push(normalized);
+      });
+    }
+  }
+
+  return imported;
+}
+
+async function importHimalayas() {
+  try {
+    return await collectHimalayasJobs(function(url) {
+      return fetchJsonStatus(url);
+    });
+  } catch (error) {
+    console.warn("[himalayas] " + (error.message || error) + "; skipping this run");
+    return [];
+  }
+}
+
+function usajobsCredentials() {
+  return {
+    apiKey: String(process.env.USAJOBS_API_KEY || "").trim(),
+    email: String(process.env.USAJOBS_USER_AGENT_EMAIL || "").trim()
+  };
+}
+
+function usajobsGradeLabel(descriptor) {
+  const grades = Array.isArray(descriptor.JobGrade) ? descriptor.JobGrade : [];
+  const plans = grades.map(function(grade) { return grade && grade.Code; }).filter(Boolean);
+  const plan = plans[0] || "";
+  const details = descriptor.UserArea && descriptor.UserArea.Details || {};
+  const low = details.LowGrade ? String(details.LowGrade) : "";
+  const high = details.HighGrade ? String(details.HighGrade) : "";
+  if (plan && low && high && low !== high) return plan + "-" + low + "/" + high;
+  if (plan && (low || high)) return plan + "-" + (low || high);
+  return plan;
+}
+
+function usajobsCompensation(descriptor) {
+  const band = usajobsGradeLabel(descriptor);
+  const pay = Array.isArray(descriptor.PositionRemuneration) ? descriptor.PositionRemuneration[0] : null;
+  let range = "";
+  if (pay && (pay.MinimumRange || pay.MaximumRange)) {
+    range = formatCompensation(Number(pay.MinimumRange) || 0, Number(pay.MaximumRange) || 0, "USD");
+    const interval = String(pay.Description || "");
+    if (range && interval && !/per year/i.test(interval)) range = range + " (" + interval + ")";
+  }
+  return [band, range].filter(Boolean).join(" · ");
+}
+
+function usajobsLocation(descriptor) {
+  if (descriptor.PositionLocationDisplay) return String(descriptor.PositionLocationDisplay);
+  const locations = Array.isArray(descriptor.PositionLocation) ? descriptor.PositionLocation : [];
+  const names = locations.map(function(location) { return location && location.LocationName; }).filter(Boolean);
+  return names.join("; ") || "United States";
+}
+
+function usajobsBody(descriptor) {
+  const parts = [];
+  if (descriptor.QualificationSummary) parts.push(String(descriptor.QualificationSummary));
+  const details = descriptor.UserArea && descriptor.UserArea.Details || {};
+  ["MajorDuties", "Requirements", "Evaluations", "Education", "OtherInformation"].forEach(function(key) {
+    if (details[key]) parts.push(String(details[key]));
+  });
+  if (Array.isArray(details.KeyRequirements)) parts.push(details.KeyRequirements.join(" "));
+  if (Array.isArray(descriptor.PositionFormattedDescription)) {
+    descriptor.PositionFormattedDescription.forEach(function(section) {
+      if (section && section.Content) parts.push(String(section.Content));
+    });
+  }
+  return parts.join("\n\n");
+}
+
+function normalizeUsaJob(item, options) {
+  const descriptor = item && (item.MatchedObjectDescriptor || item) || {};
+  const title = descriptor.PositionTitle || "";
+  if (!title) return null;
+
+  const categories = Array.isArray(descriptor.JobCategory) ? descriptor.JobCategory : [];
+  const seriesCodes = categories.map(function(category) {
+    return category && (category.Code || category.Name);
+  }).filter(Boolean);
+  const in2210 = (options && options.series2210)
+    || seriesCodes.some(function(code) { return /\b2210\b/.test(String(code)); });
+  const location = usajobsLocation(descriptor);
+  const rawBody = usajobsBody(descriptor);
+  const body = htmlToMarkdown(rawBody);
+  const summary = stripHtml(rawBody);
+  const seriesNote = in2210 ? "2210" : seriesCodes.join(" ");
+  const text = [title, seriesNote, location, summary].join(" ");
+  if (!looksRelevant(title, text)) return null;
+
+  const applyUri = Array.isArray(descriptor.ApplyURI) ? descriptor.ApplyURI[0] : descriptor.ApplyURI;
+  const applyUrl = safeHttpUrl(applyUri) || safeHttpUrl(descriptor.PositionURI);
+  if (!applyUrl) return null;
+
+  const id = String(item.MatchedObjectId || descriptor.PositionID || "");
+  const postedDate = toIsoDate(descriptor.PositionStartDate || descriptor.PublicationStartDate || Date.now());
+  const closeRaw = descriptor.ApplicationCloseDate || descriptor.PositionEndDate;
+  const company = descriptor.OrganizationName || descriptor.DepartmentName || "U.S. Federal Government";
+  const slug = slugify(["usajobs", id || company, title].join("-")).slice(0, 120);
+  if (!slug) return null;
+
+  const schedule = Array.isArray(descriptor.PositionSchedule) && descriptor.PositionSchedule[0]
+    ? descriptor.PositionSchedule[0].Name
+    : "";
+
+  return buildNormalizedJob({
+    title: title,
+    company: company,
+    slug: slug,
+    source: "USAJOBS",
+    sources: ["USAJOBS"],
+    source_url: USAJOBS_SEARCH_URL,
+    role_url: safeHttpUrl(descriptor.PositionURI) || applyUrl,
+    apply_url: applyUrl,
+    posted_date: postedDate,
+    expires_date: closeRaw ? toIsoDate(closeRaw) : addDays(postedDate, 30),
+    location: location,
+    work_modes: /remote/i.test(location + " " + summary) ? ["Remote"] : ["Hybrid / On-site"],
+    job_types: [normalizeJobType(schedule)],
+    compensation: usajobsCompensation(descriptor),
+    summary: summary,
+    body: body
+  });
+}
+
+async function collectUsaJobs(fetcher, options) {
+  const settings = options || {};
+  const keywords = settings.keywords || USAJOBS_KEYWORDS;
+  const maxPages = settings.maxPages || 2;
+  const pageSize = settings.pageSize || 50;
+  const delayMs = settings.delayMs === undefined ? 400 : settings.delayMs;
+  const seen = new Set();
+  const imported = [];
+  let requestIndex = 0;
+
+  for (let keywordIndex = 0; keywordIndex < keywords.length; keywordIndex++) {
+    const keyword = keywords[keywordIndex];
+    for (let page = 1; page <= maxPages; page++) {
+      if (requestIndex > 0 && delayMs > 0) await sleep(delayMs);
+      requestIndex += 1;
+      const url = new URL(USAJOBS_SEARCH_URL);
+      url.searchParams.set("JobCategoryCode", "2210");
+      url.searchParams.set("Keyword", keyword);
+      url.searchParams.set("ResultsPerPage", String(pageSize));
+      url.searchParams.set("Page", String(page));
+      const payload = await fetcher(url.toString(), {
+        "Host": "data.usajobs.gov",
+        "User-Agent": settings.email,
+        "Authorization-Key": settings.apiKey
+      });
+      const result = payload && payload.SearchResult || {};
+      const items = Array.isArray(result.SearchResultItems) ? result.SearchResultItems : [];
+      items.forEach(function(item) {
+        const id = String(item && item.MatchedObjectId || "");
+        if (id && seen.has(id)) return;
+        if (id) seen.add(id);
+        const normalized = normalizeUsaJob(item, { series2210: true });
+        if (normalized) imported.push(normalized);
+      });
+      if (items.length < pageSize) break;
+    }
+  }
+
+  return imported;
+}
+
+async function importUsaJobs() {
+  const credentials = usajobsCredentials();
+  if (!credentials.apiKey || !credentials.email) {
+    console.log("[usajobs] skipped: USAJOBS_API_KEY or USAJOBS_USER_AGENT_EMAIL is not set");
+    return [];
+  }
+
+  try {
+    return await collectUsaJobs(function(url, headers) {
+      return fetchJsonStatus(url, headers);
+    }, {
+      apiKey: credentials.apiKey,
+      email: credentials.email
+    });
+  } catch (error) {
+    console.warn("[usajobs] " + (error.message || error) + "; skipping this run");
+    return [];
+  }
+}
+
 async function main() {
   await fs.mkdir(IMPORT_ROOT, { recursive: true });
 
@@ -1335,10 +1769,19 @@ async function main() {
   total += await runSource("rippling", configuredBoards("RIPPLING_BOARDS", catalogRipplingBoards).length > 0, importRippling);
   total += await runSource("speedrun", envFlag("SPEEDRUN_ENABLED", true), importSpeedrun);
   total += await runSource("reed", envFlag("REED_ENABLED", true), importReed);
+  total += await runSource("himalayas", envFlag("HIMALAYAS_ENABLED", true), importHimalayas);
+  const usajobsCreds = usajobsCredentials();
+  if (!envFlag("USAJOBS_ENABLED", true)) {
+    total += await runSource("usajobs", false, importUsaJobs);
+  } else if (!usajobsCreds.apiKey || !usajobsCreds.email) {
+    console.log("[usajobs] skipped: USAJOBS_API_KEY or USAJOBS_USER_AGENT_EMAIL is not set");
+  } else {
+    total += await runSource("usajobs", true, importUsaJobs);
+  }
 
   if (total === 0) {
     console.log("No jobs matched the current GRC filters.");
-    console.log("Tip: curated ATS boards and the a16z Speedrun API are checked automatically.");
+    console.log("Tip: curated ATS boards, Himalayas, and the a16z Speedrun API are checked automatically.");
   }
 }
 
@@ -1351,17 +1794,25 @@ if (require.main === module) {
 
 module.exports = {
   canonicalizeApplyUrl,
+  collectHimalayasJobs,
   collectReedJobDetails,
   collectSpeedrunJobs,
+  collectUsaJobs,
   extractApplyUrlFromJobFile,
   extractCompensation,
   htmlToMarkdown,
+  importHimalayas,
   importReed,
   importSpeedrun,
+  importUsaJobs,
   looksRelevant,
   mergeSpeedrunCandidates,
   importRemoteOk,
+  normalizeAshbyJob,
+  normalizeGreenhouseJob,
+  normalizeHimalayasJob,
   normalizeReedJob,
   normalizeSpeedrunJob,
+  normalizeUsaJob,
   serializeJob
 };

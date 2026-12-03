@@ -1,6 +1,7 @@
 ---
 layout: layouts/base.njk
 ---
+{% if job_posting_schema != false %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -24,6 +25,7 @@ layout: layouts/base.njk
   "url": {{ ("https://directory.grcengclub.com" + page.url) | dump | safe }}
 }
 </script>
+{% endif %}
 {% set related = collections.engineers | relatedEngineers(specializations, frameworks, languages, 4) %}
 
 <div class="job-page">
@@ -37,7 +39,7 @@ layout: layouts/base.njk
         <h1 class="job-page-title">{{ title }}</h1>
         <p class="job-page-company">{{ company | companyName }}{% if location %} <span aria-hidden="true">·</span> {{ location }}{% endif %}</p>
         {% if posted_date or (sources and sources.length) %}
-        <p class="job-posted">{% if posted_date %}Listed {{ posted_date | readableDate }}{% endif %}{% if posted_date and sources and sources.length %} <span aria-hidden="true">·</span> {% endif %}{% if sources and sources.length %}via {{ sources[0] }}{% endif %}</p>
+        <p class="job-posted">{% if posted_date %}Listed {{ posted_date | readableDate }}{% endif %}{% if posted_date and sources and sources.length %} <span aria-hidden="true">·</span> {% endif %}{% if source == "Himalayas" %}via <a href="{{ source_url or 'https://himalayas.app' }}" target="_blank" rel="noopener">Himalayas</a>{% elif sources and sources.length %}via {{ sources[0] }}{% endif %}</p>
         {% endif %}
 
         {% if summary %}
@@ -118,7 +120,7 @@ layout: layouts/base.njk
         </dl>
 
         {% if source_url %}
-        <p class="job-source-link"><a href="{{ source_url }}" target="_blank" rel="noopener">Source feed / board</a></p>
+        <p class="job-source-link"><a href="{{ source_url }}" target="_blank" rel="noopener">{% if source == "Himalayas" %}View on Himalayas{% else %}Source feed / board{% endif %}</a></p>
         {% endif %}
       </div>
     </aside>

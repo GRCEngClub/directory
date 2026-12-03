@@ -32,6 +32,8 @@ jobs:
         env:
           GREENHOUSE_BOARDS: ${{ secrets.GREENHOUSE_BOARDS }}
           ASHBY_JOB_BOARDS: ${{ secrets.ASHBY_JOB_BOARDS }}
+          USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
+          USAJOBS_USER_AGENT_EMAIL: ${{ secrets.USAJOBS_USER_AGENT_EMAIL }}
           REED_ENABLED: "true"
         run: npm run import:jobs
 
