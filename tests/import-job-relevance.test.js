@@ -77,3 +77,25 @@ test("Reed discovery reads SSR results and preserves board attribution", () => {
   assert.deepEqual(job.work_modes, ["Hybrid / On-site"]);
   assert.ok(job.frameworks.includes("ISO 27001"));
 });
+
+test("catalog no longer includes stale 404 ATS boards", () => {
+  const { ripplingBoards } = require("../scripts/job-board-sources");
+  const stale = [
+    "appliedintuition",
+    "cerebrassystems",
+    "insightassurance",
+    "xai",
+    "zerofox",
+    "gearset",
+    "mistral",
+    "secureframe",
+    "agencycyber",
+    "brevian-careers"
+  ];
+  stale.forEach(function(token) {
+    assert.equal(greenhouseBoards.includes(token), false, "greenhouse " + token);
+    assert.equal(workableBoards.includes(token), false, "workable " + token);
+    assert.equal(leverBoards.includes(token), false, "lever " + token);
+    assert.equal(ripplingBoards.includes(token), false, "rippling " + token);
+  });
+});

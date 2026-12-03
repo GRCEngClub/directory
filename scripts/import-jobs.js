@@ -896,7 +896,23 @@ async function importSpeedrun() {
 }
 
 async function importRemoteOk() {
-  const payload = await fetchJson("https://remoteok.com/json");
+  const url = "https://remoteok.com/json";
+  const response = await fetch(url, {
+    headers: { "User-Agent": USER_AGENT }
+  });
+  if (!response.ok) {
+    // Remote OK has had multi-hour HTTP 500 outages. Skip with a warning
+    // instead of failing the run; runSource keeps existing listings when
+    // this returns an empty array.
+    if (response.status >= 500) {
+      console.warn("[remoteok] upstream HTTP " + response.status
+        + (response.statusText ? " " + response.statusText : "")
+        + "; skipping this run and keeping existing listings");
+      return [];
+    }
+    throw new Error("Request failed: " + response.status + " " + response.statusText + " for " + url);
+  }
+  const payload = await response.json();
   const entries = Array.isArray(payload) ? payload.slice(1) : [];
   return entries.map(normalizeRemoteOkJob).filter(Boolean);
 }
@@ -1344,6 +1360,7 @@ module.exports = {
   importSpeedrun,
   looksRelevant,
   mergeSpeedrunCandidates,
+  importRemoteOk,
   normalizeReedJob,
   normalizeSpeedrunJob,
   serializeJob

@@ -1,16 +1,13 @@
 module.exports = {
   greenhouseBoards: [
     "andurilindustries",
-    "appliedintuition",
     "anthropic",
-    "cerebrassystems",
     "charliehealth",
     "cloudflare",
     "discord",
     "everlaw",
     "fireblocks",
     "idme",
-    "insightassurance",
     "ionq",
     "ninjatrader",
     "robinhood",
@@ -19,7 +16,6 @@ module.exports = {
     "trace3",
     "twilio",
     "vercel",
-    "xai",
     "zscaler"
   ],
   ashbyBoards: [
@@ -73,7 +69,6 @@ module.exports = {
     "tecsys",
     "the-mill-adventure",
     "unifize",
-    "zerofox"
   ],
   leverBoards: [
     "anchorage",
@@ -90,11 +85,9 @@ module.exports = {
     "emburse",
     "eqbank",
     "farfetch",
-    "gearset",
     "gridware",
     "hive",
     "mediagenix",
-    "mistral",
     "moonpay",
     "palantir",
     "pattern",
@@ -102,7 +95,6 @@ module.exports = {
     "protective",
     "rainfocus",
     "ro",
-    "secureframe",
     "swordhealth",
     "trendyol",
     "whoop",
@@ -111,9 +103,7 @@ module.exports = {
   ],
   ripplingBoards: [
     "aalyria-careers",
-    "agencycyber",
     "barr-careers",
-    "brevian-careers",
     "coterie-careers",
     "d-wave-quantum",
     "dynamo-ai",
