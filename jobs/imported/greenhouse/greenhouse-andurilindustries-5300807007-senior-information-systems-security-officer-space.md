@@ -9,8 +9,8 @@ sources:
 source_url: "https://boards-api.greenhouse.io/v1/boards/andurilindustries/jobs?content=true"
 role_url: "https://boards.greenhouse.io/andurilindustries/jobs/5300807007?gh_jid=5300807007"
 apply_url: "https://boards.greenhouse.io/andurilindustries/jobs/5300807007?gh_jid=5300807007"
-posted_date: "2026-11-18"
-expires_date: "2026-12-18"
+posted_date: "2026-12-03"
+expires_date: "2027-01-02"
 location: "Chantilly, Virginia, United States"
 work_modes:
   - "Hybrid / On-site"

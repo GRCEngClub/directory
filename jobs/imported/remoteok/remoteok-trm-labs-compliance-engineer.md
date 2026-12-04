@@ -193,4 +193,4 @@ We are committed to providing reasonable accommodations to applicants with disab
 
 TRM Labs does not accept unsolicited agency resumes. Please do not forward resumes to TRM employees. TRM Labs is not responsible for any fees related to unsolicited resumes and will not pay fees to any third-party agency or company without a signed agreement.
 
-Please mention the word **WINS** and tag RMjAuMTY5LjU2LjUx when applying to show you read the job post completely (#RMjAuMTY5LjU2LjUx). This is a beta feature to avoid spam applicants. Companies can search these words to find applicants that read this and see they're human.
+Please mention the word **WINS** and tag RMTcyLjE3Mi4yMzcuMjIy when applying to show you read the job post completely (#RMTcyLjE3Mi4yMzcuMjIy). This is a beta feature to avoid spam applicants. Companies can search these words to find applicants that read this and see they're human.

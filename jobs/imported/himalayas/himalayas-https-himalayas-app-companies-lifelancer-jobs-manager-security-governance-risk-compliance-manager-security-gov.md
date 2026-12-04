@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/lifelancer/jobs/manager-security-governance-risk-compliance"
 role_url: "https://himalayas.app/companies/lifelancer/jobs/manager-security-governance-risk-compliance"
 apply_url: "https://himalayas.app/companies/lifelancer/jobs/manager-security-governance-risk-compliance?utm_source=api"
-posted_date: "2026-10-24"
-expires_date: "2026-12-23"
+posted_date: "2026-12-04"
+expires_date: "2027-02-02"
 location: "Remote, United States"
 work_modes:
   - "Remote"

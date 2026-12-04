@@ -49,7 +49,7 @@ At Rillet, we embrace flexible work arrangements. We have a preference for hybri
 
 What You'll Do
 
-- Own and drive our SOC 2 Type II and SOC1 Type II certifications from scoping through audit completion, establishing controls that scale with our hypergrowth while maintaining our legendary shipping velocity
+- Own and drive our SOC 2 Type II and SOC 1 Type II certifications from scoping through audit completion, establishing controls that scale with our hypergrowth while maintaining our legendary shipping velocity
 
 - Build Rillet's compliance program including policies, procedures, and control frameworks for SOC 2, ISO 27001, GDPR, SOC 1 and financial services regulations, creating documentation that passes auditor scrutiny and actually gets used by the team
 
