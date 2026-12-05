@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/cyclotron/jobs/sr-ai-governance-architect"
 role_url: "https://himalayas.app/companies/cyclotron/jobs/sr-ai-governance-architect"
 apply_url: "https://himalayas.app/companies/cyclotron/jobs/sr-ai-governance-architect?utm_source=api"
-posted_date: "2026-11-01"
-expires_date: "2026-12-04"
+posted_date: "2026-12-05"
+expires_date: "2026-12-30"
 location: "Remote, Canada, United States"
 work_modes:
   - "Remote"

@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/tier-one-technologies/jobs/information-system-security-officer"
 role_url: "https://himalayas.app/companies/tier-one-technologies/jobs/information-system-security-officer"
 apply_url: "https://himalayas.app/companies/tier-one-technologies/jobs/information-system-security-officer?utm_source=api"
-posted_date: "2026-10-06"
-expires_date: "2026-12-05"
+posted_date: "2026-12-05"
+expires_date: "2027-02-03"
 location: "Remote, United States"
 work_modes:
   - "Remote"
