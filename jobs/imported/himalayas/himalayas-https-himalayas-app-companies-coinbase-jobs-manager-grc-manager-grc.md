@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/coinbase/jobs/manager-grc"
 role_url: "https://himalayas.app/companies/coinbase/jobs/manager-grc"
 apply_url: "https://himalayas.app/companies/coinbase/jobs/manager-grc?utm_source=api"
-posted_date: "2026-11-19"
-expires_date: "2026-12-06"
+posted_date: "2026-12-06"
+expires_date: "2027-02-04"
 location: "Remote, United States"
 work_modes:
   - "Remote"
