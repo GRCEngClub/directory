@@ -14,4 +14,7 @@ leads:
   - name: Bjorn Nielsen
     role: Vice President
     linkedin: https://www.linkedin.com/in/bjorn-h-nielsen/
+  - name: Dakota Wilcher
+    role: Director of Membership
+    linkedin: https://www.linkedin.com/in/dakota-wilcher-a457b8197/
 ---
