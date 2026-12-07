@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/commerzbank-ag/jobs/ai-model-governance-and-validation-specialist-m-f-d"
 role_url: "https://himalayas.app/companies/commerzbank-ag/jobs/ai-model-governance-and-validation-specialist-m-f-d"
 apply_url: "https://himalayas.app/companies/commerzbank-ag/jobs/ai-model-governance-and-validation-specialist-m-f-d?utm_source=api"
-posted_date: "2026-11-19"
-expires_date: "2026-12-07"
+posted_date: "2026-12-07"
+expires_date: "2027-02-05"
 location: "Remote, Poland"
 work_modes:
   - "Remote"
