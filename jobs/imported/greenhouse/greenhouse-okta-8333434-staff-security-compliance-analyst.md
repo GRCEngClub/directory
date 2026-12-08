@@ -9,8 +9,8 @@ sources:
 source_url: "https://boards-api.greenhouse.io/v1/boards/okta/jobs?content=true"
 role_url: "https://www.okta.com/company/careers/opportunity/8333434?gh_jid=8333434"
 apply_url: "https://www.okta.com/company/careers/opportunity/8333434?gh_jid=8333434"
-posted_date: "2026-12-07"
-expires_date: "2027-01-06"
+posted_date: "2026-12-08"
+expires_date: "2027-01-07"
 location: "Tokyo, Japan"
 work_modes:
   - "Hybrid / On-site"

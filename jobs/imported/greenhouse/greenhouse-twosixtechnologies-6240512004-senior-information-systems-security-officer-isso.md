@@ -9,8 +9,8 @@ sources:
 source_url: "https://boards-api.greenhouse.io/v1/boards/twosixtechnologies/jobs?content=true"
 role_url: "https://job-boards.greenhouse.io/twosixtechnologies/jobs/6240512004"
 apply_url: "https://job-boards.greenhouse.io/twosixtechnologies/jobs/6240512004"
-posted_date: "2026-11-02"
-expires_date: "2026-12-02"
+posted_date: "2026-12-08"
+expires_date: "2027-01-07"
 location: "Herndon, Virginia"
 work_modes:
   - "Hybrid / On-site"

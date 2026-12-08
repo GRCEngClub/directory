@@ -111,6 +111,8 @@ This position requires U.S. citizenship due to the nature of our work supporting
 
 We are an equal opportunity employer and all qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity or expression, pregnancy, age, national origin, disability status, genetic information, protected veteran status, or any other characteristic protected by law.
 
+2F participates in E-Verify and uses it only after a job offer is accepted. See the E-Verify Participation and Right to Work notices at e-verify.gov (http://e-verify.gov) for details on your rights
+
 ## Are you ready to join our team:
 
 To apply, click the “Apply for This Job” button at the top or bottom of this page and complete the application form. This position will remain open until filled, and applications will be reviewed on a rolling basis.

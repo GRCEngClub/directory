@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/pontoonglobal/jobs/servicenow-grc-irm-lead-solution-advisor"
 role_url: "https://himalayas.app/companies/pontoonglobal/jobs/servicenow-grc-irm-lead-solution-advisor"
 apply_url: "https://himalayas.app/companies/pontoonglobal/jobs/servicenow-grc-irm-lead-solution-advisor?utm_source=api"
-posted_date: "2026-11-19"
-expires_date: "2026-12-08"
+posted_date: "2026-12-08"
+expires_date: "2027-01-06"
 location: "Remote, India"
 work_modes:
   - "Remote"

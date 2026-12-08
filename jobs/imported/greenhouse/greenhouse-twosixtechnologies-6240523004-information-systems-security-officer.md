@@ -9,8 +9,8 @@ sources:
 source_url: "https://boards-api.greenhouse.io/v1/boards/twosixtechnologies/jobs?content=true"
 role_url: "https://job-boards.greenhouse.io/twosixtechnologies/jobs/6240523004"
 apply_url: "https://job-boards.greenhouse.io/twosixtechnologies/jobs/6240523004"
-posted_date: "2026-11-13"
-expires_date: "2026-12-13"
+posted_date: "2026-12-08"
+expires_date: "2027-01-07"
 location: "Arlington, Virginia"
 work_modes:
   - "Hybrid / On-site"
