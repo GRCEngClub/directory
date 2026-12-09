@@ -1,0 +1,51 @@
+---
+name: "Kathy Del Gesso"
+github: "kathydelgesso"
+specializations:
+  - "Audit & Assurance"
+  - "Cloud Security"
+  - "Compliance Automation"
+  - "Privacy"
+  - "Risk Management"
+  - "Security Governance"
+  - "Third-Party Risk"
+  - "AI Governance"
+  - "AI Security"
+  - "Cloud Governance"
+title: "Fractional CISO and GRC Advisory"
+company: "Ko-labz"
+location: "San Francisco, CA"
+linkedin: "https://www.linkedin.com/in/kathy-delgesso/"
+frameworks:
+  - "CCPA"
+  - "CMMC"
+  - "CSA STAR"
+  - "EU AI Act"
+  - "FedRAMP"
+  - "GDPR"
+  - "GovRAMP"
+  - "HIPAA"
+  - "HITRUST"
+  - "ISO 27001"
+  - "ISO 27017"
+  - "ISO 27018"
+  - "ISO 42001"
+  - "NIST 800-53"
+  - "NIST 800-171"
+  - "NIST AI RMF"
+  - "NIST CSF"
+  - "NIST RMF"
+  - "PCI-DSS"
+  - "SOC 2"
+available_for:
+  - "mentoring"
+  - "speaking"
+  - "consulting"
+  - "hiring"
+  - "freelance"
+  - "collaboration"
+---
+
+## Get in Touch
+
+DM on linkedin
