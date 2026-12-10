@@ -10,6 +10,7 @@ summary: The Research Triangle is one of the club's biggest clusters, and its ch
 leads:
   - name: John Flack
     role: President
+    github: jtflack-grc
     linkedin: https://www.linkedin.com/in/john-flack
   - name: Adarian Dewberry
     role: Vice President
