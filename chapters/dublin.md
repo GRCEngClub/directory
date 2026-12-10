@@ -11,9 +11,9 @@ leads:
   - name: Anbuchezhian Balakrishnan
     role: President
     linkedin: https://www.linkedin.com/in/anbuchezhianb
+  - name: Tom McNamara
+    role: Vice President
   - name: Saurabh Singh
     role: Secretary
     linkedin: https://www.linkedin.com/in/saurabhsinghprofile/
-  - name: Tom McNamara
-    role: Director of Events
 ---
