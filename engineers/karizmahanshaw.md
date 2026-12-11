@@ -45,6 +45,9 @@ available_for:
   - "hiring"
   - "freelance"
   - "collaboration"
+hire_now:
+  role: "Third-party + security risk roles"
+  where: "Houston area"
 ---
 
 ## About Me

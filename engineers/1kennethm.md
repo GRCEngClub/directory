@@ -27,6 +27,9 @@ available_for:
 projects:
   - name: "NIST RMF Control Assessment & Remediation Tracking | 2026"
     description: "● Evaluated selected NIST SP 800-53 controls in an Ubuntu/Wazuh lab, documented control findings, and recorded outstanding remediation in a Plan of Action and Milestones (POA&M). ● Implemented and tested firewall restrictions and targeted package updates, verified service recovery and agent connectivity after reboot, and documented remaining gaps to support a simulated authorization recommendation."
+hire_now:
+  role: "IT support + entry-level GRC roles"
+  where: "San Diego or remote"
 ---
 
 ## About Me
