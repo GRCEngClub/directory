@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/contact-discovery-services-llc/jobs/information-security-compliance-coordinator"
 role_url: "https://himalayas.app/companies/contact-discovery-services-llc/jobs/information-security-compliance-coordinator"
 apply_url: "https://himalayas.app/companies/contact-discovery-services-llc/jobs/information-security-compliance-coordinator?utm_source=api"
-posted_date: "2026-10-11"
-expires_date: "2026-12-10"
+posted_date: "2026-12-10"
+expires_date: "2027-01-09"
 location: "Remote, United States"
 work_modes:
   - "Remote"

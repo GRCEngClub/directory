@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/rightway/jobs/security-grc-manager"
 role_url: "https://himalayas.app/companies/rightway/jobs/security-grc-manager"
 apply_url: "https://himalayas.app/companies/rightway/jobs/security-grc-manager?utm_source=api"
-posted_date: "2026-11-19"
-expires_date: "2026-12-10"
+posted_date: "2026-12-10"
+expires_date: "2027-01-09"
 location: "Remote, United States"
 work_modes:
   - "Remote"

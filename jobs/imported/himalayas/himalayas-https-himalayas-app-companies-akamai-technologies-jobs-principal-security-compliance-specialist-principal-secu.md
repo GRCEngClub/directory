@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/akamai-technologies/jobs/principal-security-compliance-specialist"
 role_url: "https://himalayas.app/companies/akamai-technologies/jobs/principal-security-compliance-specialist"
 apply_url: "https://himalayas.app/companies/akamai-technologies/jobs/principal-security-compliance-specialist?utm_source=api"
-posted_date: "2026-11-19"
-expires_date: "2026-12-10"
+posted_date: "2026-12-10"
+expires_date: "2027-02-08"
 location: "Remote, United States"
 work_modes:
   - "Remote"

@@ -86,4 +86,4 @@ Vega is an Equal Opportunity Employer and considers applicants for employment wi
 
 #BI-Remote
 
-Please mention the word **SIMPLIFY** and tag RMy40Mi4xNTcuMTYy when applying to show you read the job post completely (#RMy40Mi4xNTcuMTYy). This is a beta feature to avoid spam applicants. Companies can search these words to find applicants that read this and see they're human.
+Please mention the word **SIMPLIFY** and tag RMTcyLjEzMi41NC44Nw== when applying to show you read the job post completely (#RMTcyLjEzMi41NC44Nw==). This is a beta feature to avoid spam applicants. Companies can search these words to find applicants that read this and see they're human.

@@ -28,7 +28,7 @@ frameworks:
   - "NIST 800-53"
   - "NIST 800-171"
 languages: []
-compensation: "$200K – $250K • Offers Equity • Offers Bonus"
+compensation: "$200K – $250K • Offers Equity"
 summary: "Spacecraft represent the most pressing unmet need across the entire aerospace industry. As more launch vehicles come online and the cost to orbit decreases, more companies..."
 ---
 
