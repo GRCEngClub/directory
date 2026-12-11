@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+title: Hire Them Now - GRC Engineers Looking for Work | GRC Engineer Directory
+permalink: /hire/index.html
+description: GRC Engineering Club members from Get Hired Month who are looking for GRC, risk, compliance, and AI governance roles right now. Contact them directly.
+---
+<section class="hero page-hero">
+  <div class="hero-content">
+    <h1>Hire them now.</h1>
+    <p class="hero-tagline">These GRC Engineering Club members are part of Get Hired Month and looking for their next role right now. Each profile shows what they're after and where. Reach out to them directly.</p>
+    <p class="hero-actions"><a href="mailto:hello@grcengclub.com?subject=Hiring%20from%20Get%20Hired%20Month" class="btn btn-outline">Hiring? Email the club</a></p>
+  </div>
+</section>
+
+<section class="directory hire-directory" aria-label="Engineers looking for work">
+  {% if collections.hireNow.length %}
+  <div class="directory-toolbar" aria-hidden="true">
+    <span>Engineer</span>
+    <span>Available for</span>
+    <span>Specializes in</span>
+    <span>Works with</span>
+    <span>Contact</span>
+  </div>
+  <div class="card-grid">
+    {% for engineer in collections.hireNow %}
+      {% set paged = false %}
+      {% include "partials/engineer-card.njk" %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="jobs-empty">
+    <h2>No one listed yet</h2>
+    <p>Get Hired Month members show up here once they opt in.</p>
+  </div>
+  {% endif %}
+</section>

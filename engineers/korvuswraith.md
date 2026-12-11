@@ -39,6 +39,10 @@ projects:
     description: "Built a Copilot agent that automates due diligence research on  requested vendors."
   - name: "Third-Party Risk Management Orchestrator"
     description: "Built a serverless Third-Party Risk Management Orchestrator using Slack, AWS Lambda, API Gateway, DynamoDB, Terraform, IAM, and Python."
+
+hire_now:
+  role: "Senior GRC + AI governance roles"
+  where: "Remote"
 ---
 
 ## About Me

@@ -49,6 +49,10 @@ projects:
   - name: "control-wording-study"
     url: "https://github.com/joseruiz1571/control-wording-study"
     description: "A measurement: reword a NIST SP 800-53 control without changing what it asks, and 10 of 40 automated verdicts changed. Frozen logs and one command to rebuild the tables."
+
+hire_now:
+  role: "GRC engineer + AI governance roles"
+  where: "Austin or remote"
 ---
 ## About Me
 

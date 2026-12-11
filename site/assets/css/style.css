@@ -3094,3 +3094,41 @@ body.filter-palette-open { overflow: hidden; }
   a { color: inherit; text-decoration: underline; }
   a[href]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
 }
+
+/* Get Hired Month: "Hire now" badge on cards, profiles, and /hire/ */
+.hire-badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--available-bg);
+  color: var(--available-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.hire-badge:hover,
+.hire-badge:focus-visible {
+  text-decoration: underline;
+}
+.card-hire-now,
+.profile-hire-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+.profile-hire-now {
+  font-size: 0.95rem;
+  margin: 0.25rem 0 0.5rem;
+}
+.hire-preview {
+  padding-bottom: 1.5rem;
+}
+.hire-preview-list {
+  padding: 0;
+  max-width: none;
+}

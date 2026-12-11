@@ -46,6 +46,10 @@ available_for:
   - "hiring"
   - "freelance"
   - "collaboration"
+
+hire_now:
+  role: "AI governance + AI security roles"
+  where: "UK or remote"
 ---
 
 ## About Me

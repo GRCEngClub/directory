@@ -68,6 +68,17 @@ module.exports = function (eleventyConfig) {
       );
   });
 
+  // Get Hired Month: members actively looking, who opted in with a hire_now block.
+  eleventyConfig.addCollection("hireNow", function (api) {
+    return api
+      .getFilteredByGlob("engineers/*.md")
+      .filter((item) => item.page.fileSlug !== "_template")
+      .filter((item) => item.data.hire_now && item.data.hire_now.role)
+      .sort((a, b) =>
+        String(a.data.name || "").toLowerCase().localeCompare(String(b.data.name || "").toLowerCase())
+      );
+  });
+
   eleventyConfig.addCollection("allJobs", function (api) {
     return api
       .getFilteredByGlob("jobs/**/*.md")
