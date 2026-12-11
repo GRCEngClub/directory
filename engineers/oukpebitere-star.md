@@ -34,10 +34,9 @@ certifications:
   - "AWS Cloud Practitioner"
   - "Project Risk Management (PMI-RMP®)"
   - "ISO 27001 Lead Implementer"
-  - "PECB Approved Trainer- ISO 27001 Lead Auditor, ISO 22301 Lead Auditor, ISO 27001 Lead Implementer"
+  - "PECB Approved Trainer- ISO 27001 Lead Auditor ISO 22301 Lead Auditor ISO 27001 Lead Implementer"
 available_for:
   - "consulting"
-  - "Open to Work"
   - "freelance"
   - "collaboration"
 projects:
