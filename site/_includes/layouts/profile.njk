@@ -53,6 +53,9 @@ layout: layouts/base.njk
     >
     <div class="profile-info">
       <h1 class="profile-name">{{ name }}</h1>
+      {% if hire_now and hire_now.role %}
+      <p class="profile-hire-now"><a href="/hire/" class="hire-badge">Hire now</a> <span>Looking for {{ hire_now.role }}{% if hire_now.where %} · {{ hire_now.where }}{% endif %}</span></p>
+      {% endif %}
       {% if title %}<p class="profile-title">{{ title }}</p>{% endif %}
       {% if company or location %}
       <p class="profile-meta">

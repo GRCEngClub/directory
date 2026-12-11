@@ -42,6 +42,10 @@ available_for:
   - "mentoring"
   - "consulting"
   - "freelance"
+
+hire_now:
+  role: "Senior GRC + security risk roles"
+  where: "Remote"
 ---
 
 ## About Me

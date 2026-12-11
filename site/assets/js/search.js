@@ -2,8 +2,8 @@
   var searchInput = document.getElementById("search-input");
   var sortSelect = document.getElementById("sort-select");
   var filterOptionInput = document.querySelector(".filter-option-input");
-  var cards = Array.from(document.querySelectorAll(".engineer-card"));
-  var cardGrid = document.querySelector(".directory .card-grid");
+  var cards = Array.from(document.querySelectorAll("#directory .engineer-card"));
+  var cardGrid = document.querySelector("#directory .card-grid");
   var chips = Array.from(document.querySelectorAll(".chip"));
   var clearButtons = Array.from(document.querySelectorAll("[data-clear-filters]"));
   var compactClear = document.querySelector("[data-compact-clear]");

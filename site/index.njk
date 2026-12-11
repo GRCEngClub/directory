@@ -10,6 +10,28 @@ permalink: /index.html
   </div>
 </section>
 
+{% if collections.hireNow.length %}
+<section class="jobs-preview hire-preview" aria-labelledby="hire-preview-heading">
+  <div class="jobs-preview-header">
+    <div>
+      <h2 id="hire-preview-heading">Hire them now</h2>
+      <p class="jobs-preview-copy">{{ collections.hireNow.length }} club members from Get Hired Month are looking right now. Reach out to them directly.</p>
+    </div>
+    <a href="/hire/" class="btn btn-outline">See all {{ collections.hireNow.length }}</a>
+  </div>
+  <div class="directory hire-preview-list">
+    <div class="card-grid">
+      {% for engineer in collections.hireNow %}
+        {% if loop.index0 < 3 %}
+          {% set paged = false %}
+          {% include "partials/engineer-card.njk" %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 {% set activeJobs = collections.jobs %}
 {% set chapterLeads = collections.chapters %}
 

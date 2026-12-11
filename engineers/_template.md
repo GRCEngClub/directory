@@ -47,6 +47,12 @@ available_for:
   - mentoring
   - open-source
 
+# Get Hired Month (optional): add this only if you're actively looking.
+# It puts a "Hire now" badge on your card and lists you at /hire/.
+# hire_now:
+#   role: GRC engineer + AI governance roles
+#   where: Remote US
+
 # Notable projects (optional)
 projects:
   - name: Project Name

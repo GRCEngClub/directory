@@ -35,6 +35,9 @@
       {% if engineer.data.title %}<p class="card-title">{{ engineer.data.title }}</p>{% endif %}
       {% if engineer.data.company %}<p class="card-company">{{ engineer.data.company }}</p>{% endif %}
       {% if engineer.data.location %}<p class="card-location">{{ engineer.data.location }}</p>{% endif %}
+      {% if engineer.data.hire_now and engineer.data.hire_now.role %}
+      <p class="card-hire-now"><a href="/hire/" class="hire-badge">Hire now</a> <span>{{ engineer.data.hire_now.role }}{% if engineer.data.hire_now.where %} · {{ engineer.data.hire_now.where }}{% endif %}</span></p>
+      {% endif %}
     </div>
   </div>
 
