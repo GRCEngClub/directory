@@ -48,7 +48,7 @@ available_for:
   - "collaboration"
 
 hire_now:
-  role: "AI governance + AI security roles"
+  role: "GRC + information security roles"
   where: "UK or remote"
 ---
 

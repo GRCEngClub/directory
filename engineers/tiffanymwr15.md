@@ -43,6 +43,9 @@ projects:
   - name: "CGE-P Capstone"
     url: "https://github.com/tiffanymwr15/cgep-app-starter"
     description: "My capstone from the CGE-P certification. A HIPAA compliance project for a Patient Intake API.."
+hire_now:
+  role: "AI governance + privacy engineering roles"
+  where: "Remote, Eastern time"
 ---
 
 ## About Me

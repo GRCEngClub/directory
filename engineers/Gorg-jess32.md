@@ -27,6 +27,9 @@ available_for:
   - hiring
   - freelance
   - collaboration
+hire_now:
+  role: "GRC + third-party risk analyst roles"
+  where: "Raleigh, NC"
 ---
 
 ## About Me
