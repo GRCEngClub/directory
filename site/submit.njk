@@ -8,15 +8,15 @@ permalink: /submit/index.html
 <div class="submit-page">
   <div class="submit-header">
     <h1>Join the Directory</h1>
-    <p class="submit-tagline">Fill out your profile below. When you're ready, we'll copy your profile payload and open a GitHub submission issue for you. After you submit the issue, maintainers review the generated pull request before your profile goes live.</p>
+    <p class="submit-tagline">Enter your GitHub handle to auto-fill your profile, pick your GRC stack, and submit through GitHub. Maintainers review the generated pull request before your profile goes live.</p>
     <p class="submit-hint"><strong>Already in the directory?</strong> Open your profile and select <strong>Edit your profile on GitHub</strong>. Updates are submitted directly through GitHub so the pull request is authenticated to your account.</p>
   </div>
 
   <div class="step-indicator">
-    <button class="step active" data-step="1" aria-current="step"><span class="step-num">1</span> <span class="step-label">Identity</span></button>
-    <button class="step" data-step="2" aria-disabled="true"><span class="step-num">2</span> <span class="step-label">Professional</span></button>
-    <button class="step" data-step="3" aria-disabled="true"><span class="step-num">3</span> <span class="step-label">Projects & Bio</span></button>
-    <button class="step" data-step="4" aria-disabled="true"><span class="step-num">4</span> <span class="step-label">Preview</span></button>
+    <button type="button" class="step active" data-step="1" aria-current="step"><span class="step-num">1</span> <span class="step-label">Identity</span></button>
+    <button type="button" class="step" data-step="2"><span class="step-num">2</span> <span class="step-label">Professional</span></button>
+    <button type="button" class="step" data-step="3"><span class="step-num">3</span> <span class="step-label">Projects & Bio</span></button>
+    <button type="button" class="step" data-step="4"><span class="step-num">4</span> <span class="step-label">Preview</span></button>
   </div>
 
   <form id="submit-form" class="submit-form" novalidate>
@@ -27,17 +27,19 @@ permalink: /submit/index.html
 
         <div class="form-group">
           <label class="form-label" for="field-github">GitHub Username *</label>
-          <div class="form-hint">Your profile avatar will be pulled from GitHub automatically.</div>
+          <div class="form-hint">Required. Auto-fills your avatar, bio, links, and top public repos from GitHub.</div>
           <div class="github-input-row">
             <input type="text" id="field-github" name="github" required placeholder="octocat" autocomplete="off" maxlength="39">
-            <img id="github-avatar-preview" class="avatar-preview" src="" alt="" hidden>
+            <button type="button" id="btn-fetch-github" class="btn btn-outline btn-sm">Import from GitHub</button>
+            <img id="github-avatar-preview" class="avatar-preview" src="/logo.jpeg" alt="" hidden>
           </div>
+          <div class="form-hint" id="github-fetch-status" aria-live="polite"></div>
           <div class="form-error" id="error-github" aria-live="polite" aria-atomic="true"></div>
         </div>
 
       <div class="form-group">
         <label class="form-label" for="field-name">Full Name *</label>
-        <input type="text" id="field-name" name="name" required placeholder="Jane Smith">
+        <input type="text" id="field-name" name="name" required placeholder="Maya Patel">
         <div class="form-error" id="error-name" aria-live="polite" aria-atomic="true"></div>
       </div>
 
@@ -69,9 +71,29 @@ permalink: /submit/index.html
         <div class="form-error" id="error-specializations" aria-live="polite" aria-atomic="true"></div>
       </div>
 
+      <div class="form-group hire-optin-box">
+        <label class="checkbox-label" for="field-hire-now">
+          <input type="checkbox" id="field-hire-now" name="hire_now_enabled">
+          <span><strong>Actively looking for my next role</strong> - feature me on Hire them now</span>
+        </label>
+        <div id="hire-now-fields" class="hire-now-fields" hidden>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="field-hire-role">Target role *</label>
+              <input type="text" id="field-hire-role" name="hire_role" placeholder="Senior GRC Engineer or AI Governance Lead">
+              <div class="form-error" id="error-hire_role" aria-live="polite" aria-atomic="true"></div>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="field-hire-where">Preferred location / work mode</label>
+              <input type="text" id="field-hire-where" name="hire_where" placeholder="Remote - US, or London hybrid">
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="form-nav">
-        <span></span>
-        <button type="button" class="btn btn-primary" data-next="2">Next →</button>
+        <button type="button" class="btn btn-outline" data-next="4">Skip to Preview</button>
+        <button type="button" class="btn btn-primary" data-next="2">Next: Professional →</button>
       </div>
     </div>
 
@@ -86,7 +108,7 @@ permalink: /submit/index.html
         </div>
         <div class="form-group">
           <label class="form-label" for="field-company">Company</label>
-          <input type="text" id="field-company" name="company" placeholder="Acme Corp">
+          <input type="text" id="field-company" name="company" placeholder="Northstar Cloud">
         </div>
       </div>
 
@@ -203,7 +225,10 @@ permalink: /submit/index.html
 
       <div class="form-nav">
         <button type="button" class="btn btn-outline" data-prev="1">← Back</button>
-        <button type="button" class="btn btn-primary" data-next="3">Next →</button>
+        <div class="bento-actions">
+          <button type="button" class="btn btn-outline" data-next="4">Skip to Preview</button>
+          <button type="button" class="btn btn-primary" data-next="3">Next: Projects &amp; Bio →</button>
+        </div>
       </div>
     </div>
 
@@ -245,33 +270,35 @@ permalink: /submit/index.html
     <!-- Step 4: Preview -->
     <div class="form-step" data-step="4" hidden>
       <h2 class="form-step-title">Preview Your Profile</h2>
-      <p class="form-hint" style="margin-bottom:1.5rem;">Review your profile below. When you continue, we'll copy your profile payload and open a GitHub submission issue in a new tab. Paste the copied payload into the issue body, submit the issue, and our workflow will open the review pull request automatically.</p>
+      <p class="form-hint" style="margin-bottom:1.5rem;">Review your profile below. Submit via a pre-filled GitHub issue (our bot opens the PR automatically) or open a pull request directly from GitHub's file editor.</p>
 
       <div id="profile-preview" class="profile-preview-container"></div>
 
       <div class="submit-actions">
         <button type="button" class="btn btn-outline" data-prev="1">← Edit</button>
-        <button type="button" id="btn-submit-github" class="btn btn-primary btn-lg">Copy Payload and Open GitHub Issue →</button>
+        <div class="bento-actions">
+          <a id="btn-submit-direct-pr" class="btn btn-outline" href="#" target="_blank" rel="noopener">Open Direct PR on GitHub</a>
+          <button type="button" id="btn-submit-github" class="btn btn-primary btn-lg">Open Pre-filled GitHub Issue →</button>
+        </div>
       </div>
 
-      <p class="submit-hint">Submission happens in GitHub. Paste the payload into the issue body, submit the issue, and maintainers will review the generated pull request.</p>
+      <p class="submit-hint">Submission happens through your GitHub account. Most profiles pre-fill automatically in GitHub - just click <strong>Submit new issue</strong> (or <strong>Commit changes</strong> for a direct PR).</p>
 
       <div id="submit-fallback" class="submit-fallback" hidden tabindex="-1" aria-labelledby="submit-fallback-heading">
         <h3 id="submit-fallback-heading">Finish in GitHub</h3>
         <p id="submit-fallback-status" class="submit-fallback-status" aria-live="polite"></p>
         <ol class="submit-fallback-steps">
-          <li>Use <strong>Copy profile payload</strong> if you need to copy it again.</li>
-          <li>Open the GitHub submission issue tab.</li>
-          <li>Paste the copied payload into the empty issue body, then click <strong>Submit new issue</strong>.</li>
-          <li>After the issue is submitted, maintainers will review the generated pull request.</li>
+          <li>Open the GitHub submission issue tab - your profile Markdown should already be pre-filled.</li>
+          <li>If your bio was long and the body is empty, click <strong>Copy profile Markdown</strong> and paste it in.</li>
+          <li>Click <strong>Submit new issue</strong> so our workflow creates your review pull request.</li>
         </ol>
         <div class="submit-fallback-actions">
-          <button type="button" id="btn-copy-payload" class="btn btn-outline">Copy profile payload</button>
+          <button type="button" id="btn-copy-payload" class="btn btn-outline">Copy profile Markdown</button>
           <a id="submit-issue-link" class="btn btn-primary" href="#" target="_blank" rel="noopener">Open GitHub submission issue</a>
         </div>
         <details class="submit-payload-wrap">
-          <summary>Show profile payload</summary>
-          <textarea id="submit-payload" rows="8" readonly spellcheck="false" aria-label="Profile payload"></textarea>
+          <summary>Show profile Markdown</summary>
+          <textarea id="submit-payload" rows="10" readonly spellcheck="false" aria-label="Profile Markdown"></textarea>
         </details>
       </div>
     </div>

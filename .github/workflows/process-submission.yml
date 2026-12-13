@@ -81,23 +81,12 @@ jobs:
                 ref: 'main'
               });
 
+              const targetFilename = `${targetUsername}.md`;
               for (const entry of entries.data) {
-                if (entry.type !== 'file' || !entry.name.endsWith('.md') || entry.name === '_template.md') {
+                if (entry.type !== 'file' || entry.name === '_template.md') {
                   continue;
                 }
-
-                const file = await github.rest.repos.getContent({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  path: entry.path,
-                  ref: 'main'
-                });
-
-                const fileContent = Buffer.from(file.data.content, 'base64').toString('utf8');
-                const fileGithubMatch = fileContent.match(/^github:\s*"?(.*?)"?$/m);
-                if (!fileGithubMatch) continue;
-
-                if (fileGithubMatch[1].trim().toLowerCase() === targetUsername) {
+                if (entry.name.toLowerCase() === targetFilename) {
                   return entry.path;
                 }
               }
@@ -106,18 +95,32 @@ jobs:
             }
 
             function parseSubmissionBody(issueBody) {
-              const encodedMatch = issueBody.match(
-                /<!-- PROFILE_SUBMISSION_START -->\s*([A-Za-z0-9+/=\s]+?)\s*<!-- PROFILE_SUBMISSION_END -->/
+              const blockMatch = issueBody.match(
+                /<!-- PROFILE_SUBMISSION_START -->\s*([\s\S]+?)\s*<!-- PROFILE_SUBMISSION_END -->/
               );
 
-              if (encodedMatch) {
-                const encoded = encodedMatch[1].replace(/\s+/g, '');
-                const decoded = Buffer.from(encoded, 'base64').toString('utf8');
-                const payload = JSON.parse(decoded);
-                if (!payload || typeof payload.markdown !== 'string' || !payload.markdown.trim()) {
-                  throw new Error('Submission payload did not contain markdown.');
+              if (blockMatch) {
+                const raw = blockMatch[1].trim();
+
+                // Preferred format: plain Markdown inside a fenced code block (``` or ````) or raw frontmatter
+                const fencedMatch = raw.match(/^(`{3,4})(?:markdown|md|yaml)?\r?\n([\s\S]*?)\r?\n\1$/);
+                if (fencedMatch && fencedMatch[2].trim()) {
+                  return fencedMatch[2].trim() + '\n';
                 }
-                return payload.markdown;
+                if (raw.startsWith('---')) {
+                  return raw + '\n';
+                }
+
+                // Backwards-compatible fallback: legacy base64-encoded JSON payload
+                if (/^[A-Za-z0-9+/=\s]+$/.test(raw)) {
+                  const encoded = raw.replace(/\s+/g, '');
+                  const decoded = Buffer.from(encoded, 'base64').toString('utf8');
+                  const payload = JSON.parse(decoded);
+                  if (!payload || typeof payload.markdown !== 'string' || !payload.markdown.trim()) {
+                    throw new Error('Submission payload did not contain markdown.');
+                  }
+                  return payload.markdown;
+                }
               }
 
               const legacyMatch = issueBody.match(/<!-- PROFILE_SUBMISSION -->\s*```yaml\n([\s\S]*?)```/);
@@ -132,47 +135,62 @@ jobs:
             try {
               content = parseSubmissionBody(body);
             } catch (error) {
-              await rejectSubmission('❌ We could not decode the submission payload in this issue. Please return to the [submission form](https://directory.grcengclub.com/submit/), copy a fresh payload, and submit a new issue.');
+              await rejectSubmission('❌ We could not parse the profile Markdown in this issue. Fix the Markdown between `<!-- PROFILE_SUBMISSION_START -->` and `<!-- PROFILE_SUBMISSION_END -->` and reopen this issue, or resubmit from the [submission form](https://directory.grcengclub.com/submit/).');
               return;
             }
 
             if (!content) {
-              await rejectSubmission('❌ Could not find a valid submission payload in this issue. Please return to the [submission form](https://directory.grcengclub.com/submit/), paste the copied payload into the issue body, and submit a new issue.');
+              await rejectSubmission('❌ Could not find valid profile Markdown in this issue. Paste your Markdown between `<!-- PROFILE_SUBMISSION_START -->` and `<!-- PROFILE_SUBMISSION_END -->` and reopen this issue, or resubmit from the [submission form](https://directory.grcengclub.com/submit/).');
               return;
             }
 
+            function extractFrontmatterScalar(markdown, key) {
+              const fmMatch = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+              if (!fmMatch) return '';
+              const fieldMatch = fmMatch[1].match(new RegExp(`^${key}:\\s*(.+?)\\s*$`, 'm'));
+              if (!fieldMatch) return '';
+              const raw = fieldMatch[1].trim();
+              if ((raw.startsWith('"') && raw.endsWith('"')) || (raw.startsWith("'") && raw.endsWith("'"))) {
+                return raw.slice(1, -1).trim();
+              }
+              return raw;
+            }
+
             // --- Parse required fields from YAML frontmatter ---
-            const ghMatch = content.match(/^github:\s*"([^"]+)"/m);
-            if (!ghMatch) {
-              await rejectSubmission('❌ Could not find a valid `github` username in the profile. Please resubmit using the [submission form](https://directory.grcengclub.com/submit/).');
+            const username = extractFrontmatterScalar(content, 'github');
+            if (!username) {
+              await rejectSubmission('❌ Could not find a valid `github` username in the profile. Fix the `github:` field and reopen this issue, or resubmit using the [submission form](https://directory.grcengclub.com/submit/).');
               return;
             }
-            const username = ghMatch[1].trim();
             const normalizedUsername = username.toLowerCase();
 
             // The username becomes a file path and must satisfy the same rule
             // the validation workflow enforces.
             if (!/^[A-Za-z0-9]([A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(username)) {
-              await rejectSubmission(`❌ \`${username}\` is not a valid GitHub username (1-39 alphanumeric characters or hyphens, no leading/trailing hyphen). Please resubmit using the [submission form](https://directory.grcengclub.com/submit/).`);
+              await rejectSubmission(`❌ \`${username}\` is not a valid GitHub username (1-39 alphanumeric characters or hyphens, no leading/trailing hyphen). Fix the \`github:\` field and reopen this issue, or resubmit using the [submission form](https://directory.grcengclub.com/submit/).`);
               return;
             }
 
-            const nameMatch = content.match(/^name:\s*"([^"]+)"/m);
-            if (!nameMatch) {
-              await rejectSubmission('❌ Could not find a valid `name` in the profile. Please resubmit using the [submission form](https://directory.grcengclub.com/submit/).');
+            const profileName = extractFrontmatterScalar(content, 'name');
+            if (!profileName) {
+              await rejectSubmission('❌ Could not find a valid `name` in the profile. Fix the `name:` field and reopen this issue, or resubmit using the [submission form](https://directory.grcengclub.com/submit/).');
               return;
             }
-            const profileName = nameMatch[1];
 
             // Mirror the checks in validate-submission.yml so PRs opened by this
             // workflow are sound even before their CI runs are approved.
             if (!/^specializations:\s*\n(?:[ \t]+-[ \t]+.+\n?)+/m.test(content)) {
-              await rejectSubmission('❌ The profile must list at least one specialization. Please resubmit using the [submission form](https://directory.grcengclub.com/submit/).');
+              await rejectSubmission('❌ The profile must list at least one specialization. Add at least one entry under `specializations:` and reopen this issue, or resubmit using the [submission form](https://directory.grcengclub.com/submit/).');
               return;
             }
 
             if (/<script|<iframe|<embed|<object|onerror=|onload=|onclick=|onmouseover=|javascript:/i.test(content)) {
-              await rejectSubmission('❌ The submission contains HTML that is not allowed in profiles. Please remove any embedded HTML and resubmit using the [submission form](https://directory.grcengclub.com/submit/).');
+              await rejectSubmission('❌ The submission contains HTML that is not allowed in profiles. Please remove any embedded HTML and reopen this issue, or resubmit using the [submission form](https://directory.grcengclub.com/submit/).');
+              return;
+            }
+
+            if (/\{\{|\{%/.test(content)) {
+              await rejectSubmission('❌ The submission contains template syntax (`{{` or `{%`) that is not allowed in profiles. Please remove it and reopen this issue, or resubmit using the [submission form](https://directory.grcengclub.com/submit/).');
               return;
             }
 
@@ -275,7 +293,16 @@ jobs:
             const ownerNote = submitter.toLowerCase() === normalizedUsername
               ? `Submitted by the profile owner, @${submitter}.`
               : `⚠️ Submitted by @${submitter}, not by the profile owner @${username}. Confirm the owner agreed to be listed before merging.`;
-            const prBody = `Automated PR from #${issue.number}\n\nAdds engineer directory profile for @${username}.\n\n${ownerNote}`;
+            const hasHireNow = /^hire_now:\s*$/m.test(content);
+            const prSummary = [
+              `Automated PR from #${issue.number}`,
+              '',
+              `Adds engineer directory profile for **${profileName}** ([@${username}](https://github.com/${username})) at \`${filename}\`.`,
+              hasHireNow ? '- Listed on **Hire them now** (`/hire/`).' : '',
+              '',
+              ownerNote
+            ].filter(Boolean).join('\n');
+            const prBody = prSummary;
 
             // --- Open PR (reuse the existing one when reprocessing) ---
             let pr;

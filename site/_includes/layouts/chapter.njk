@@ -4,7 +4,7 @@ layout: layouts/base.njk
 {% set leads = leads or [] %}
 <article class="chapter-page">
   <div class="chapter-page-back">
-    <a href="/chapters/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Back to chapter leads</span></a>
+    <a href="/chapters/">{% icon "arrow-left", 15 %}<span>Back to chapter leads</span></a>
   </div>
 
   <header class="chapter-page-header">
@@ -21,7 +21,7 @@ layout: layouts/base.njk
     </div>
     <div class="chapter-page-actions">
       {% if chapter_url %}
-      <a href="{{ chapter_url }}" class="btn btn-primary" target="_blank" rel="noopener">Visit chapter page</a>
+      <a href="{{ chapter_url }}" class="btn btn-primary" target="_blank" rel="noopener">Visit chapter page {% icon "arrow-up-right", 14 %}</a>
       {% endif %}
       <a href="https://grcengclub.com/chapters" class="btn btn-outline" target="_blank" rel="noopener">Start a chapter</a>
     </div>
@@ -37,9 +37,10 @@ layout: layouts/base.njk
           src="https://github.com/{{ lead.github }}.png?size=120"
           alt="{{ lead.name }}"
           class="chapter-lead-avatar"
-          width="64"
-          height="64"
+          width="56"
+          height="56"
           loading="lazy"
+          data-initial="{{ lead.name | first }}"
         >
         {% endif %}
         <div>
@@ -67,7 +68,7 @@ layout: layouts/base.njk
   </section>
 
   {% if content | trim %}
-  <section class="chapter-page-section chapter-page-body">
+  <section class="chapter-page-section chapter-page-body profile-panel">
     <h2>About this chapter</h2>
     {{ content | safe }}
   </section>

@@ -1,17 +1,17 @@
 ---
 title: "Senior GRC Engineer"
-company: "Example Security"
-slug: "example-security-senior-grc-engineer"
+company: "Northstar Cloud"
+slug: "northstar-cloud-senior-grc-engineer"
 status: "published"
-source: "Manual"
+source: "Direct"
 sources:
-  - "Manual"
-source_url: "https://example.com/careers"
-role_url: "https://example.com/careers/senior-grc-engineer"
-apply_url: "https://example.com/careers/senior-grc-engineer"
+  - "Direct"
+source_url: "https://northstarcloud.example/careers"
+role_url: "https://northstarcloud.example/careers/senior-grc-engineer"
+apply_url: "https://northstarcloud.example/careers/senior-grc-engineer"
 posted_date: "2026-04-06"
 expires_date: "2026-05-06"
-location: "Remote — United States"
+location: "Remote - United States"
 work_modes:
   - "Remote"
 job_types:
@@ -27,6 +27,10 @@ languages:
   - "Terraform"
 compensation: "$170k - $210k"
 summary: "Lead automation and control engineering across a growing GRC platform."
+hiring_contact:
+  name: "Maya Patel"
+  role: "Head of Security Compliance"
+  linkedin: "https://linkedin.com/in/maya-patel"
 ---
 
 ## Role overview
@@ -38,6 +42,11 @@ Describe the role, team, and mission in plain language.
 - Major responsibility
 - Major responsibility
 - Major responsibility
+
+## What we're looking for
+
+- Core experience or technical background
+- Framework or automation depth
 
 ## Why this role fits the directory
 

@@ -3,12 +3,18 @@ layout: layouts/base.njk
 permalink: /jobs/index.html
 eleventyComputed:
   title: "{{ collections.jobs.length }} Open GRC Engineering Jobs | GRC Engineer Directory"
-  description: "Browse {{ collections.jobs.length }} open GRC engineering, IT audit, and compliance roles by framework, specialization, and work mode. A free GRC Engineering Club job board."
+  description: "Browse {{ collections.jobs.length }} open GRC engineering, IT audit, and compliance roles by framework, specialization, and work mode. Hiring? Post a GRC job directly."
 ---
 <section class="hero page-hero">
-  <div class="hero-content">
-    <h1>Open GRC engineering roles</h1>
-    <p class="hero-tagline">Roles imported from public company job boards, filterable by framework, specialization, and work mode. "Listed" is the date the company published or last updated the posting.</p>
+  <div class="page-hero-grid">
+    <div>
+      <h1>Open GRC engineering roles</h1>
+      <p class="hero-tagline">Direct roles from hiring managers alongside postings imported from public security engineering boards, filterable by framework, specialization, and work mode.</p>
+    </div>
+    <div class="page-hero-cta">
+      <a href="/jobs/post/" class="btn btn-primary btn-lg">{% icon "plus", 16 %}<span>Post a job</span></a>
+      <a href="/hire/" class="btn btn-outline">Hire them now</a>
+    </div>
   </div>
 </section>
 
@@ -37,8 +43,9 @@ eleventyComputed:
   </div>
   {% else %}
   <div class="jobs-empty">
-    <h2>No jobs imported yet</h2>
-    <p>Run <code>npm run import:jobs</code> to pull in roles from the curated ATS board list. The board is automation-first and currently relies on public Greenhouse and Ashby sources.</p>
+    <h2>No jobs listed yet</h2>
+    <p>Hiring for a GRC engineering or compliance automation role? Publish your listing directly to the board.</p>
+    <a href="/jobs/post/" class="btn btn-primary">Post a job</a>
   </div>
   {% endif %}
 

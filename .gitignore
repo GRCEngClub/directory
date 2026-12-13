@@ -19,5 +19,8 @@ skills-lock.json
 # Local design and session notes
 .impeccable.md
 
+# Local promo videos
+videos/
+
 # OS clutter
 .DS_Store

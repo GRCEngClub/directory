@@ -1,3 +1,33 @@
+const fs = require("fs");
+const path = require("path");
+
+const iconCache = new Map();
+
+function loadPhosphorIcon(name, size, className) {
+  const safeName = String(name || "").replace(/[^a-z0-9-]/gi, "");
+  if (!safeName) return "";
+  if (!iconCache.has(safeName)) {
+    const svgPath = path.join(
+      __dirname,
+      "node_modules",
+      "@phosphor-icons",
+      "core",
+      "assets",
+      "regular",
+      safeName + ".svg"
+    );
+    iconCache.set(safeName, fs.readFileSync(svgPath, "utf8").trim());
+  }
+  const px = Number(size) || 16;
+  const cls = ["icon", className].filter(Boolean).join(" ");
+  return iconCache
+    .get(safeName)
+    .replace(
+      "<svg ",
+      `<svg width="${px}" height="${px}" class="${cls}" aria-hidden="true" focusable="false" `
+    );
+}
+
 function toValidDate(value) {
   if (!value) return null;
   const date = new Date(value);
@@ -108,8 +138,45 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.addPassthroughCopy("site/assets");
+  eleventyConfig.addPassthroughCopy({
+    "node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2":
+      "site/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2",
+    "node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-italic.woff2":
+      "site/assets/fonts/schibsted-grotesk-latin-wght-italic.woff2",
+    "node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-ext-wght-normal.woff2":
+      "site/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2",
+    "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2":
+      "site/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+    "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2":
+      "site/assets/fonts/ibm-plex-mono-latin-500-normal.woff2",
+    "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2":
+      "site/assets/fonts/ibm-plex-mono-latin-600-normal.woff2"
+  });
   eleventyConfig.addPassthroughCopy({ "site/CNAME": "CNAME" });
   eleventyConfig.addPassthroughCopy({ "site/logo.jpeg": "logo.jpeg" });
+
+  eleventyConfig.addShortcode("icon", function (name, size, className) {
+    return loadPhosphorIcon(name, size, className);
+  });
+
+  eleventyConfig.addFilter("isDirectJob", function (jobData) {
+    if (!jobData) return false;
+    const sources = asArray(jobData.sources).concat(jobData.source ? [jobData.source] : []);
+    return sources.some((s) => ["direct", "employer", "community", "manual"].includes(String(s).toLowerCase()));
+  });
+
+  eleventyConfig.addFilter("engineerMatchIndex", function (engineers) {
+    return (engineers || []).map((engineer) => ({
+      name: engineer.data.name || "",
+      github: engineer.data.github || "",
+      title: engineer.data.title || "",
+      company: engineer.data.company || "",
+      specializations: asArray(engineer.data.specializations).map((v) => String(v).toLowerCase()),
+      frameworks: asArray(engineer.data.frameworks).map((v) => String(v).toLowerCase()),
+      languages: asArray(engineer.data.languages).map((v) => String(v).toLowerCase()),
+      hireNow: Boolean(engineer.data.hire_now && engineer.data.hire_now.role)
+    }));
+  });
 
   eleventyConfig.addFilter("uniqueValues", function (collection, field) {
     const seen = new Map();

@@ -1,0 +1,316 @@
+---
+layout: layouts/base.njk
+title: Post a GRC Engineering Job - GRC Engineer Directory
+description: Hiring managers and recruiters can post open GRC engineering, compliance automation, risk, and AI governance roles directly to the GRC Engineering Club job board.
+permalink: /jobs/post/index.html
+---
+<section class="hero page-hero">
+  <div class="page-hero-grid">
+    <div>
+      <h1>Post a GRC engineering role</h1>
+      <p class="hero-tagline">Reach {{ collections.engineers.length }} GRC engineers directly. Tag your frameworks and stack to preview matching practitioners before you publish.</p>
+    </div>
+    <div class="page-hero-cta">
+      <a href="/jobs/" class="btn btn-outline">{% icon "arrow-left", 15 %}<span>Back to jobs</span></a>
+      <a href="/hire/" class="btn btn-outline">Hire them now</a>
+    </div>
+  </div>
+</section>
+
+<div class="post-job-page">
+  <div class="post-job-workspace">
+    <div>
+      <div class="step-indicator" id="job-step-indicator">
+        <button class="step active" type="button" data-step="1" aria-current="step"><span class="step-num">1</span> <span class="step-label">Role</span></button>
+        <button class="step" type="button" data-step="2" aria-disabled="true" disabled><span class="step-num">2</span> <span class="step-label">GRC Stack</span></button>
+        <button class="step" type="button" data-step="3" aria-disabled="true" disabled><span class="step-num">3</span> <span class="step-label">Details</span></button>
+        <button class="step" type="button" data-step="4" aria-disabled="true" disabled><span class="step-num">4</span> <span class="step-label">Publish</span></button>
+      </div>
+
+      <form id="post-job-form" class="submit-form" novalidate>
+        <!-- Step 1: Role & Company -->
+        <div class="form-step" data-step="1">
+          <h2 class="form-step-title">Role &amp; company <span class="form-required-note">* required</span></h2>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="job-title">Job title *</label>
+              <input type="text" id="job-title" name="title" required placeholder="Senior GRC Engineer">
+              <div class="form-error" id="error-title" aria-live="polite" aria-atomic="true"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="job-company">Company name *</label>
+              <input type="text" id="job-company" name="company" required placeholder="Northstar Cloud">
+              <div class="form-error" id="error-company" aria-live="polite" aria-atomic="true"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="job-location">Location *</label>
+              <input type="text" id="job-location" name="location" required placeholder="Remote - United States, or London, UK">
+              <div class="form-error" id="error-location" aria-live="polite" aria-atomic="true"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="job-compensation">Compensation range</label>
+              <input type="text" id="job-compensation" name="compensation" placeholder="$175k - $215k + equity">
+              <div class="form-hint">Optional, but listings with pay ranges get stronger replies.</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" id="label-work-modes">Work mode * <span class="form-hint-inline">select at least one</span></label>
+            <div class="chip-selector" id="chips-work-modes" data-field="work_modes" role="group" aria-labelledby="label-work-modes">
+              <button type="button" class="chip" data-value="Remote" aria-pressed="false">Remote</button>
+              <button type="button" class="chip" data-value="Hybrid" aria-pressed="false">Hybrid</button>
+              <button type="button" class="chip" data-value="On-site" aria-pressed="false">On-site</button>
+            </div>
+            <div class="form-error" id="error-work_modes" aria-live="polite" aria-atomic="true"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" id="label-job-types">Employment type * <span class="form-hint-inline">select at least one</span></label>
+            <div class="chip-selector" id="chips-job-types" data-field="job_types" role="group" aria-labelledby="label-job-types">
+              <button type="button" class="chip active" data-value="Full-time" aria-pressed="true">Full-time</button>
+              <button type="button" class="chip" data-value="Contract" aria-pressed="false">Contract</button>
+              <button type="button" class="chip" data-value="Part-time" aria-pressed="false">Part-time</button>
+              <button type="button" class="chip" data-value="Advisory" aria-pressed="false">Advisory</button>
+            </div>
+            <div class="form-error" id="error-job_types" aria-live="polite" aria-atomic="true"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="job-apply-url">Application URL *</label>
+            <div class="form-hint">Link directly to your ATS posting, careers page, or application form.</div>
+            <input type="url" id="job-apply-url" name="apply_url" required placeholder="https://boards.greenhouse.io/northstar/jobs/12345">
+            <div class="form-error" id="error-apply_url" aria-live="polite" aria-atomic="true"></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="job-role-url">Company careers page</label>
+              <input type="url" id="job-role-url" name="role_url" placeholder="https://northstarcloud.example/careers">
+              <div class="form-error" id="error-role_url" aria-live="polite" aria-atomic="true"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="job-duration">Listing duration</label>
+              <select id="job-duration" name="duration">
+                <option value="30" selected>30 days (standard)</option>
+                <option value="45">45 days</option>
+                <option value="60">60 days</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-nav">
+            <span></span>
+            <button type="button" class="btn btn-primary" data-next="2"><span>Next: GRC Stack</span>{% icon "arrow-right", 15 %}</button>
+          </div>
+        </div>
+
+        <!-- Step 2: GRC Stack & Matching -->
+        <div class="form-step" data-step="2" hidden>
+          <h2 class="form-step-title">GRC stack &amp; matching <span class="form-required-note">drives engineer matching</span></h2>
+
+          <div class="form-group">
+            <label class="form-label" id="label-job-specializations">Specializations * <span class="form-hint-inline">select at least one</span></label>
+            <div class="chip-selector" id="chips-job-specializations" data-field="specializations" role="group" aria-labelledby="label-job-specializations">
+              <button type="button" class="chip" data-value="Compliance Automation" aria-pressed="false">Compliance Automation</button>
+              <button type="button" class="chip" data-value="Cloud Security" aria-pressed="false">Cloud Security</button>
+              <button type="button" class="chip" data-value="Security Governance" aria-pressed="false">Security Governance</button>
+              <button type="button" class="chip" data-value="Risk Management" aria-pressed="false">Risk Management</button>
+              <button type="button" class="chip" data-value="Audit & Assurance" aria-pressed="false">Audit &amp; Assurance</button>
+              <button type="button" class="chip" data-value="AI Governance" aria-pressed="false">AI Governance</button>
+              <button type="button" class="chip" data-value="AI Security" aria-pressed="false">AI Security</button>
+              <button type="button" class="chip" data-value="Cloud Governance" aria-pressed="false">Cloud Governance</button>
+              <button type="button" class="chip" data-value="Third-Party Risk" aria-pressed="false">Third-Party Risk</button>
+              <button type="button" class="chip" data-value="Privacy" aria-pressed="false">Privacy</button>
+              <button type="button" class="chip" data-value="DevSecOps" aria-pressed="false">DevSecOps</button>
+              <button type="button" class="chip" data-value="Identity & Access Management" aria-pressed="false">Identity &amp; Access Management</button>
+              <button type="button" class="chip" data-value="Security Architecture" aria-pressed="false">Security Architecture</button>
+              <button type="button" class="chip" data-value="Vulnerability Management" aria-pressed="false">Vulnerability Management</button>
+            </div>
+            <div class="custom-chip-add">
+              <input type="text" id="custom-job-specialization" placeholder="Add another specialization" aria-label="Add custom specialization">
+              <button type="button" id="add-custom-job-specialization" class="btn btn-outline btn-sm">Add</button>
+            </div>
+            <div class="form-error" id="error-specializations" aria-live="polite" aria-atomic="true"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" id="label-job-frameworks">Frameworks</label>
+            <div class="chip-selector" id="chips-job-frameworks" data-field="frameworks" role="group" aria-labelledby="label-job-frameworks">
+              <button type="button" class="chip" data-value="SOC 2" aria-pressed="false">SOC 2</button>
+              <button type="button" class="chip" data-value="FedRAMP" aria-pressed="false">FedRAMP</button>
+              <button type="button" class="chip" data-value="ISO 27001" aria-pressed="false">ISO 27001</button>
+              <button type="button" class="chip" data-value="ISO 42001" aria-pressed="false">ISO 42001</button>
+              <button type="button" class="chip" data-value="NIST 800-53" aria-pressed="false">NIST 800-53</button>
+              <button type="button" class="chip" data-value="NIST 800-171" aria-pressed="false">NIST 800-171</button>
+              <button type="button" class="chip" data-value="NIST CSF" aria-pressed="false">NIST CSF</button>
+              <button type="button" class="chip" data-value="NIST AI RMF" aria-pressed="false">NIST AI RMF</button>
+              <button type="button" class="chip" data-value="HIPAA" aria-pressed="false">HIPAA</button>
+              <button type="button" class="chip" data-value="PCI-DSS" aria-pressed="false">PCI-DSS</button>
+              <button type="button" class="chip" data-value="GDPR" aria-pressed="false">GDPR</button>
+              <button type="button" class="chip" data-value="EU AI Act" aria-pressed="false">EU AI Act</button>
+              <button type="button" class="chip" data-value="CMMC" aria-pressed="false">CMMC</button>
+              <button type="button" class="chip" data-value="GovRAMP" aria-pressed="false">GovRAMP</button>
+              <button type="button" class="chip" data-value="HITRUST" aria-pressed="false">HITRUST</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" id="label-job-languages">Languages &amp; tools</label>
+            <div class="chip-selector" id="chips-job-languages" data-field="languages" role="group" aria-labelledby="label-job-languages">
+              <button type="button" class="chip" data-value="Python" aria-pressed="false">Python</button>
+              <button type="button" class="chip" data-value="Terraform" aria-pressed="false">Terraform</button>
+              <button type="button" class="chip" data-value="OPA/Rego" aria-pressed="false">OPA/Rego</button>
+              <button type="button" class="chip" data-value="SQL" aria-pressed="false">SQL</button>
+              <button type="button" class="chip" data-value="Go" aria-pressed="false">Go</button>
+              <button type="button" class="chip" data-value="Bash" aria-pressed="false">Bash</button>
+              <button type="button" class="chip" data-value="OSCAL" aria-pressed="false">OSCAL</button>
+              <button type="button" class="chip" data-value="JavaScript" aria-pressed="false">JavaScript</button>
+              <button type="button" class="chip" data-value="PowerShell" aria-pressed="false">PowerShell</button>
+              <button type="button" class="chip" data-value="Rust" aria-pressed="false">Rust</button>
+            </div>
+            <div class="custom-chip-add">
+              <input type="text" id="custom-job-language" placeholder="Add another tool or language" aria-label="Add custom language or tool">
+              <button type="button" id="add-custom-job-language" class="btn btn-outline btn-sm">Add</button>
+            </div>
+          </div>
+
+          <div class="form-nav">
+            <button type="button" class="btn btn-outline" data-prev="1">{% icon "arrow-left", 15 %}<span>Back</span></button>
+            <button type="button" class="btn btn-primary" data-next="3"><span>Next: Details</span>{% icon "arrow-right", 15 %}</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Role Details & Hiring Contact -->
+        <div class="form-step" data-step="3" hidden>
+          <h2 class="form-step-title">Role details &amp; hiring contact <span class="form-required-note">* required</span></h2>
+
+          <div class="form-group">
+            <label class="form-label" for="job-summary">Short summary *</label>
+            <div class="form-hint">One or two concise sentences shown at the top of the listing.</div>
+            <textarea id="job-summary" name="summary" rows="2" required placeholder="Own compliance automation and continuous control monitoring across AWS and Kubernetes for our FedRAMP High boundary."></textarea>
+            <div class="form-error" id="error-summary" aria-live="polite" aria-atomic="true"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="job-overview">Role overview *</label>
+            <div class="form-hint">Describe the team, the compliance or engineering problem you are solving, and the impact of this role.</div>
+            <textarea id="job-overview" name="overview" rows="4" required placeholder="You will partner with infrastructure, security, and audit teams to turn manual evidence collection into automated checks."></textarea>
+            <div class="form-error" id="error-overview" aria-live="polite" aria-atomic="true"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="job-responsibilities">What you will work on</label>
+            <div class="form-hint">One item per line. Each line renders as a bullet point.</div>
+            <textarea id="job-responsibilities" name="responsibilities" rows="4" placeholder="Build automated control tests in Python and Terraform&#10;Maintain continuous monitoring evidence for SOC 2 and FedRAMP&#10;Partner with engineering leads on secure cloud governance"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="job-requirements">What we are looking for</label>
+            <div class="form-hint">One item per line. Keep requirements grounded in the actual day-to-day work.</div>
+            <textarea id="job-requirements" name="requirements" rows="4" placeholder="3+ years in GRC engineering, security compliance, or cloud security&#10;Hands-on scripting or infrastructure-as-code experience&#10;Familiarity with SOC 2, ISO 27001, or FedRAMP controls"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="contact-name">Hiring contact name</label>
+              <input type="text" id="contact-name" name="contact_name" placeholder="Maya Patel">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-role">Hiring contact role</label>
+              <input type="text" id="contact-role" name="contact_role" placeholder="Head of Security Compliance or Technical Recruiter">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="contact-linkedin">Contact LinkedIn URL</label>
+              <input type="url" id="contact-linkedin" name="contact_linkedin" placeholder="https://linkedin.com/in/maya-patel">
+              <div class="form-error" id="error-contact_linkedin" aria-live="polite" aria-atomic="true"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-email">Contact email (public)</label>
+              <input type="email" id="contact-email" name="contact_email" placeholder="hiring@northstarcloud.example">
+              <div class="form-error" id="error-contact_email" aria-live="polite" aria-atomic="true"></div>
+            </div>
+          </div>
+
+          <div class="form-nav">
+            <button type="button" class="btn btn-outline" data-prev="2">{% icon "arrow-left", 15 %}<span>Back</span></button>
+            <button type="button" class="btn btn-primary" data-next="4"><span>Preview listing</span>{% icon "arrow-right", 15 %}</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Preview & Submit -->
+        <div class="form-step" data-step="4" hidden>
+          <h2 class="form-step-title">Preview &amp; publish</h2>
+          <p class="form-hint" style="margin-bottom: 1.25rem;">Review your listing below. When you submit via GitHub, we open a pre-filled issue with your readable job Markdown and our workflow opens a review pull request automatically.</p>
+
+          <div id="job-preview" class="job-preview-container"></div>
+
+          <div class="submit-actions">
+            <button type="button" class="btn btn-outline" data-prev="1">{% icon "arrow-left", 15 %}<span>Edit details</span></button>
+            <button type="button" id="btn-submit-job-github" class="btn btn-primary btn-lg">{% icon "paper-plane-tilt", 16 %}<span>Open Pre-filled GitHub Issue</span></button>
+          </div>
+
+          <div class="alt-submit-box">
+            <p><strong>No GitHub account?</strong> Copy the formatted job Markdown or email the listing directly to the GRC Engineering Club maintainers.</p>
+            <div class="bento-actions">
+              <button type="button" id="btn-copy-job-markdown" class="btn btn-outline btn-sm">{% icon "copy", 15 %}<span>Copy Markdown</span></button>
+              <a id="btn-email-job" href="mailto:hello@grcengclub.com" class="btn btn-outline btn-sm">{% icon "envelope", 15 %}<span>Email to club</span></a>
+            </div>
+          </div>
+          <p id="alt-copy-status" class="form-hint" aria-live="polite" style="margin-top: 0.5rem;"></p>
+
+          <div id="job-submit-fallback" class="submit-fallback" hidden tabindex="-1" aria-labelledby="job-fallback-heading">
+            <h3 id="job-fallback-heading">Finish publishing in GitHub</h3>
+            <p id="job-fallback-status" class="submit-fallback-status" aria-live="polite"></p>
+            <ol class="submit-fallback-steps">
+              <li>Open the pre-filled GitHub job submission issue (your Markdown is pre-filled when it fits in the URL).</li>
+              <li>If the issue body is blank, click <strong>Copy job Markdown</strong> and paste it into the issue body.</li>
+              <li>Click <strong>Submit new issue</strong> on GitHub.</li>
+              <li>Our workflow opens a pull request in <code>jobs/posted/</code> for quick maintainer approval.</li>
+            </ol>
+            <div class="submit-fallback-actions">
+              <button type="button" id="btn-copy-job-payload" class="btn btn-outline">Copy job Markdown</button>
+              <a id="job-issue-link" class="btn btn-primary" href="#" target="_blank" rel="noopener">Open GitHub job issue</a>
+            </div>
+            <details class="submit-payload-wrap">
+              <summary>Show job submission Markdown</summary>
+              <textarea id="job-submit-payload" rows="8" readonly spellcheck="false" aria-label="Job submission Markdown"></textarea>
+            </details>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <aside class="post-job-sidebar" aria-label="Live listing preview and matching engineers">
+      <div class="match-estimator-card">
+        <div class="match-estimator-header">
+          <span class="match-estimator-title">Directory match preview</span>
+          <span class="match-count-num" id="match-count-num">{{ collections.engineers.length }}</span>
+        </div>
+        <p class="match-summary-text" id="match-summary-text">Select specializations, frameworks, or languages to see how many GRC engineers in the directory match this role.</p>
+        <div class="match-sample-list" id="match-sample-list"></div>
+      </div>
+
+      <div class="live-card-preview">
+        <span class="live-card-preview-label">Live board card preview</span>
+        <div class="live-card-preview-box" id="live-card-preview-box">
+          <span class="tag tag-direct" style="align-self: flex-start;">Direct post</span>
+          <strong class="job-card-title" id="preview-card-title">Your GRC role title</strong>
+          <p class="job-card-meta" id="preview-card-company">Company name - Location</p>
+          <div class="tags" id="preview-card-tags">
+            <span class="tag tag-plain">Full-time</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script id="engineer-match-data" type="application/json">{{ collections.engineers | engineerMatchIndex | dump | safe }}</script>
+<script src="/site/assets/js/post-job.js"></script>

@@ -1,5 +1,6 @@
+{% set isDirect = job.data | isDirectJob %}
 <article
-  class="card job-card"
+  class="card job-card{% if isDirect %} job-card-direct{% endif %}"
   data-title="{{ job.data.title | lower }}"
   data-company="{{ job.data.company | companyName | lower }}"
   data-location="{{ (job.data.location or '') | lower }}"
@@ -13,6 +14,7 @@
 >
   <div class="job-card-role">
     <a href="{{ job.url }}" class="card-name job-card-title">{{ job.data.title }}</a>
+    {% if isDirect %}<span class="tag tag-direct" style="align-self: flex-start;">Direct post</span>{% endif %}
   </div>
 
   <div class="job-card-company-cell">
@@ -59,14 +61,14 @@
   <div class="job-card-posted-cell">
     <span class="job-card-cell-label">Listed</span>
     <strong>{% if job.data.posted_date %}{{ job.data.posted_date | readableDate }}{% else %}Not listed{% endif %}</strong>
-    {% if job.data.source == "Himalayas" %}<span class="job-card-source">via <a href="{{ job.data.source_url or 'https://himalayas.app' }}" target="_blank" rel="noopener">Himalayas</a></span>{% elif job.data.sources and job.data.sources.length %}<span class="job-card-source">via {{ job.data.sources[0] }}</span>{% endif %}
+    {% if job.data.source == "Himalayas" %}<span class="job-card-source">via <a href="{{ job.data.source_url or 'https://himalayas.app' }}" target="_blank" rel="noopener">Himalayas</a></span>{% elif isDirect %}<span class="job-card-source">Hiring team</span>{% elif job.data.sources and job.data.sources.length %}<span class="job-card-source">via {{ job.data.sources[0] }}</span>{% endif %}
   </div>
 
   <div class="card-actions job-card-actions">
     {% if job.data.apply_url %}
     <a href="{{ job.data.apply_url }}" class="card-contact" target="_blank" rel="noopener">
       <span>Apply</span>
-      <svg class="card-contact-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      {% icon "arrow-up-right", 14, "card-contact-icon" %}
       <span class="sr-only">: {{ job.data.title }} at {{ job.data.company | companyName }} (opens in new tab)</span>
     </a>
     {% endif %}

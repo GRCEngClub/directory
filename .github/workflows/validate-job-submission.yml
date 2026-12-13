@@ -1,0 +1,82 @@
+name: Validate Job Submission
+
+on:
+  pull_request:
+    paths:
+      - 'jobs/posted/*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Install yq
+        run: |
+          YQ_VERSION=v4.44.1
+          wget -qO /tmp/yq "https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}/yq_linux_amd64"
+          echo "6dc2d0cd4e0caca5aeffd0d784a48263591080e4a0895abe69f3a76eb50d1ba3  /tmp/yq" | sha256sum -c -
+          sudo mv /tmp/yq /usr/local/bin/yq
+          sudo chmod +x /usr/local/bin/yq
+
+      - name: Validate posted job listings
+        run: |
+          ERROR_COUNT=0
+          shopt -s nullglob
+
+          for file in jobs/posted/*.md; do
+            echo "Validating: $file"
+            frontmatter=$(awk 'BEGIN{c=0} /^---$/{c++;next} c==1' "$file")
+
+            for field in title company apply_url; do
+              val=$(echo "$frontmatter" | yq e ".$field" 2>/dev/null)
+              if [ -z "$val" ] || [ "$val" = "null" ]; then
+                echo "::error file=$file::Missing required field: $field"
+                ERROR_COUNT=$((ERROR_COUNT + 1))
+              fi
+            done
+
+            apply_url=$(echo "$frontmatter" | yq e '.apply_url' 2>/dev/null)
+            if [ -n "$apply_url" ] && [ "$apply_url" != "null" ]; then
+              if ! echo "$apply_url" | grep -qE '^https?://'; then
+                echo "::error file=$file::apply_url must start with http:// or https://"
+                ERROR_COUNT=$((ERROR_COUNT + 1))
+              fi
+            fi
+
+            spec_count=$(echo "$frontmatter" | yq e '.specializations | length' 2>/dev/null)
+            if [ "$spec_count" = "0" ] || [ -z "$spec_count" ]; then
+              echo "::error file=$file::Missing required field: specializations"
+              ERROR_COUNT=$((ERROR_COUNT + 1))
+            fi
+
+            if grep -qiE '<script|<iframe|<embed|<object|onerror=|onload=|onclick=|onmouseover=|javascript:' "$file"; then
+              echo "::error file=$file::File contains disallowed HTML or script content"
+              ERROR_COUNT=$((ERROR_COUNT + 1))
+            fi
+
+            if grep -qE '\{\{|\{%' "$file"; then
+              echo "::error file=$file::File contains disallowed template syntax"
+              ERROR_COUNT=$((ERROR_COUNT + 1))
+            fi
+          done
+
+          if [ $ERROR_COUNT -gt 0 ]; then
+            exit 1
+          fi
+
+      - name: Setup Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies and verify site build
+        run: |
+          npm ci
+          npm run build

@@ -6,14 +6,14 @@
       <button class="btn-clear" type="button" data-clear-filters data-compact-clear hidden>Clear</button>
     </div>
     <div class="filter-quick" role="group" aria-label="Quick filters">
+      <button class="filter-preset" type="button" data-work-modes="remote" aria-pressed="false">Remote</button>
       <button class="filter-preset" type="button" data-frameworks="fedramp" aria-pressed="false">FedRAMP</button>
       <button class="filter-preset" type="button" data-frameworks="soc 2" aria-pressed="false">SOC 2</button>
       <button class="filter-preset" type="button" data-specializations="cloud security" aria-pressed="false">Cloud security</button>
       <button class="filter-preset" type="button" data-specializations="compliance automation" aria-pressed="false">Compliance automation</button>
-      <button class="filter-preset" type="button" data-work-modes="remote" aria-pressed="false">Remote</button>
     </div>
     <button class="filter-toggle filter-command-trigger" type="button" data-filter-toggle aria-expanded="false" aria-controls="filter-panel">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      {% icon "magnifying-glass", 15 %}
       <span>Search &amp; filter</span>
       <kbd class="filter-shortcut" aria-hidden="true">/</kbd>
     </button>
@@ -34,7 +34,7 @@
 
     <div class="controls-bar">
       <div class="search-box">
-        <input type="search" id="search-input" placeholder="Search title, company, location, framework..." aria-label="Search jobs">
+        <input type="search" id="search-input" placeholder="Search title, company, location, or framework" aria-label="Search jobs">
       </div>
 
       <label class="sort-control" for="sort-select">
@@ -65,7 +65,7 @@
       <div class="filter-groups">
     <div class="filter-group open" data-group="specializations">
       <button class="filter-group-header" type="button" aria-expanded="true">
-        <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        {% icon "caret-right", 13, "chevron" %}
         <span>Specializations</span>
         <span class="count-badge" hidden>0</span>
       </button>
@@ -78,7 +78,7 @@
 
     <div class="filter-group" data-group="frameworks">
       <button class="filter-group-header" type="button" aria-expanded="false">
-        <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        {% icon "caret-right", 13, "chevron" %}
         <span>Frameworks</span>
         <span class="count-badge" hidden>0</span>
       </button>
@@ -91,7 +91,7 @@
 
     <div class="filter-group" data-group="workModes">
       <button class="filter-group-header" type="button" aria-expanded="false">
-        <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        {% icon "caret-right", 13, "chevron" %}
         <span>Work mode</span>
         <span class="count-badge" hidden>0</span>
       </button>
@@ -104,7 +104,7 @@
 
     <div class="filter-group" data-group="jobTypes">
       <button class="filter-group-header" type="button" aria-expanded="false">
-        <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        {% icon "caret-right", 13, "chevron" %}
         <span>Job type</span>
         <span class="count-badge" hidden>0</span>
       </button>
@@ -117,7 +117,7 @@
 
     <div class="filter-group" data-group="sources">
       <button class="filter-group-header" type="button" aria-expanded="false">
-        <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        {% icon "caret-right", 13, "chevron" %}
         <span>Source</span>
         <span class="count-badge" hidden>0</span>
       </button>

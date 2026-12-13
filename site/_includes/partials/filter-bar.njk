@@ -13,7 +13,7 @@
       <button class="filter-preset" type="button" data-available="consulting" aria-pressed="false">Consulting</button>
     </div>
     <button class="filter-toggle filter-command-trigger" type="button" data-filter-toggle aria-expanded="false" aria-controls="filter-panel">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      {% icon "magnifying-glass", 15 %}
       <span>Search &amp; filter</span>
       <kbd class="filter-shortcut" aria-hidden="true">/</kbd>
     </button>
@@ -65,7 +65,7 @@
       <div class="filter-groups">
     <div class="filter-group open" data-group="specializations">
       <button class="filter-group-header" type="button" aria-expanded="true">
-        <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        {% icon "caret-right", 13, "chevron" %}
         <span>Specializations</span>
         <span class="count-badge" hidden>0</span>
       </button>
@@ -79,7 +79,7 @@
 
     <div class="filter-group" data-group="frameworks">
       <button class="filter-group-header" type="button" aria-expanded="false">
-        <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        {% icon "caret-right", 13, "chevron" %}
         <span>Frameworks</span>
         <span class="count-badge" hidden>0</span>
       </button>
@@ -93,7 +93,7 @@
 
     <div class="filter-group" data-group="certifications">
       <button class="filter-group-header" type="button" aria-expanded="false">
-        <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        {% icon "caret-right", 13, "chevron" %}
         <span>Certifications</span>
         <span class="count-badge" hidden>0</span>
       </button>
@@ -107,7 +107,7 @@
 
     <div class="filter-group" data-group="languages">
       <button class="filter-group-header" type="button" aria-expanded="false">
-        <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        {% icon "caret-right", 13, "chevron" %}
         <span>Languages &amp; tools</span>
         <span class="count-badge" hidden>0</span>
       </button>
@@ -121,7 +121,7 @@
 
     <div class="filter-group" data-group="available">
       <button class="filter-group-header" type="button" aria-expanded="false">
-        <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        {% icon "caret-right", 13, "chevron" %}
         <span>Available for</span>
         <span class="count-badge" hidden>0</span>
       </button>

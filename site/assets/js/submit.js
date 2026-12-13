@@ -9,9 +9,9 @@
   var PROFILE_SUBMISSION_START = '<!-- PROFILE_SUBMISSION_START -->';
   var PROFILE_SUBMISSION_END = '<!-- PROFILE_SUBMISSION_END -->';
   var PREFILLED_ISSUE_BODY = [
-    'Paste the copied profile payload into this issue body, replacing this text, then click "Submit new issue".',
+    'Paste the copied profile Markdown into this issue body, replacing this text, then click "Submit new issue".',
     '',
-    'If the payload is not on your clipboard, return to the submit form and use "Copy profile payload" again.'
+    'If the Markdown is not on your clipboard, return to the submit form and click "Copy profile Markdown" again.'
   ].join('\n');
 
   var state = {
@@ -35,7 +35,14 @@
   function $$(sel) { return document.querySelectorAll(sel); }
 
   var githubInput = $('#field-github');
+  var fetchGithubBtn = $('#btn-fetch-github');
+  var githubFetchStatus = $('#github-fetch-status');
   var avatarPreview = $('#github-avatar-preview');
+  var hireNowCheckbox = $('#field-hire-now');
+  var hireNowFields = $('#hire-now-fields');
+  var hireRoleInput = $('#field-hire-role');
+  var hireWhereInput = $('#field-hire-where');
+  var directPrLink = $('#btn-submit-direct-pr');
   var certInput = $('#field-certifications');
   var certTagsEl = $('#cert-tags');
   var projectsList = $('#projects-list');
@@ -47,6 +54,7 @@
   var submitPayloadField = $('#submit-payload');
   var submitPayloadWrap = $('.submit-payload-wrap');
   var copyPayloadBtn = $('#btn-copy-payload');
+  var lastFetchedHandle = '';
 
   function normalizeGitHubUsername(value) {
     return (value || '').trim().toLowerCase();
@@ -69,17 +77,14 @@
 
     $$('.step-indicator .step').forEach(function (el) {
       var stepNumber = Number(el.dataset.step);
-      var isFuture = stepNumber > n;
       el.classList.toggle('active', stepNumber === n);
       el.classList.toggle('completed', stepNumber < n);
-      el.disabled = isFuture;
+      el.disabled = false;
+      el.removeAttribute('aria-disabled');
       if (stepNumber === n) {
         el.setAttribute('aria-current', 'step');
-        el.removeAttribute('aria-disabled');
       } else {
         el.removeAttribute('aria-current');
-        if (isFuture) el.setAttribute('aria-disabled', 'true');
-        else el.removeAttribute('aria-disabled');
       }
     });
 
@@ -88,10 +93,32 @@
     window.scrollTo({ top: 0, behavior: SCROLL_BEHAVIOR });
   }
 
+  function navigateToStep(target) {
+    if (target <= currentStep) {
+      showStep(target);
+      return;
+    }
+
+    if (target === 4) {
+      if (validateAllSteps()) showStep(4);
+      return;
+    }
+
+    for (var s = 1; s < target; s += 1) {
+      if (!validateStep(s, { deferFocus: true })) {
+        showStep(s);
+        focusFirstInvalidField();
+        return;
+      }
+    }
+    clearErrors();
+    showStep(target);
+  }
+
   document.addEventListener('click', function (event) {
     var button = event.target.closest('[data-next]');
     if (button) {
-      if (validateStep(currentStep)) showStep(Number(button.dataset.next));
+      navigateToStep(Number(button.dataset.next));
       return;
     }
 
@@ -103,12 +130,7 @@
 
   $$('.step-indicator .step').forEach(function (el) {
     el.addEventListener('click', function () {
-      var target = Number(el.dataset.step);
-      if (target < currentStep) {
-        showStep(target);
-      } else if (target === currentStep + 1 && validateStep(currentStep)) {
-        showStep(target);
-      }
+      navigateToStep(Number(el.dataset.step));
     });
   });
 
@@ -281,10 +303,126 @@
     });
   }
 
+  function fillIfEmpty(selector, value) {
+    var el = $(selector);
+    if (!el || !value || el.value.trim()) return false;
+    el.value = value;
+    return true;
+  }
+
+  async function importFromGitHub(force) {
+    if (!githubInput) return;
+    var username = normalizeGitHubUsername(githubInput.value);
+    githubInput.value = username;
+
+    if (!username || !GH_USERNAME_RE.test(username)) {
+      if (force) {
+        setError('github', 'Enter a valid GitHub username first.');
+        focusFirstInvalidField();
+      }
+      return;
+    }
+
+    if (!force && username === lastFetchedHandle) return;
+    lastFetchedHandle = username;
+
+    if (fetchGithubBtn) {
+      fetchGithubBtn.disabled = true;
+      fetchGithubBtn.textContent = 'Importing...';
+    }
+    if (githubFetchStatus) githubFetchStatus.textContent = 'Looking up @' + username + ' on GitHub...';
+
+    try {
+      var userRes = await fetch('https://api.github.com/users/' + encodeURIComponent(username));
+      if (!userRes.ok) {
+        if (githubFetchStatus) {
+          githubFetchStatus.textContent = userRes.status === 404
+            ? 'GitHub user @' + username + ' was not found.'
+            : 'Could not reach GitHub API right now. You can still fill out the form manually.';
+        }
+        return;
+      }
+
+      var user = await userRes.json();
+      var filledFields = [];
+
+      if (fillIfEmpty('#field-name', normalizeFreeText(user.name))) filledFields.push('name');
+      if (fillIfEmpty('#field-company', normalizeFreeText((user.company || '').replace(/^@/, '')))) filledFields.push('company');
+      if (fillIfEmpty('#field-location', normalizeFreeText(user.location))) filledFields.push('location');
+      if (fillIfEmpty('#field-twitter', user.twitter_username ? '@' + user.twitter_username : '')) filledFields.push('X');
+
+      var blog = normalizeFreeText(user.blog);
+      if (blog && !/^https?:\/\//i.test(blog)) blog = 'https://' + blog;
+      if (blog && isValidHttpUrl(blog) && fillIfEmpty('#field-blog', blog)) filledFields.push('website');
+
+      if (fillIfEmpty('#field-about', normalizeFreeText(user.bio))) filledFields.push('bio');
+
+      var importedRepos = 0;
+      if (state.projects.length === 0) {
+        try {
+          var reposRes = await fetch('https://api.github.com/users/' + encodeURIComponent(username) + '/repos?sort=updated&per_page=6&type=owner');
+          if (reposRes.ok) {
+            var repos = await reposRes.json();
+            if (Array.isArray(repos)) {
+              repos
+                .filter(function (repo) { return !repo.fork && repo.name && repo.html_url; })
+                .slice(0, 3)
+                .forEach(function (repo) {
+                  state.projects.push({
+                    name: repo.name,
+                    url: repo.html_url,
+                    description: normalizeFreeText(repo.description || '')
+                  });
+                  importedRepos += 1;
+                });
+              if (importedRepos > 0) renderProjects();
+            }
+          }
+        } catch (repoErr) {}
+      }
+
+      if (githubFetchStatus) {
+        if (filledFields.length || importedRepos) {
+          var parts = [];
+          if (filledFields.length) parts.push(filledFields.join(', '));
+          if (importedRepos) parts.push(importedRepos + ' ' + (importedRepos === 1 ? 'repo' : 'repos'));
+          githubFetchStatus.textContent = 'Imported from @' + username + ': ' + parts.join(' + ') + '. Review or edit on the next steps.';
+        } else {
+          githubFetchStatus.textContent = 'Verified @' + username + ' on GitHub (existing form fields left unchanged).';
+        }
+      }
+    } catch (err) {
+      if (githubFetchStatus) {
+        githubFetchStatus.textContent = 'Could not fetch GitHub profile details right now. You can continue filling out the form manually.';
+      }
+    } finally {
+      if (fetchGithubBtn) {
+        fetchGithubBtn.disabled = false;
+        fetchGithubBtn.textContent = 'Import from GitHub';
+      }
+    }
+  }
+
+  if (fetchGithubBtn) {
+    fetchGithubBtn.addEventListener('click', function () {
+      importFromGitHub(true);
+    });
+  }
+
+  if (hireNowCheckbox && hireNowFields) {
+    hireNowCheckbox.addEventListener('change', function () {
+      hireNowFields.hidden = !hireNowCheckbox.checked;
+      clearFieldError('hire_role');
+    });
+  }
+
   if (githubInput) {
     githubInput.addEventListener('input', function () {
       clearFieldError('github');
-      if (!githubInput.value.trim()) avatarPreview.hidden = true;
+      if (!githubInput.value.trim()) {
+        avatarPreview.hidden = true;
+        if (githubFetchStatus) githubFetchStatus.textContent = '';
+      }
     });
 
     githubInput.addEventListener('blur', function () {
@@ -306,6 +444,7 @@
         avatarPreview.hidden = true;
       };
       image.src = 'https://github.com/' + username + '.png?size=80';
+      importFromGitHub(false);
     });
   }
 
@@ -313,6 +452,7 @@
     switch (field) {
       case 'github': return githubInput;
       case 'name': return $('#field-name');
+      case 'hire_role': return hireRoleInput;
       case 'linkedin': return $('#field-linkedin');
       case 'blog': return $('#field-blog');
       case 'specializations': return $('#chips-specializations');
@@ -349,7 +489,7 @@
     $$('.form-error').forEach(function (el) {
       el.textContent = '';
     });
-    ['github', 'name', 'linkedin', 'blog', 'specializations', 'projects'].forEach(clearFieldError);
+    ['github', 'name', 'hire_role', 'linkedin', 'blog', 'specializations', 'projects'].forEach(clearFieldError);
   }
 
   function setError(field, message, targetOverride) {
@@ -422,6 +562,11 @@
 
       if (state.specializations.length === 0) {
         setError('specializations', 'Select at least one specialization.');
+        valid = false;
+      }
+
+      if (hireNowCheckbox && hireNowCheckbox.checked && !normalizeFreeText(hireRoleInput ? hireRoleInput.value : '')) {
+        setError('hire_role', 'Add the role you are targeting so hiring teams know what to reach out about.');
         valid = false;
       }
     }
@@ -545,6 +690,12 @@
       });
     }
 
+    if (data.hire_now && data.hire_now.role) {
+      lines.push('hire_now:');
+      lines.push('  role: "' + escYaml(data.hire_now.role) + '"');
+      if (data.hire_now.where) lines.push('  where: "' + escYaml(data.hire_now.where) + '"');
+    }
+
     if (data.projects.length) {
       lines.push('projects:');
       data.projects.forEach(function (project) {
@@ -560,7 +711,7 @@
     if (data.about) {
       lines.push('## About Me');
       lines.push('');
-      lines.push(data.about);
+      lines.push(sanitizeNunjucks(data.about));
       lines.push('');
     }
 
@@ -569,7 +720,7 @@
       lines.push('');
       data.highlights.split('\n').forEach(function (line) {
         var trimmed = stripLeadingBullet(line.trim());
-        if (trimmed) lines.push('- ' + trimmed);
+        if (trimmed) lines.push('- ' + sanitizeNunjucks(trimmed));
       });
       lines.push('');
     }
@@ -577,7 +728,7 @@
     if (data.contact) {
       lines.push('## Get in Touch');
       lines.push('');
-      lines.push(data.contact);
+      lines.push(sanitizeNunjucks(data.contact));
       lines.push('');
     }
 
@@ -601,6 +752,12 @@
       languages: state.languages.slice(),
       certifications: state.certifications.slice(),
       available_for: state.available_for.slice(),
+      hire_now: (hireNowCheckbox && hireNowCheckbox.checked && normalizeFreeText(hireRoleInput ? hireRoleInput.value : ''))
+        ? {
+            role: normalizeFreeText(hireRoleInput.value),
+            where: normalizeFreeText(hireWhereInput ? hireWhereInput.value : '')
+          }
+        : null,
       projects: state.projects
         .map(function (project) {
           return {
@@ -624,6 +781,10 @@
     html += '<img class="profile-avatar" src="' + escHtml(avatarUrl) + '" alt="' + escHtml(data.name) + '">';
     html += '<div>';
     html += '<div class="profile-name">' + escHtml(data.name) + '</div>';
+
+    if (data.hire_now && data.hire_now.role) {
+      html += '<p class="profile-hire-now"><span class="hire-badge">Hire now</span> <span>Looking for ' + escHtml(data.hire_now.role) + (data.hire_now.where ? ' - ' + escHtml(data.hire_now.where) : '') + '</span></p>';
+    }
 
     if (data.title) {
       html += '<div class="profile-title">' + escHtml(data.title) + (data.company ? ' at ' + escHtml(data.company) : '') + '</div>';
@@ -721,27 +882,45 @@
     }
 
     $('#profile-preview').innerHTML = html;
+
+    if (directPrLink && data.github) {
+      var md = generateMarkdown();
+      var directUrl = 'https://github.com/' + REPO_OWNER + '/' + REPO_NAME + '/new/main/engineers'
+        + '?filename=' + encodeURIComponent(data.github + '.md')
+        + '&value=' + encodeURIComponent(md);
+      directPrLink.href = directUrl.length <= 7500
+        ? directUrl
+        : 'https://github.com/' + REPO_OWNER + '/' + REPO_NAME + '/new/main/engineers?filename=' + encodeURIComponent(data.github + '.md');
+    }
+  }
+
+  function sanitizeMarkers(value) {
+    return String(value || '')
+      .replace(/<!--\s*PROFILE_SUBMISSION_(?:START|END)\s*-->/gi, '')
+      .replace(/````/g, '```');
   }
 
   function buildSubmissionPayload(markdown) {
-    var payloadJson = JSON.stringify({ version: 1, markdown: markdown });
-    return PROFILE_SUBMISSION_START + '\n' + toBase64(payloadJson) + '\n' + PROFILE_SUBMISSION_END;
+    var clean = sanitizeMarkers(markdown).trim();
+    return PROFILE_SUBMISSION_START + '\n````markdown\n' + clean + '\n````\n' + PROFILE_SUBMISSION_END;
   }
 
-  function buildIssueUrl(title) {
-    return 'https://github.com/' + REPO_OWNER + '/' + REPO_NAME + '/issues/new'
+  function buildIssueUrl(title, payload) {
+    var base = 'https://github.com/' + REPO_OWNER + '/' + REPO_NAME + '/issues/new'
       + '?title=' + encodeURIComponent(title)
-      + '&body=' + encodeURIComponent(PREFILLED_ISSUE_BODY)
       + '&labels=' + encodeURIComponent('profile-submission');
-  }
 
-  function toBase64(value) {
-    var bytes = new TextEncoder().encode(value);
-    var binary = '';
-    bytes.forEach(function (byte) {
-      binary += String.fromCharCode(byte);
-    });
-    return window.btoa(binary);
+    if (payload) {
+      var prefilled = base + '&body=' + encodeURIComponent(payload);
+      if (prefilled.length <= 6500) {
+        return { url: prefilled, prefilled: true };
+      }
+    }
+
+    return {
+      url: base + '&body=' + encodeURIComponent(PREFILLED_ISSUE_BODY),
+      prefilled: false
+    };
   }
 
   async function copyTextToClipboard(value) {
@@ -787,24 +966,31 @@
     submitBtn.textContent = isBusy ? 'Preparing GitHub submission issue…' : submitBtn.dataset.defaultLabel;
   }
 
-  function showSubmitFallback(copyWorked, issueOpened) {
+  function showSubmitFallback(copyWorked, issueOpened, wasPrefilled) {
     if (!submitFallback || !submitFallbackStatus || !submitIssueLink || !submitPayloadField) return;
 
     submitFallback.hidden = false;
     submitIssueLink.href = submitState.issueUrl;
     submitPayloadField.value = submitState.payload;
 
-    var message = copyWorked
-      ? 'Profile payload copied. Paste it into the GitHub issue body before you submit the issue.'
-      : 'Automatic copy did not work. Use the button below or copy the payload from the expandable panel before submitting the GitHub issue.';
+    var message;
+    if (wasPrefilled) {
+      message = issueOpened
+        ? 'Your GitHub issue opened with your profile Markdown already filled in. Just click "Submit new issue" on GitHub.'
+        : 'Your profile Markdown is ready and pre-filled. Click "Open GitHub submission issue" below and submit the issue.';
+    } else {
+      message = copyWorked
+        ? 'Profile Markdown copied. Paste it into the GitHub issue body before you submit the issue.'
+        : 'Automatic copy did not work. Use the button below or copy the Markdown from the expandable panel before submitting the GitHub issue.';
 
-    if (!issueOpened) {
-      message += ' GitHub did not open automatically, so use the "Open GitHub submission issue" button below.';
+      if (!issueOpened) {
+        message += ' GitHub did not open automatically, so use the "Open GitHub submission issue" button below.';
+      }
     }
 
     submitFallbackStatus.textContent = message;
 
-    if (!copyWorked && submitPayloadWrap) {
+    if (!wasPrefilled && !copyWorked && submitPayloadWrap) {
       submitPayloadWrap.open = true;
     }
 
@@ -817,8 +1003,8 @@
       if (!submitState.payload) return;
       var copied = await copyTextToClipboard(submitState.payload);
       submitFallbackStatus.textContent = copied
-        ? 'Profile payload copied again. Paste it into the GitHub issue body, then submit the issue.'
-        : 'Copy still needs to happen manually. Select the payload below and copy it into the GitHub issue body.';
+        ? 'Profile Markdown copied again. Paste it into the GitHub issue body, then submit the issue.'
+        : 'Copy still needs to happen manually. Select the Markdown below and copy it into the GitHub issue body.';
       if (!copied && submitPayloadWrap) submitPayloadWrap.open = true;
     });
   }
@@ -836,7 +1022,8 @@
         var popup = window.open('', '_blank');
 
         submitState.payload = buildSubmissionPayload(markdown);
-        submitState.issueUrl = buildIssueUrl(issueTitle);
+        var built = buildIssueUrl(issueTitle, submitState.payload);
+        submitState.issueUrl = built.url;
 
         var copied = await copyTextToClipboard(submitState.payload);
         if (popup) {
@@ -844,12 +1031,30 @@
           popup.location = submitState.issueUrl;
         }
 
-        showSubmitFallback(copied, Boolean(popup));
+        showSubmitFallback(copied, Boolean(popup), built.prefilled);
       } finally {
         setSubmitButtonBusy(false);
       }
     });
   }
+
+  // Prefill from URL params (e.g. chapter meetup QR codes: /submit/?location=Washington,%20DC&hire_now=1)
+  (function applyUrlPrefill() {
+    if (typeof URLSearchParams !== 'function') return;
+    var params = new URLSearchParams(window.location.search);
+    var gh = normalizeGitHubUsername(params.get('github') || '');
+    if (gh && githubInput) {
+      githubInput.value = gh;
+      githubInput.dispatchEvent(new Event('blur'));
+    }
+    fillIfEmpty('#field-name', normalizeFreeText(params.get('name') || ''));
+    fillIfEmpty('#field-company', normalizeFreeText(params.get('company') || ''));
+    fillIfEmpty('#field-location', normalizeFreeText(params.get('location') || ''));
+    if (params.get('hire_now') === '1' && hireNowCheckbox && hireNowFields) {
+      hireNowCheckbox.checked = true;
+      hireNowFields.hidden = false;
+    }
+  })();
 
   function escHtml(value) {
     var div = document.createElement('div');
@@ -857,8 +1062,16 @@
     return div.innerHTML;
   }
 
+  function sanitizeNunjucks(value) {
+    return String(value || '')
+      .replace(/\{\{/g, '{ {')
+      .replace(/\}\}/g, '} }')
+      .replace(/\{%/g, '{ %')
+      .replace(/%\}/g, '% }');
+  }
+
   function escYaml(value) {
-    return value
+    return sanitizeNunjucks(value)
       .replace(/\\/g, '\\\\')
       .replace(/"/g, '\\"')
       .replace(/\n/g, '\\n')

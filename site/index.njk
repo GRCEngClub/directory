@@ -1,39 +1,161 @@
 ---
 layout: layouts/home.njk
-title: GRC Engineer Directory - Find a GRC Engineer to Hire
+title: GRC Engineer Directory - Find GRC Engineers & Open Roles
 permalink: /index.html
 ---
+{% set activeJobs = collections.jobs %}
+{% set chapterLeads = collections.chapters %}
+{% set engineerCount = collections.engineers.length %}
+
 <section class="hero" id="hero">
-  <div class="hero-content">
-    <h1>Find engineers by the work they do.</h1>
-    <p class="hero-tagline">GRC practitioners to hire, bring in as consultants, or learn from, searchable by specialization, framework, and tooling.</p>
+  <div class="hero-split">
+    <div class="hero-copy">
+      <h1>Where GRC engineers and hiring teams meet.</h1>
+      <p class="hero-tagline">Search {{ engineerCount }} GRC Engineering Club practitioners by framework and tooling, browse {{ activeJobs.length }} open roles, or post your GRC position.</p>
+      <div class="hero-actions">
+        <a href="/jobs/post/" class="btn btn-primary btn-lg">{% icon "plus", 16 %}<span>Post a job</span></a>
+        <a href="/jobs/" class="btn btn-outline btn-lg">{% icon "briefcase", 16 %}<span>Browse jobs</span></a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img
+        src="/site/assets/images/hero-grc.jpg"
+        alt="GRC Engineering Club members at the New York City Beyond the Checklist roundtable"
+        width="1400"
+        height="935"
+        loading="eager"
+        fetchpriority="high"
+      >
+    </div>
+  </div>
+</section>
+
+<section class="audience-band" aria-label="Choose your path">
+  <div class="audience-bento">
+    <div class="bento-tile">
+      <div>
+        <div class="bento-kicker">{% icon "briefcase", 16 %}<span>For job seekers</span></div>
+        <h2>Find GRC roles matched to your stack.</h2>
+        <p>Filter curated roles across FedRAMP, SOC 2, ISO 27001, and AI governance, or add your profile so hiring managers can find you directly.</p>
+      </div>
+      <div>
+        <div class="bento-stats">
+          <div class="bento-stat">
+            <span class="bento-stat-value">{{ activeJobs.length }}</span>
+            <span class="bento-stat-label">open roles</span>
+          </div>
+          <div class="bento-stat">
+            <span class="bento-stat-value">{{ chapterLeads.length }}</span>
+            <span class="bento-stat-label">local chapters</span>
+          </div>
+        </div>
+        <div class="bento-actions" style="margin-top: 1.1rem;">
+          <a href="/jobs/" class="btn btn-outline">Browse jobs</a>
+          <a href="/submit/" class="btn btn-ghost">Submit profile {% icon "arrow-right", 14 %}</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento-tile bento-tile-hiring">
+      <div class="bento-tile-hiring-body">
+        <div>
+          <div class="bento-kicker">{% icon "users", 16 %}<span>For hiring teams</span></div>
+          <h2>Hire engineers who build compliance in code.</h2>
+          <p>Post an open GRC role to reach community practitioners, or contact Get Hired Month engineers ready to interview now.</p>
+        </div>
+        <div>
+          <div class="bento-stats">
+            <div class="bento-stat">
+              <span class="bento-stat-value">{{ engineerCount }}</span>
+              <span class="bento-stat-label">practitioners</span>
+            </div>
+            {% if collections.hireNow.length %}
+            <div class="bento-stat">
+              <span class="bento-stat-value">{{ collections.hireNow.length }}</span>
+              <span class="bento-stat-label">ready to hire</span>
+            </div>
+            {% endif %}
+          </div>
+          <div class="bento-actions" style="margin-top: 1.1rem;">
+            <a href="/jobs/post/" class="btn btn-primary">Post a job</a>
+            {% if collections.hireNow.length %}
+            <a href="/hire/" class="btn btn-outline">Hire them now</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="bento-tile-media">
+        <img
+          src="/site/assets/images/hiring-editorial.jpg"
+          alt="GRC Engineering Club founder AJ Yawn speaking at the Washington DC chapter kickoff"
+          width="1200"
+          height="801"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+    </div>
   </div>
 </section>
 
 {% if collections.hireNow.length %}
-<section class="jobs-preview hire-preview" aria-labelledby="hire-preview-heading">
-  <div class="jobs-preview-header">
-    <div>
+<section class="spotlight-section" aria-labelledby="hire-preview-heading">
+  <div class="section-header-bar">
+    <div class="section-header-stack">
       <h2 id="hire-preview-heading">Hire them now</h2>
-      <p class="jobs-preview-copy">{{ collections.hireNow.length }} club members from Get Hired Month are looking right now. Reach out to them directly.</p>
+      <p class="section-lead">{{ collections.hireNow.length }} club members from Get Hired Month are actively interviewing. Reach out to them directly.</p>
     </div>
-    <a href="/hire/" class="btn btn-outline">See all {{ collections.hireNow.length }}</a>
+    <a href="/hire/" class="btn btn-outline">Hire them now {% icon "arrow-right", 14 %}</a>
   </div>
-  <div class="directory hire-preview-list">
-    <div class="card-grid">
-      {% for engineer in collections.hireNow %}
-        {% if loop.index0 < 3 %}
-          {% set paged = false %}
-          {% include "partials/engineer-card.njk" %}
+  <div class="spotlight-grid">
+    {% for engineer in collections.hireNow %}
+      {% if loop.index0 < 3 %}
+      {% set profileUrl = "/engineers/" + engineer.data.github + "/" %}
+      <article class="spotlight-card">
+        <div class="spotlight-card-top">
+          <img
+            src="https://github.com/{{ engineer.data.github }}.png?size=96"
+            alt=""
+            class="spotlight-avatar"
+            width="48"
+            height="48"
+            loading="lazy"
+            decoding="async"
+            data-initial="{{ engineer.data.name | first }}"
+          >
+          <div class="card-identity">
+            <a href="{{ profileUrl }}" class="spotlight-name">{{ engineer.data.name }}</a>
+            {% if engineer.data.title %}<p class="spotlight-sub">{{ engineer.data.title }}</p>{% endif %}
+          </div>
+        </div>
+        <div class="spotlight-seeking">
+          <span class="spotlight-seeking-label">Targeting</span>
+          {{ engineer.data.hire_now.role }}{% if engineer.data.hire_now.where %} - {{ engineer.data.hire_now.where }}{% endif %}
+        </div>
+        {% if engineer.data.specializations and engineer.data.specializations.length %}
+        <div class="tags">
+          {% for spec in engineer.data.specializations %}
+            {% if loop.index0 < 3 %}<span class="tag tag-accent">{{ spec }}</span>{% endif %}
+          {% endfor %}
+        </div>
         {% endif %}
-      {% endfor %}
-    </div>
+        <div class="spotlight-footer">
+          {% if engineer.data.location %}<span class="card-location">{{ engineer.data.location }}</span>{% else %}<span></span>{% endif %}
+          {% for social in socials %}
+            {% if (social.key == "linkedin" and engineer.data.linkedin) or (social.key == "github" and not engineer.data.linkedin) %}
+            <a href="{{ social | socialUrl(engineer.data[social.key]) }}" class="card-contact" target="_blank" rel="noopener">
+              <span class="card-contact-icon" aria-hidden="true">{{ social.icon | safe }}</span>
+              <span>{{ social.label }}</span>
+            </a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </article>
+      {% endif %}
+    {% endfor %}
   </div>
 </section>
 {% endif %}
-
-{% set activeJobs = collections.jobs %}
-{% set chapterLeads = collections.chapters %}
 
 {% include "partials/filter-bar.njk" %}
 
@@ -51,7 +173,6 @@ permalink: /index.html
       {% include "partials/engineer-card.njk" %}
     {% endfor %}
   </div>
-  {% set engineerCount = collections.engineers.length %}
   <div class="show-more" data-show-more{% if engineerCount <= 30 %} hidden{% endif %}>
     <p class="show-more-status" data-show-more-status aria-live="polite">Showing 30 of {{ engineerCount }}</p>
     <button type="button" class="btn btn-outline">Show {{ 30 if engineerCount - 30 > 30 else engineerCount - 30 }} more</button>
@@ -69,9 +190,11 @@ permalink: /index.html
   { title: "Available for", field: "available_for", key: "available" }
 ] %}
 <section class="browse" aria-labelledby="browse-heading">
-  <div class="browse-header">
-    <h2 id="browse-heading">Browse the directory</h2>
-    <p class="browse-intro">The most common skills and frameworks across {{ collections.engineers.length }} profiles. Select one to filter the list.</p>
+  <div class="section-header-bar">
+    <div class="section-header-stack">
+      <h2 id="browse-heading">Browse by expertise</h2>
+      <p class="section-lead">Most common skills and frameworks across {{ engineerCount }} practitioner profiles. Select any row to filter the directory.</p>
+    </div>
   </div>
   <div class="browse-grid">
     {% for group in browseGroups %}
@@ -83,8 +206,11 @@ permalink: /index.html
         {% for row in rows %}
         <li>
           <a href="/?{{ group.key }}={{ row.value | urlencode }}#directory" class="browse-row" style="--share-ratio: {{ (row.count / maxCount) | round(3) }}">
-            <span class="browse-label">{% if group.key == "available" %}{{ row.label | availabilityLabel }}{% else %}{{ row.label }}{% endif %}</span>
-            <span class="browse-count">{{ row.count }}</span>
+            <span class="browse-row-top">
+              <span class="browse-label">{% if group.key == "available" %}{{ row.label | availabilityLabel }}{% else %}{{ row.label }}{% endif %}</span>
+              <span class="browse-count">{{ row.count }}</span>
+            </span>
+            <span class="browse-bar" aria-hidden="true"></span>
           </a>
         </li>
         {% endfor %}
@@ -94,48 +220,102 @@ permalink: /index.html
   </div>
 </section>
 
-<section class="jobs-preview chapters-preview" aria-labelledby="chapters-preview-heading">
-  <div class="jobs-preview-header">
-    <div>
-      <h2 id="chapters-preview-heading">Chapter leads</h2>
-      <p class="jobs-preview-copy">The people organizing GRC Engineering Club chapters, city by city.</p>
+<section class="jobs-band" aria-labelledby="jobs-preview-heading">
+  <div class="section-header-bar">
+    <div class="section-header-stack">
+      <h2 id="jobs-preview-heading">Open GRC engineering roles</h2>
+      <p class="section-lead">Direct postings from hiring managers alongside roles curated from public security engineering boards.</p>
     </div>
-    <a href="/chapters/" class="btn btn-outline">All chapters</a>
+    <a href="/jobs/" class="btn btn-outline">Browse jobs {% icon "arrow-right", 14 %}</a>
   </div>
 
-  {% if chapterLeads.length %}
-  <div class="card-grid chapters-preview-grid">
-    {% for chapter in chapterLeads %}
-      {% if loop.index0 < 3 %}
-        {% include "partials/chapter-card.njk" %}
+  <div class="jobs-band-grid">
+    <div class="jobs-feed">
+      {% if activeJobs.length %}
+        {% for job in activeJobs %}
+          {% if loop.index0 < 4 %}
+          <article class="job-snippet-card{% if job.data | isDirectJob %} job-card-direct{% endif %}">
+            <div class="job-snippet-main">
+              <a href="{{ job.url }}" class="job-snippet-title">{{ job.data.title }}</a>
+              <p class="job-snippet-meta">
+                {{ job.data.company | companyName }}{% if job.data.location %} - {{ job.data.location }}{% endif %}
+              </p>
+              <div class="tags">
+                {% if job.data | isDirectJob %}<span class="tag tag-direct">Direct post</span>{% endif %}
+                {% if job.data.work_modes and job.data.work_modes.length %}<span class="tag tag-plain">{{ job.data.work_modes[0] }}</span>{% endif %}
+                {% if job.data.compensation %}<span class="tag tag-accent">{{ job.data.compensation }}</span>{% endif %}
+                {% if job.data.frameworks and job.data.frameworks.length %}
+                  {% for fw in job.data.frameworks %}
+                    {% if loop.index0 < 2 %}<span class="tag tag-outline">{{ fw }}</span>{% endif %}
+                  {% endfor %}
+                {% endif %}
+              </div>
+            </div>
+            <div class="job-snippet-side">
+              {% if job.data.posted_date %}<span class="job-snippet-date">{{ job.data.posted_date | readableDate }}</span>{% endif %}
+              <span class="btn btn-ghost btn-sm" aria-hidden="true">View role {% icon "arrow-right", 14 %}</span>
+            </div>
+          </article>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        <div class="jobs-empty">
+          <p>No roles are currently listed. Hiring managers can publish a role directly to the board.</p>
+        </div>
       {% endif %}
-    {% endfor %}
+    </div>
+
+    <aside class="employer-callout" aria-label="Post a role">
+      <h3>Hiring a GRC engineer?</h3>
+      <p>Publish your role directly to the GRC Engineering Club board for free. Every listing automatically surfaces matching practitioners from the directory.</p>
+      <ul class="employer-callout-list">
+        <li>{% icon "check-circle", 16 %}<span>Tag required frameworks like FedRAMP, SOC 2, ISO 27001, and AI governance.</span></li>
+        <li>{% icon "check-circle", 16 %}<span>See overlapping directory engineers live before you publish.</span></li>
+        <li>{% icon "check-circle", 16 %}<span>Include a hiring manager or recruiter contact alongside your apply link.</span></li>
+      </ul>
+      <a href="/jobs/post/" class="btn btn-primary btn-lg">{% icon "plus", 16 %}<span>Post a job</span></a>
+    </aside>
   </div>
-  {% else %}
-  <p class="jobs-preview-empty">Chapter lead listings are coming soon. See <a href="https://grcengclub.com/chapters" target="_blank" rel="noopener">grcengclub.com/chapters</a> to start or join a chapter.</p>
-  {% endif %}
 </section>
 
-<section class="jobs-preview" aria-labelledby="jobs-preview-heading">
-  <div class="jobs-preview-header">
-    <div>
-      <h2 id="jobs-preview-heading">Open GRC engineering roles</h2>
-      <p class="jobs-preview-copy">Roles imported from public company job boards and curated by the GRC Engineering Club.</p>
+<section class="chapters-band" aria-labelledby="chapters-preview-heading">
+  <div class="chapters-feature">
+    <div class="chapters-feature-media">
+      <img
+        src="/site/assets/images/chapters-editorial.jpg"
+        alt="GRC Engineering Club Washington DC chapter kickoff session with local practitioners"
+        width="1400"
+        height="935"
+        loading="lazy"
+        decoding="async"
+      >
     </div>
-    <a href="/jobs/" class="btn btn-outline">All jobs</a>
-  </div>
-
-  {% if activeJobs.length %}
-  <div class="card-grid jobs-preview-grid">
-    {% for job in activeJobs %}
-      {% if loop.index0 < 3 %}
-        {% include "partials/job-card.njk" %}
+    <div class="chapters-feature-body">
+      <div class="section-header-stack">
+        <h2 id="chapters-preview-heading">Local chapters worldwide</h2>
+        <p class="section-lead">Connect with {{ chapterLeads.length }} GRC Engineering Club chapters organizing in-person meetups, workshops, and hiring circles city by city.</p>
+      </div>
+      {% if chapterLeads.length %}
+      <div class="chapters-mini-grid">
+        {% for chapter in chapterLeads %}
+          {% if loop.index0 < 3 %}
+          <a href="{{ chapter.url }}" class="chapter-mini-card">
+            <span class="chapter-mini-city">{{ chapter.data.city }}</span>
+            <span class="chapter-mini-meta">
+              {% if chapter.data.country %}{{ chapter.data.country }}{% elseif chapter.data.region %}{{ chapter.data.region }}{% endif %}
+              {% if chapter.data.members %} - {{ chapter.data.members }} members{% endif %}
+            </span>
+          </a>
+          {% endif %}
+        {% endfor %}
+      </div>
       {% endif %}
-    {% endfor %}
+      <div class="bento-actions">
+        <a href="/chapters/" class="btn btn-outline">All chapters {% icon "arrow-right", 14 %}</a>
+        <a href="https://grcengclub.com/chapters" class="btn btn-ghost" target="_blank" rel="noopener">Start a chapter {% icon "arrow-up-right", 14 %}</a>
+      </div>
+    </div>
   </div>
-  {% else %}
-  <p class="jobs-preview-empty">No jobs have been imported yet. Run <code>npm run import:jobs</code> to populate the board from free sources.</p>
-  {% endif %}
 </section>
 
 <script src="/site/assets/js/search.js"></script>

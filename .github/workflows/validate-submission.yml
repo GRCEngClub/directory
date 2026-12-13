@@ -46,6 +46,13 @@ jobs:
             # Extract frontmatter (between first two --- markers only)
             frontmatter=$(awk 'BEGIN{c=0} /^---$/{c++;next} c==1' "$file")
 
+            # Verify frontmatter parses cleanly as YAML
+            if ! echo "$frontmatter" | yq e '.' >/dev/null 2>&1; then
+              echo "::error file=$file::Invalid YAML frontmatter"
+              ERROR_COUNT=$((ERROR_COUNT + 1))
+              continue
+            fi
+
             # Check name field exists
             name=$(echo "$frontmatter" | yq e '.name' 2>/dev/null)
             if [ -z "$name" ] || [ "$name" = "null" ]; then
@@ -97,6 +104,22 @@ jobs:
             if echo "$body" | grep -qiE '<script|<iframe|<embed|<object|onerror=|onload=|onclick=|onmouseover=|javascript:'; then
               echo "::error file=$file::File contains potentially dangerous HTML content"
               ERROR_COUNT=$((ERROR_COUNT + 1))
+            fi
+
+            # Check for Nunjucks template syntax across the file
+            if grep -qE '\{\{|\{%' "$file"; then
+              echo "::error file=$file::File contains disallowed template syntax ({{ or {%)"
+              ERROR_COUNT=$((ERROR_COUNT + 1))
+            fi
+
+            # Warn if hire_now is set without a target role
+            hire_now_type=$(echo "$frontmatter" | yq e '.hire_now | type' 2>/dev/null)
+            if [ "$hire_now_type" = "!!map" ]; then
+              hire_role=$(echo "$frontmatter" | yq e '.hire_now.role' 2>/dev/null)
+              if [ -z "$hire_role" ] || [ "$hire_role" = "null" ]; then
+                echo "::warning file=$file::hire_now is present without a target role"
+                WARNING_COUNT=$((WARNING_COUNT + 1))
+              fi
             fi
           done
 

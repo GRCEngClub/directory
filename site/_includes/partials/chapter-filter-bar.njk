@@ -6,7 +6,7 @@
       <button class="btn-clear" type="button" data-clear-filters data-compact-clear hidden>Clear</button>
     </div>
     <button class="filter-toggle filter-command-trigger" type="button" data-filter-toggle aria-expanded="false" aria-controls="filter-panel">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      {% icon "magnifying-glass", 15 %}
       <span>Search &amp; filter</span>
       <kbd class="filter-shortcut" aria-hidden="true">/</kbd>
     </button>
@@ -32,7 +32,7 @@
         <input
           type="search"
           id="search-input"
-          placeholder="Search by city, lead name, or role..."
+          placeholder="Search by city, lead name, or role"
           aria-label="Search chapter leads"
           autocomplete="off"
         >
@@ -43,7 +43,7 @@
       <div class="filter-groups">
         <div class="filter-group open" data-group="status">
           <button type="button" class="filter-group-header" aria-expanded="true">
-            <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            {% icon "caret-right", 13, "chevron" %}
             <span>Status</span>
           </button>
           <div class="filter-chips" data-filter="status">
@@ -55,7 +55,7 @@
 
         <div class="filter-group" data-group="region">
           <button type="button" class="filter-group-header" aria-expanded="false">
-            <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            {% icon "caret-right", 13, "chevron" %}
             <span>Region</span>
           </button>
           <div class="filter-chips" data-filter="region">

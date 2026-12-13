@@ -14,7 +14,7 @@
       {% if chapter.data.region or chapter.data.country %}
       <p class="chapter-card-location">
         {% if chapter.data.region %}{{ chapter.data.region }}{% endif %}
-        {% if chapter.data.region and chapter.data.country %} · {% endif %}
+        {% if chapter.data.region and chapter.data.country %} - {% endif %}
         {% if chapter.data.country %}{{ chapter.data.country }}{% endif %}
       </p>
       {% endif %}
@@ -37,9 +37,10 @@
         src="https://github.com/{{ lead.github }}.png?size=80"
         alt=""
         class="chapter-card-lead-avatar"
-        width="36"
-        height="36"
+        width="34"
+        height="34"
         loading="lazy"
+        data-initial="{{ lead.name | first }}"
       >
       {% endif %}
       <div>
@@ -58,7 +59,7 @@
   <div class="card-actions chapter-card-actions">
     <a href="{{ chapter.data.chapter_url }}" class="card-contact" target="_blank" rel="noopener">
       <span>Chapter page</span>
-      <svg class="card-contact-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      {% icon "arrow-up-right", 14, "card-contact-icon" %}
       <span class="sr-only">: {{ chapter.data.city }} on grcengclub.com (opens in new tab)</span>
     </a>
   </div>

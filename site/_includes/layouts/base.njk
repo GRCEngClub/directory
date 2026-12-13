@@ -1,13 +1,13 @@
 {%- set pageTitle = seoTitle if seoTitle else (name + " - GRC Engineer Directory" if name else (title or "GRC Engineer Directory")) -%}
-{%- set pageDesc = seoDescription or description or "Find GRC engineers to hire by specialization, framework expertise, and availability." -%}
+{%- set pageDesc = seoDescription or description or "Find GRC engineers to hire by specialization, framework expertise, and availability, or browse open GRC engineering roles." -%}
 {%- set pageUrl = "https://directory.grcengclub.com" + page.url -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191512">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f2f1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0d0c">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f5">
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDesc }}">
   {% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
@@ -17,15 +17,20 @@
   <meta property="og:title" content="{{ pageTitle }}">
   <meta property="og:description" content="{{ pageDesc }}">
   <meta property="og:url" content="{{ pageUrl }}">
-  {% if isEngineerProfile and github %}<meta property="og:image" content="https://github.com/{{ github }}.png?size=400">{% endif %}
+  {% if isEngineerProfile and github %}
+  <meta property="og:image" content="https://github.com/{{ github }}.png?size=400">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://github.com/{{ github }}.png?size=400">
+  {% else %}
+  <meta property="og:image" content="https://directory.grcengclub.com/site/assets/images/hero-grc.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://directory.grcengclub.com/site/assets/images/hero-grc.jpg">
+  {% endif %}
   <meta name="twitter:title" content="{{ pageTitle }}">
   <meta name="twitter:description" content="{{ pageDesc }}">
   <link rel="icon" type="image/jpeg" href="/logo.jpeg">
   <link rel="apple-touch-icon" href="/logo.jpeg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" href="/site/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site/assets/css/style.css">
   <!-- GA4: same property as grcengclub.com so directory traffic is no longer
        invisible in analytics. The /seo report tooling excludes this hostname
@@ -40,7 +45,7 @@
   </script>
   <script>
     (function() {
-      // Lets CSS pre-apply JS-only layout (e.g. directory paging) before first paint.
+      // Lets CSS pre-apply JS-only layout (e.g. directory paging and scroll reveals) before first paint.
       document.documentElement.classList.add('js');
       try {
         var saved = localStorage.getItem('theme');
@@ -54,23 +59,30 @@
   {%- set navPath = page.url or "/" -%}
   <nav class="nav" aria-label="Main navigation">
     <div class="nav-inner">
-      <a href="/" class="nav-brand"><span class="nav-brand-long">GRC Engineer Directory</span><span class="nav-brand-short" aria-hidden="true">GRC Directory</span></a>
+      <a href="/" class="nav-brand">
+        <img src="/logo.jpeg" alt="" class="nav-brand-mark" width="28" height="28" decoding="async">
+        <span class="nav-brand-long">GRC Engineer Directory</span>
+        <span class="nav-brand-short" aria-hidden="true">GRC Directory</span>
+      </a>
       <div class="nav-tools">
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
-          <svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          <svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          {% icon "sun", 17, "theme-icon theme-icon-sun" %}
+          {% icon "moon", 17, "theme-icon theme-icon-moon" %}
         </button>
         <button class="nav-menu-toggle" id="nav-menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          {% icon "list", 17 %}
           <span>Menu</span>
         </button>
       </div>
       <div class="nav-links" id="nav-links">
         <a href="/" class="nav-link"{% if navPath == "/" or navPath.startsWith("/engineers/") %} aria-current="page"{% endif %}>Engineers</a>
+        <a href="/hire/" class="nav-link"{% if navPath.startsWith("/hire/") %} aria-current="page"{% endif %}>Hire now</a>
+        <a href="/jobs/" class="nav-link"{% if navPath == "/jobs/" or (navPath.startsWith("/jobs/") and not navPath.startsWith("/jobs/post/")) %} aria-current="page"{% endif %}>Jobs</a>
         <a href="/chapters/" class="nav-link"{% if navPath.startsWith("/chapters/") %} aria-current="page"{% endif %}>Chapter leads</a>
-        <a href="/jobs/" class="nav-link"{% if navPath.startsWith("/jobs/") %} aria-current="page"{% endif %}>Jobs</a>
-        <a href="https://grcengclub.com" class="nav-link" target="_blank" rel="noopener">grcengclub.com</a>
-        <a href="/submit/" class="btn btn-primary nav-submit"{% if navPath.startsWith("/submit/") %} aria-current="page"{% endif %}>Submit profile</a>
+        <div class="nav-cta-group">
+          <a href="/submit/" class="btn btn-outline btn-sm"{% if navPath.startsWith("/submit/") %} aria-current="page"{% endif %}>Submit profile</a>
+          <a href="/jobs/post/" class="btn btn-primary btn-sm"{% if navPath.startsWith("/jobs/post/") %} aria-current="page"{% endif %}>Post a job</a>
+        </div>
       </div>
     </div>
   </nav>
@@ -80,11 +92,42 @@
   </main>
 
   <footer class="footer">
-    <div class="footer-inner">
-      <p>Part of the <a href="https://grcengclub.com" target="_blank" rel="noopener">GRC Engineering Club</a></p>
-      <p><a href="/submit/">Submit your profile</a> to join the directory.</p>
-      <p><a href="/chapters/">Meet GRC Engineering chapter leads</a> organizing local communities.</p>
-      <p><a href="/jobs/">Browse open GRC engineering roles</a> from the club's community resource.</p>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-row">
+          <img src="/logo.jpeg" alt="" class="nav-brand-mark" width="26" height="26" loading="lazy">
+          <span>GRC Engineer Directory</span>
+        </div>
+        <p class="footer-desc">An open community talent directory and curated job board operated by the GRC Engineering Club.</p>
+      </div>
+      <div class="footer-col">
+        <h3>For engineers</h3>
+        <ul>
+          <li><a href="/jobs/">Browse jobs</a></li>
+          <li><a href="/submit/">Submit profile</a></li>
+          <li><a href="/chapters/">Chapter leads</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>For hiring teams</h3>
+        <ul>
+          <li><a href="/jobs/post/">Post a job</a></li>
+          <li><a href="/hire/">Hire them now</a></li>
+          <li><a href="/#directory">Browse engineers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Club</h3>
+        <ul>
+          <li><a href="https://grcengclub.com" target="_blank" rel="noopener">grcengclub.com</a></li>
+          <li><a href="https://grcengclub.com/chapters" target="_blank" rel="noopener">Start a chapter</a></li>
+          <li><a href="https://github.com/GRCEngClub/directory" target="_blank" rel="noopener">GitHub repository</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Part of the <a href="https://grcengclub.com" target="_blank" rel="noopener">GRC Engineering Club</a>.</p>
+      <p>Community maintained on GitHub.</p>
     </div>
   </footer>
 

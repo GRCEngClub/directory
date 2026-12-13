@@ -1,0 +1,259 @@
+name: Process Job Submission
+
+on:
+  issues:
+    types: [opened, reopened]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Issue number of the job submission to (re)process"
+        required: true
+        type: number
+
+permissions:
+  contents: read
+
+jobs:
+  process:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'New Job:')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    steps:
+      - name: Process job submission and create PR
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          script: |
+            let issue = context.payload.issue;
+            if (!issue) {
+              const issueNumber = Number(context.payload.inputs && context.payload.inputs.issue_number);
+              if (!Number.isInteger(issueNumber) || issueNumber <= 0) {
+                core.setFailed('workflow_dispatch requires a valid issue_number input.');
+                return;
+              }
+              const response = await github.rest.issues.get({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issueNumber
+              });
+              issue = response.data;
+              if (!issue.title.startsWith('New Job:')) {
+                core.setFailed(`Issue #${issueNumber} is not a job submission (title must start with "New Job:").`);
+                return;
+              }
+            }
+            const body = issue.body || '';
+
+            async function rejectSubmission(message) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body: message
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                state: 'closed',
+                state_reason: 'not_planned'
+              });
+            }
+
+            function parseJobSubmissionBody(issueBody) {
+              const blockMatch = issueBody.match(
+                /<!-- JOB_SUBMISSION_START -->\s*([\s\S]*?)\s*<!-- JOB_SUBMISSION_END -->/
+              );
+              if (!blockMatch) return null;
+
+              const inner = blockMatch[1].trim();
+              if (!inner) return null;
+
+              const fencedMatch = inner.match(/^(`{3,})(?:markdown|md)?\r?\n([\s\S]*?)\r?\n\1$/);
+              if (fencedMatch) {
+                const markdown = fencedMatch[2].trim();
+                return markdown ? `${markdown}\n` : null;
+              }
+
+              if (/^---\r?\n/.test(inner)) {
+                return `${inner}\n`;
+              }
+
+              return null;
+            }
+
+            let content;
+            try {
+              content = parseJobSubmissionBody(body);
+            } catch (error) {
+              await rejectSubmission('We could not parse the job Markdown in this issue. Please return to https://directory.grcengclub.com/jobs/post/ and submit a fresh issue.');
+              return;
+            }
+
+            if (!content) {
+              await rejectSubmission('Could not find valid job Markdown between `<!-- JOB_SUBMISSION_START -->` and `<!-- JOB_SUBMISSION_END -->` in this issue. Fix the issue body and reopen it, or resubmit at https://directory.grcengclub.com/jobs/post/.');
+              return;
+            }
+
+            function extractFrontmatterScalar(markdown, key) {
+              const fmMatch = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+              if (!fmMatch) return '';
+              const fieldMatch = fmMatch[1].match(new RegExp(`^${key}:\\s*(.+?)\\s*$`, 'm'));
+              if (!fieldMatch) return '';
+              const raw = fieldMatch[1].trim();
+              if ((raw.startsWith('"') && raw.endsWith('"')) || (raw.startsWith("'") && raw.endsWith("'"))) {
+                return raw.slice(1, -1).trim();
+              }
+              return raw;
+            }
+
+            const jobTitle = extractFrontmatterScalar(content, 'title');
+            const company = extractFrontmatterScalar(content, 'company');
+            const slug = extractFrontmatterScalar(content, 'slug').toLowerCase();
+            const applyUrl = extractFrontmatterScalar(content, 'apply_url');
+            const location = extractFrontmatterScalar(content, 'location');
+            const compensation = extractFrontmatterScalar(content, 'compensation');
+
+            if (!jobTitle || !company) {
+              await rejectSubmission('The job listing must include both `title` and `company` fields. Fix the frontmatter and reopen this issue, or resubmit via https://directory.grcengclub.com/jobs/post/.');
+              return;
+            }
+
+            if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 90 || ['post', 'index'].includes(slug)) {
+              await rejectSubmission('Invalid or reserved job `slug` format. Use lowercase letters, numbers, and hyphens only (avoid `post` or `index`), then reopen this issue.');
+              return;
+            }
+
+            if (!applyUrl || !/^https?:\/\//i.test(applyUrl)) {
+              await rejectSubmission('The job listing requires a valid `apply_url` starting with `http://` or `https://`. Fix the field and reopen this issue.');
+              return;
+            }
+
+            if (!/^specializations:\s*\n(?:[ \t]+-[ \t]+.+\n?)+/m.test(content)) {
+              await rejectSubmission('The job listing must include at least one specialization. Add one under `specializations:` and reopen this issue.');
+              return;
+            }
+
+            if (/<script|<iframe|<embed|<object|onerror=|onload=|onclick=|onmouseover=|javascript:/i.test(content)) {
+              await rejectSubmission('The job submission contains HTML or scripting patterns that are not allowed.');
+              return;
+            }
+
+            if (/\{\{|\{%/.test(content)) {
+              await rejectSubmission('The job submission contains template syntax (`{{` or `{%`) that is not allowed in job postings.');
+              return;
+            }
+
+            const filename = `jobs/posted/${slug}.md`;
+
+            try {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                labels: ['job-submission']
+              });
+            } catch (e) {
+              // Label may not exist yet.
+            }
+
+            const mainRef = await github.rest.git.getRef({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              ref: 'heads/main'
+            });
+
+            const branchName = `job/${slug}`;
+            try {
+              await github.rest.git.createRef({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                ref: `refs/heads/${branchName}`,
+                sha: mainRef.data.object.sha
+              });
+            } catch (e) {
+              if (e.status === 422) {
+                await github.rest.git.updateRef({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  ref: `heads/${branchName}`,
+                  sha: mainRef.data.object.sha,
+                  force: true
+                });
+              } else {
+                throw e;
+              }
+            }
+
+            await github.rest.repos.createOrUpdateFileContents({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path: filename,
+              message: `Add job: ${jobTitle} at ${company}`,
+              content: Buffer.from(content).toString('base64'),
+              branch: branchName
+            });
+
+            const submitter = (issue.user && issue.user.login) || 'unknown';
+            const prBody = [
+              `Automated PR from #${issue.number}`,
+              '',
+              `Adds direct job listing **${jobTitle}** at **${company}** (\`${filename}\`).`,
+              location ? `- **Location:** ${location}` : '',
+              compensation ? `- **Compensation:** ${compensation}` : '',
+              `- **Apply URL:** ${applyUrl}`,
+              '',
+              `Submitted by @${submitter}.`
+            ].filter(Boolean).join('\n');
+
+            let pr;
+            try {
+              const created = await github.rest.pulls.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: `Add job: ${jobTitle} at ${company}`,
+                head: branchName,
+                base: 'main',
+                body: prBody
+              });
+              pr = created.data;
+            } catch (e) {
+              if (e.status !== 422) throw e;
+              const existing = await github.rest.pulls.list({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                head: `${context.repo.owner}:${branchName}`,
+                state: 'open'
+              });
+              if (existing.data.length === 0) throw e;
+              pr = existing.data[0];
+            }
+
+            try {
+              await github.rest.actions.createWorkflowDispatch({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                workflow_id: 'validate-job-submission.yml',
+                ref: branchName
+              });
+            } catch (e) {
+              core.warning(`Could not dispatch job validation for ${branchName}: ${e.message}`);
+            }
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              body: `Your job listing PR has been created: ${pr.html_url}\n\nA maintainer will review and publish it shortly.`
+            });
+
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              state: 'closed',
+              state_reason: 'completed'
+            });
