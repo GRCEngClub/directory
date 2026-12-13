@@ -8,7 +8,7 @@ specializations:
   - "Business Continuity"
   - "Compliance Automation"
   - "Project management"
-title: "Information Security Consultant"
+title: "Information Security & GRC Consultant| Certified Managment System Auditor- 27001 & 22301"
 location: "Sunderland, United Kingdom"
 linkedin: "https://www.linkedin.com/in/otasu/"
 blog: "https://www.credly.com/users/otasu"
@@ -19,6 +19,7 @@ frameworks:
   - "ISO 27701"
   - "NIST CSF"
   - "NIST RMF"
+  - "Cyber Assessment Framework (CAF)"
 languages:
   - "PowerShell"
   - "Python"
