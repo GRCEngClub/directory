@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/baker-tilly/jobs/fedramp-senior-consultant"
 role_url: "https://himalayas.app/companies/baker-tilly/jobs/fedramp-senior-consultant"
 apply_url: "https://himalayas.app/companies/baker-tilly/jobs/fedramp-senior-consultant?utm_source=api"
-posted_date: "2026-10-13"
-expires_date: "2026-12-12"
+posted_date: "2026-12-12"
+expires_date: "2027-02-10"
 location: "Remote, United States"
 work_modes:
   - "Remote"
