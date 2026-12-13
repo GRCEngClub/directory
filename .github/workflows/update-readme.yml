@@ -7,6 +7,11 @@ on:
     paths:
       - 'engineers/*.md'
       - '!engineers/_template.md'
+  workflow_run:
+    workflows:
+      - 'Process Profile Submission'
+      - 'Auto-Merge Profile Update'
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -20,6 +25,7 @@ concurrency:
 
 jobs:
   update-readme:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write

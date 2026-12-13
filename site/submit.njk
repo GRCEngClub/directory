@@ -7,9 +7,18 @@ permalink: /submit/index.html
 
 <div class="submit-page">
   <div class="submit-header">
-    <h1>Join the Directory</h1>
-    <p class="submit-tagline">Enter your GitHub handle to auto-fill your profile, pick your GRC stack, and submit through GitHub. Maintainers review the generated pull request before your profile goes live.</p>
-    <p class="submit-hint"><strong>Already in the directory?</strong> Open your profile and select <strong>Edit your profile on GitHub</strong>. Updates are submitted directly through GitHub so the pull request is authenticated to your account.</p>
+    <h1 id="submit-heading">Join the Directory</h1>
+    <p class="submit-tagline" id="submit-tagline">Enter your GitHub handle to auto-fill your profile, pick your GRC stack, and submit through GitHub. Maintainers review new profiles before they go live.</p>
+    <p class="submit-hint" id="submit-existing-hint"><strong>Already in the directory?</strong> Load your profile below to update it in this form, or open your profile and select <strong>Edit your profile on GitHub</strong>. Updates are submitted directly through GitHub and auto-merge when submitted by the profile owner.</p>
+    <div class="submit-edit-lookup" id="submit-edit-lookup">
+      <input type="text" id="edit-lookup-handle" placeholder="Your GitHub username" aria-label="Load existing GitHub username to edit" autocomplete="off" maxlength="39">
+      <button type="button" id="btn-load-existing-profile" class="btn btn-outline btn-sm">Load existing profile</button>
+      <span class="form-hint" id="edit-lookup-status" aria-live="polite"></span>
+    </div>
+    <div id="submit-edit-banner" class="submit-edit-banner" hidden>
+      <span id="submit-edit-banner-text"></span>
+      <a href="/submit/" class="btn btn-outline btn-sm">Start a new profile instead</a>
+    </div>
   </div>
 
   <div class="step-indicator">
@@ -71,7 +80,7 @@ permalink: /submit/index.html
         <div class="form-error" id="error-specializations" aria-live="polite" aria-atomic="true"></div>
       </div>
 
-      <div class="form-group hire-optin-box">
+      <div class="form-group hire-optin-box" id="hire-now">
         <label class="checkbox-label" for="field-hire-now">
           <input type="checkbox" id="field-hire-now" name="hire_now_enabled">
           <span><strong>Actively looking for my next role</strong> - feature me on Hire them now</span>
@@ -306,4 +315,5 @@ permalink: /submit/index.html
   </form>
 </div>
 
+<script id="engineer-handle-map" type="application/json">{{ collections.engineers | engineerHandleMap | dump | safe }}</script>
 <script src="/site/assets/js/submit.js"></script>

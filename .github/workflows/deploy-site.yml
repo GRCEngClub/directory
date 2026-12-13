@@ -17,7 +17,11 @@ on:
   # Pushes made with GITHUB_TOKEN don't fire the push trigger above, so
   # workflows that commit site content need to be listed here explicitly.
   workflow_run:
-    workflows: ['Import Jobs', 'Sync Chapters']
+    workflows:
+      - 'Import Jobs'
+      - 'Sync Chapters'
+      - 'Process Profile Submission'
+      - 'Auto-Merge Profile Update'
     types: [completed]
   workflow_dispatch:
 

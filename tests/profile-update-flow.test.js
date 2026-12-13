@@ -7,39 +7,61 @@ function source(relativePath) {
   return fs.readFileSync(path.join(__dirname, '..', relativePath), 'utf8');
 }
 
-function workflowScript() {
-  const workflow = source('.github/workflows/process-submission.yml');
+function workflowScript(relativePath) {
+  const workflow = source(relativePath || '.github/workflows/process-submission.yml');
   const marker = '          script: |\n';
   const start = workflow.indexOf(marker);
   assert.notEqual(start, -1, 'workflow script block must exist');
-  return workflow
-    .slice(start + marker.length)
-    .split('\n')
-    .map(function (line) {
-      return line.startsWith('            ') ? line.slice(12) : line;
-    })
-    .join('\n');
+  const rest = workflow.slice(start + marker.length).split('\n');
+  const lines = [];
+  for (const line of rest) {
+    if (line === '') {
+      lines.push('');
+    } else if (line.startsWith('            ')) {
+      lines.push(line.slice(12));
+    } else {
+      break;
+    }
+  }
+  return lines.join('\n');
 }
 
 async function runWorkflow(issue, github) {
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-  const execute = new AsyncFunction('github', 'context', 'core', 'require', workflowScript());
+  const execute = new AsyncFunction('github', 'context', 'core', 'require', workflowScript('.github/workflows/process-submission.yml'));
   process.env.GITHUB_WORKSPACE = path.join(__dirname, '..');
-  const core = { warning() {}, setFailed(message) { throw new Error(message); } };
+  const outputs = {};
+  const core = {
+    info() {},
+    warning() {},
+    setOutput(key, val) { outputs[key] = val; },
+    setFailed(message) { throw new Error(message); }
+  };
   await execute(github, {
     payload: { issue },
     repo: { owner: 'GRCEngClub', repo: 'directory' }
   }, core, require);
+  return outputs;
 }
 
-test('submission workflow accepts new profiles only', function () {
+async function runAutoMergeWorkflow(workflowRun, github) {
+  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+  const execute = new AsyncFunction('github', 'context', 'core', 'require', workflowScript('.github/workflows/auto-merge-profile-update.yml'));
+  const core = { info() {}, warning() {}, setFailed(message) { throw new Error(message); } };
+  await execute(github, {
+    payload: { workflow_run: workflowRun },
+    repo: { owner: 'GRCEngClub', repo: 'directory' }
+  }, core, require);
+}
+
+test('submission workflow accepts new profiles and owner-verified profile updates', function () {
   const workflow = source('.github/workflows/process-submission.yml');
 
   assert.match(
     workflow,
-    /if: github\.event_name == 'workflow_dispatch' \|\| startsWith\(github\.event\.issue\.title, 'New Profile:'\)/
+    /if: github\.event_name == 'workflow_dispatch' \|\| startsWith\(github\.event\.issue\.title, 'New Profile:'\) \|\| startsWith\(github\.event\.issue\.title, 'Update Profile:'\)/
   );
-  assert.doesNotMatch(workflow, /Update Profile:/);
+  assert.match(workflow, /submitter\.toLowerCase\(\) !== existingHandle\.toLowerCase\(\)/);
 });
 
 test('valid new profile submission creates the automated pull request', async function () {
@@ -239,17 +261,19 @@ test('valid plain-Markdown profile submission creates the automated pull request
   assert.equal(calls.updates[0].state_reason, 'completed');
 });
 
-test('web submission client can create new-profile issues only without base64', function () {
+test('web submission client supports new profiles and edit mode without base64', function () {
   const submitScript = source('site/assets/js/submit.js');
 
-  assert.match(submitScript, /var issueTitle = 'New Profile: ' \+ formData\.github;/);
-  assert.doesNotMatch(submitScript, /Update Profile:/);
+  assert.match(submitScript, /editState\.active \? 'Update Profile: ' : 'New Profile: '/);
+  assert.match(submitScript, /loadExistingProfile/);
   assert.doesNotMatch(submitScript, /\b(?:toBase64|btoa)\b/);
 });
 
-test('existing profile changes link directly to the GitHub PR backend', function () {
+test('existing profile pages link to visual edit form, Hire now toggle, and direct GitHub PR editor', function () {
   const profile = source('site/_includes/layouts/profile.njk');
 
+  assert.match(profile, /\/submit\/\?edit=\{\{ github \}\}/);
+  assert.match(profile, /focus=hire_now/);
   assert.match(
     profile,
     /https:\/\/github\.com\/GRCEngClub\/directory\/edit\/main\/engineers\/\{\{ github \}\}\.md/
@@ -401,4 +425,175 @@ test('profile workflow supports unquoted YAML fields, rejects Nunjucks syntax, a
   assert.equal(nunjucksCalls.files.length, 0);
   assert.match(nunjucksCalls.comments[0].body, /template syntax/);
   assert.equal(nunjucksCalls.updates[0].state_reason, 'not_planned');
+});
+
+test('owner-submitted Update Profile issue prepares auto-merge PR while non-owner update is rejected', async function () {
+  const ownerCalls = { refs: [], files: [], pulls: [], dispatches: [] };
+  const updateBody = [
+    '<!-- PROFILE_SUBMISSION_START -->',
+    '````markdown',
+    '---',
+    'name: "Existing User Updated"',
+    'github: "existing-user"',
+    'specializations:',
+    '  - "Cloud Security"',
+    'hire_now:',
+    '  role: "Staff GRC Engineer"',
+    '  where: "Remote"',
+    '---',
+    '````',
+    '<!-- PROFILE_SUBMISSION_END -->'
+  ].join('\n');
+
+  const outputs = await runWorkflow({
+    number: 410,
+    title: 'Update Profile: Existing-User',
+    user: { login: 'existing-user' },
+    body: updateBody
+  }, {
+    rest: {
+      repos: {
+        async getContent(options) {
+          if (options.path === 'engineers') {
+            return { data: [{ type: 'file', name: 'Existing-User.md', path: 'engineers/Existing-User.md' }] };
+          }
+          assert.equal(options.path, 'engineers/Existing-User.md');
+          return { data: { sha: 'existing-blob-sha' } };
+        },
+        async createOrUpdateFileContents(options) { ownerCalls.files.push(options); }
+      },
+      git: {
+        async getRef() { return { data: { object: { sha: 'main-sha' } } }; },
+        async createRef(options) { ownerCalls.refs.push(options); }
+      },
+      pulls: {
+        async create(options) {
+          ownerCalls.pulls.push(options);
+          return { data: { number: 888, html_url: 'https://github.com/GRCEngClub/directory/pull/888' } };
+        }
+      },
+      issues: {
+        async addLabels() {}
+      },
+      actions: {
+        async createWorkflowDispatch(options) { ownerCalls.dispatches.push(options); }
+      }
+    }
+  });
+
+  assert.equal(ownerCalls.refs[0].ref, 'refs/heads/profile-update/existing-user');
+  assert.equal(ownerCalls.files[0].path, 'engineers/Existing-User.md');
+  assert.equal(ownerCalls.files[0].sha, 'existing-blob-sha');
+  const written = Buffer.from(ownerCalls.files[0].content, 'base64').toString('utf8');
+  assert.match(written, /^github: "Existing-User"$/m);
+  assert.equal(outputs.auto_merge_pr, '888');
+  assert.equal(outputs.auto_merge_handle, 'Existing-User');
+
+  // Imposter attempting to update Existing-User must be rejected immediately
+  const imposterCalls = { files: [], pulls: [], comments: [], updates: [] };
+  const imposterOutputs = await runWorkflow({
+    number: 411,
+    title: 'Update Profile: Existing-User',
+    user: { login: 'some-imposter' },
+    body: updateBody
+  }, {
+    rest: {
+      repos: {
+        async getContent() {
+          return { data: [{ type: 'file', name: 'Existing-User.md', path: 'engineers/Existing-User.md' }] };
+        },
+        async createOrUpdateFileContents(options) { imposterCalls.files.push(options); }
+      },
+      pulls: {
+        async create(options) { imposterCalls.pulls.push(options); }
+      },
+      issues: {
+        async addLabels() {},
+        async createComment(options) { imposterCalls.comments.push(options); },
+        async update(options) { imposterCalls.updates.push(options); }
+      }
+    }
+  });
+
+  assert.equal(imposterCalls.files.length, 0);
+  assert.equal(imposterCalls.pulls.length, 0);
+  assert.equal(imposterOutputs.auto_merge_pr, undefined);
+  assert.match(imposterCalls.comments[0].body, /Only \*\*@Existing-User\*\*/);
+  assert.equal(imposterCalls.updates[0].state_reason, 'not_planned');
+});
+
+test('auto-merge workflow merges verified owner single-file update and rejects non-owner, new-file, multi-file, or SHA-changed PRs', async function () {
+  const validMd = '---\nname: "Octo Cat"\ngithub: "Octocat"\nspecializations:\n  - "Cloud Security"\n---\n';
+
+  function makeMockGithub(pr, files, fileText) {
+    const merged = [];
+    const comments = [];
+    return {
+      merged,
+      comments,
+      api: {
+        async paginate(fn, opts) { return fn(opts); },
+        rest: {
+          pulls: {
+            async get() { return { data: pr }; },
+            async listFiles() { return files; },
+            async merge(opts) { merged.push(opts); }
+          },
+          repos: {
+            async getContent() { return { data: { content: Buffer.from(fileText).toString('base64') } }; }
+          },
+          issues: {
+            async createComment(opts) { comments.push(opts); }
+          }
+        }
+      }
+    };
+  }
+
+  // 1. Valid owner self-update -> auto-merges with atomic SHA
+  const ok = makeMockGithub(
+    { number: 50, state: 'open', draft: false, base: { ref: 'main' }, head: { sha: 'sha-ok', repo: { owner: { login: 'octocat' }, name: 'directory' } }, user: { login: 'octocat' } },
+    [{ filename: 'engineers/Octocat.md', status: 'modified' }],
+    validMd
+  );
+  await runAutoMergeWorkflow({ head_sha: 'sha-ok', pull_requests: [{ number: 50 }] }, ok.api);
+  assert.equal(ok.merged.length, 1);
+  assert.equal(ok.merged[0].sha, 'sha-ok');
+  assert.equal(ok.comments.length, 1);
+
+  // 2. Non-owner PR -> skipped
+  const nonOwner = makeMockGithub(
+    { number: 51, state: 'open', draft: false, base: { ref: 'main' }, head: { sha: 'sha-2' }, user: { login: 'attacker' } },
+    [{ filename: 'engineers/Octocat.md', status: 'modified' }],
+    validMd
+  );
+  await runAutoMergeWorkflow({ head_sha: 'sha-2', pull_requests: [{ number: 51 }] }, nonOwner.api);
+  assert.equal(nonOwner.merged.length, 0);
+
+  // 3. Brand new profile (status: added) -> skipped (needs human review)
+  const newFile = makeMockGithub(
+    { number: 52, state: 'open', draft: false, base: { ref: 'main' }, head: { sha: 'sha-3' }, user: { login: 'octocat' } },
+    [{ filename: 'engineers/Octocat.md', status: 'added' }],
+    validMd
+  );
+  await runAutoMergeWorkflow({ head_sha: 'sha-3', pull_requests: [{ number: 52 }] }, newFile.api);
+  assert.equal(newFile.merged.length, 0);
+
+  // 4. Multi-file PR -> skipped
+  const multiFile = makeMockGithub(
+    { number: 53, state: 'open', draft: false, base: { ref: 'main' }, head: { sha: 'sha-4' }, user: { login: 'octocat' } },
+    [{ filename: 'engineers/Octocat.md', status: 'modified' }, { filename: '.github/workflows/deploy-site.yml', status: 'modified' }],
+    validMd
+  );
+  await runAutoMergeWorkflow({ head_sha: 'sha-4', pull_requests: [{ number: 53 }] }, multiFile.api);
+  assert.equal(multiFile.merged.length, 0);
+
+  // 5. TOCTOU head SHA mismatch -> skipped
+  const toctou = makeMockGithub(
+    { number: 54, state: 'open', draft: false, base: { ref: 'main' }, head: { sha: 'sha-new-unverified' }, user: { login: 'octocat' } },
+    [{ filename: 'engineers/Octocat.md', status: 'modified' }],
+    validMd
+  );
+  await runAutoMergeWorkflow({ head_sha: 'sha-old-verified', pull_requests: [{ number: 54 }] }, toctou.api);
+  assert.equal(toctou.merged.length, 0);
 });

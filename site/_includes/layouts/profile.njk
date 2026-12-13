@@ -165,6 +165,14 @@ layout: layouts/base.njk
       <div class="profile-owner">
         <button class="profile-share-btn" id="share-btn" type="button">{% icon "share-network", 15 %}<span>Copy profile link</span></button>
         <span class="share-status" id="share-status" aria-live="polite"></span>
+        <div class="profile-owner-actions">
+          <a href="/submit/?edit={{ github }}" class="btn btn-outline btn-sm profile-owner-btn">{% icon "pencil-simple", 14 %}<span>Update profile in form</span></a>
+          {% if hire_now and hire_now.role %}
+          <a href="/submit/?edit={{ github }}&amp;focus=hire_now" class="btn btn-outline btn-sm profile-owner-btn">Got hired? Update status</a>
+          {% else %}
+          <a href="/submit/?edit={{ github }}&amp;hire_now=1&amp;focus=hire_now" class="btn btn-outline btn-sm profile-owner-btn">Looking for a role? Turn on Hire now</a>
+          {% endif %}
+        </div>
         <p>Is this you? <a href="https://github.com/GRCEngClub/directory/edit/main/engineers/{{ github }}.md" target="_blank" rel="noopener">Edit your profile on GitHub</a></p>
         <p class="profile-owner-note">Sign in to GitHub to edit this profile and submit the change as your pull request.</p>
       </div>

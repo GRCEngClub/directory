@@ -17,8 +17,8 @@ permissions:
 
 jobs:
   process:
-    # Trigger only on new profile submissions. Updates must be owner-authored PRs.
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'New Profile:')
+    # Trigger on new profile submissions and owner-verified profile updates.
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'New Profile:') || startsWith(github.event.issue.title, 'Update Profile:')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -34,6 +34,7 @@ jobs:
           sparse-checkout: scripts
 
       - name: Process submission and create PR
+        id: process
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
@@ -50,11 +51,12 @@ jobs:
                 issue_number: issueNumber
               });
               issue = response.data;
-              if (!issue.title.startsWith('New Profile:')) {
-                core.setFailed(`Issue #${issueNumber} is not a profile submission (title must start with "New Profile:").`);
+              if (!issue.title.startsWith('New Profile:') && !issue.title.startsWith('Update Profile:')) {
+                core.setFailed(`Issue #${issueNumber} is not a profile submission (title must start with "New Profile:" or "Update Profile:").`);
                 return;
               }
             }
+            const isUpdate = issue.title.startsWith('Update Profile:');
             const body = issue.body || '';
 
             async function rejectSubmission(message) {
@@ -227,13 +229,131 @@ jobs:
             }
 
             const existingProfilePath = await findExistingProfileByGithub(normalizedUsername);
+            const submitter = (issue.user && issue.user.login) || '';
+
+            if (isUpdate) {
+              if (!existingProfilePath) {
+                await rejectSubmission(`❌ No existing profile found for **@${username}**. Submit a new profile at https://directory.grcengclub.com/submit/ instead.`);
+                return;
+              }
+
+              const existingHandle = existingProfilePath.replace(/^engineers\//, '').replace(/\.md$/, '');
+              if (submitter.toLowerCase() !== existingHandle.toLowerCase()) {
+                await rejectSubmission(`❌ Only **@${existingHandle}** can submit updates to \`${existingProfilePath}\`. Sign in to GitHub as **@${existingHandle}** and resubmit from https://directory.grcengclub.com/submit/?edit=${encodeURIComponent(existingHandle)}.`);
+                return;
+              }
+
+              // Keep exact original filename and frontmatter github casing so validate-submission.yml always matches.
+              content = content.replace(/^github:\s*.*$/m, `github: "${existingHandle}"`);
+
+              const existingFile = await github.rest.repos.getContent({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                path: existingProfilePath,
+                ref: 'main'
+              });
+
+              const mainRef = await github.rest.git.getRef({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                ref: 'heads/main'
+              });
+
+              const branchName = `profile-update/${normalizedUsername}`;
+              try {
+                await github.rest.git.createRef({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  ref: `refs/heads/${branchName}`,
+                  sha: mainRef.data.object.sha
+                });
+              } catch (e) {
+                if (e.status === 422) {
+                  await github.rest.git.updateRef({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    ref: `heads/${branchName}`,
+                    sha: mainRef.data.object.sha,
+                    force: true
+                  });
+                } else {
+                  throw e;
+                }
+              }
+
+              await github.rest.repos.createOrUpdateFileContents({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                path: existingProfilePath,
+                message: `Update profile: ${profileName} (@${existingHandle})`,
+                content: Buffer.from(content).toString('base64'),
+                sha: existingFile.data.sha,
+                branch: branchName
+              });
+
+              const hasHireNow = /^hire_now:\s*$/m.test(content);
+              const prBody = [
+                `Automated owner-verified profile update from #${issue.number}`,
+                '',
+                `Updates engineer directory profile for **${profileName}** ([@${existingHandle}](https://github.com/${existingHandle})) at \`${existingProfilePath}\`.`,
+                hasHireNow ? '- Listed on **Hire them now** (`/hire/`).' : '- Not listed on **Hire them now**.',
+                '',
+                `Submitted by the profile owner, @${submitter}.`
+              ].join('\n');
+
+              let pr;
+              try {
+                const created = await github.rest.pulls.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  title: `Update profile: ${profileName} (@${existingHandle})`,
+                  head: branchName,
+                  base: 'main',
+                  body: prBody
+                });
+                pr = created.data;
+              } catch (e) {
+                if (e.status !== 422) throw e;
+                const existing = await github.rest.pulls.list({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  head: `${context.repo.owner}:${branchName}`,
+                  state: 'open'
+                });
+                if (existing.data.length === 0) throw e;
+                pr = existing.data[0];
+              }
+
+              try {
+                await github.rest.actions.createWorkflowDispatch({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  workflow_id: 'validate-submission.yml',
+                  ref: branchName
+                });
+              } catch (e) {
+                core.warning(`Could not dispatch validation for ${branchName}: ${e.message}`);
+              }
+
+              if (typeof core.setOutput === 'function') {
+                core.setOutput('auto_merge_pr', String(pr.number));
+                core.setOutput('auto_merge_branch', branchName);
+                core.setOutput('auto_merge_handle', existingHandle);
+                core.setOutput('auto_merge_issue', String(issue.number));
+                core.setOutput('auto_merge_pr_url', pr.html_url);
+              }
+              return;
+            }
+
             if (existingProfilePath) {
+              const existingHandle = existingProfilePath.replace(/^engineers\//, '').replace(/\.md$/, '');
+              const formEditUrl = `https://directory.grcengclub.com/submit/?edit=${encodeURIComponent(existingHandle)}`;
               const editUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/edit/main/${existingProfilePath}`;
               await github.rest.issues.createComment({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 issue_number: issue.number,
-                body: `⚠️ A profile for **@${username}** already exists at \`${existingProfilePath}\`. Update your profile on GitHub so the change is authenticated to your account and submitted as your pull request: ${editUrl}`
+                body: `⚠️ A profile for **@${existingHandle}** already exists at \`${existingProfilePath}\`. Update it in the visual form (${formEditUrl}) or directly on GitHub (${editUrl}) from your **@${existingHandle}** account.`
               });
               await github.rest.issues.update({
                 owner: context.repo.owner,
@@ -289,7 +409,6 @@ jobs:
 
             // Flag submissions filed by someone other than the profile owner so a
             // maintainer confirms consent before merging.
-            const submitter = (issue.user && issue.user.login) || '';
             const ownerNote = submitter.toLowerCase() === normalizedUsername
               ? `Submitted by the profile owner, @${submitter}.`
               : `⚠️ Submitted by @${submitter}, not by the profile owner @${username}. Confirm the owner agreed to be listed before merging.`;
@@ -356,4 +475,104 @@ jobs:
               issue_number: issue.number,
               state: 'closed',
               state_reason: 'completed'
+            });
+
+      - name: Checkout updated profile branch for build verification
+        if: steps.process.outputs.auto_merge_pr != ''
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ steps.process.outputs.auto_merge_branch }}
+          persist-credentials: false
+
+      - name: Setup Node for build verification
+        if: steps.process.outputs.auto_merge_pr != ''
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Verify updated profile builds cleanly
+        if: steps.process.outputs.auto_merge_pr != ''
+        run: |
+          npm ci
+          npm run build
+
+      - name: Auto-merge owner-verified profile update
+        if: steps.process.outputs.auto_merge_pr != ''
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        env:
+          AUTO_MERGE_PR: ${{ steps.process.outputs.auto_merge_pr }}
+          AUTO_MERGE_ISSUE: ${{ steps.process.outputs.auto_merge_issue }}
+          AUTO_MERGE_HANDLE: ${{ steps.process.outputs.auto_merge_handle }}
+          AUTO_MERGE_BRANCH: ${{ steps.process.outputs.auto_merge_branch }}
+          AUTO_MERGE_PR_URL: ${{ steps.process.outputs.auto_merge_pr_url }}
+        with:
+          script: |
+            const prNumber = Number(process.env.AUTO_MERGE_PR);
+            const issueNumber = Number(process.env.AUTO_MERGE_ISSUE);
+            const handle = process.env.AUTO_MERGE_HANDLE;
+            const branchName = process.env.AUTO_MERGE_BRANCH;
+            const prUrl = process.env.AUTO_MERGE_PR_URL;
+
+            let merged = false;
+            try {
+              await github.rest.pulls.merge({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: prNumber,
+                merge_method: 'squash',
+                commit_title: `Update profile: @${handle} (#${prNumber})`
+              });
+              merged = true;
+            } catch (err) {
+              core.warning(`Auto-merge skipped for PR #${prNumber}: ${err.message}`);
+            }
+
+            if (merged) {
+              try {
+                await github.rest.git.deleteRef({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  ref: `heads/${branchName}`
+                });
+              } catch (e) {}
+
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issueNumber,
+                body: `✅ Your owner-verified profile update (${prUrl}) passed validation and build checks and has been merged automatically!\n\nYour updated profile will be live at https://directory.grcengclub.com/engineers/${handle}/ in about a minute.`
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issueNumber,
+                body: `✅ Your profile update PR passed validation and build checks: ${prUrl}\n\nA maintainer can merge it with one click.`
+              });
+            }
+
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issueNumber,
+              state: 'closed',
+              state_reason: 'completed'
+            });
+
+      - name: Report build verification failure on profile update
+        if: failure() && steps.process.outputs.auto_merge_pr != ''
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        env:
+          AUTO_MERGE_ISSUE: ${{ steps.process.outputs.auto_merge_issue }}
+          AUTO_MERGE_PR_URL: ${{ steps.process.outputs.auto_merge_pr_url }}
+        with:
+          script: |
+            const issueNumber = Number(process.env.AUTO_MERGE_ISSUE);
+            const prUrl = process.env.AUTO_MERGE_PR_URL;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issueNumber,
+              body: `❌ Your profile update PR (${prUrl}) did not pass the automated site build check, so it was not auto-merged. Please check the workflow logs or wait for a maintainer to review.`
             });

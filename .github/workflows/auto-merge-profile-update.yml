@@ -1,0 +1,144 @@
+name: Auto-Merge Profile Update
+
+on:
+  workflow_run:
+    workflows: ['Validate Engineer Submission']
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  auto-merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Verify ownership and auto-merge single-profile self-update
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const { owner, repo } = context.repo;
+            const verifiedSha = run.head_sha;
+
+            let prNumbers = (run.pull_requests || []).map((pr) => pr.number);
+
+            // Fork PRs sometimes omit workflow_run.pull_requests; look up open PRs matching head_sha.
+            if (prNumbers.length === 0) {
+              const openPrs = await github.paginate(github.rest.pulls.list, {
+                owner,
+                repo,
+                state: 'open',
+                base: 'main',
+                per_page: 100
+              });
+              prNumbers = openPrs
+                .filter((pr) => pr.head && pr.head.sha === verifiedSha)
+                .map((pr) => pr.number);
+            }
+
+            for (const prNumber of prNumbers) {
+              const { data: pr } = await github.rest.pulls.get({
+                owner,
+                repo,
+                pull_number: prNumber
+              });
+
+              if (pr.state !== 'open' || pr.draft || !pr.base || pr.base.ref !== 'main') {
+                core.info(`Skipping PR #${prNumber}: not an open non-draft PR targeting main.`);
+                continue;
+              }
+
+              // TOCTOU protection: ensure the PR head has not changed since validation succeeded.
+              if (!pr.head || pr.head.sha !== verifiedSha) {
+                core.info(`Skipping PR #${prNumber}: head SHA changed since validation.`);
+                continue;
+              }
+
+              const files = await github.paginate(github.rest.pulls.listFiles, {
+                owner,
+                repo,
+                pull_number: prNumber,
+                per_page: 100
+              });
+
+              if (files.length !== 1) {
+                core.info(`Skipping PR #${prNumber}: modifies ${files.length} files (auto-merge only allows 1).`);
+                continue;
+              }
+
+              const changed = files[0];
+              if (changed.status !== 'modified') {
+                core.info(`Skipping PR #${prNumber}: file status is "${changed.status}" (auto-merge is for existing profile updates only).`);
+                continue;
+              }
+
+              const pathMatch = changed.filename.match(/^engineers\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\.md$/);
+              if (!pathMatch || changed.filename === 'engineers/_template.md') {
+                core.info(`Skipping PR #${prNumber}: file "${changed.filename}" is not an engineer profile.`);
+                continue;
+              }
+
+              const profileHandle = pathMatch[1];
+              const prAuthor = (pr.user && pr.user.login) || '';
+              if (prAuthor.toLowerCase() !== profileHandle.toLowerCase()) {
+                core.info(`Skipping PR #${prNumber}: PR author @${prAuthor} does not match profile owner @${profileHandle}.`);
+                continue;
+              }
+
+              // Re-verify the exact validated commit content before merging.
+              const headRepoOwner = pr.head.repo ? pr.head.repo.owner.login : owner;
+              const headRepoName = pr.head.repo ? pr.head.repo.name : repo;
+              const { data: fileData } = await github.rest.repos.getContent({
+                owner: headRepoOwner,
+                repo: headRepoName,
+                path: changed.filename,
+                ref: verifiedSha
+              });
+              const content = Buffer.from(fileData.content, 'base64').toString('utf8');
+
+              const fmMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+              if (!fmMatch) {
+                core.info(`Skipping PR #${prNumber}: missing frontmatter.`);
+                continue;
+              }
+              const ghField = fmMatch[1].match(/^github:\s*(.+?)\s*$/m);
+              const parsedHandle = ghField ? ghField[1].trim().replace(/^["']|["']$/g, '').trim() : '';
+              if (parsedHandle !== profileHandle) {
+                core.info(`Skipping PR #${prNumber}: frontmatter github "${parsedHandle}" != "${profileHandle}".`);
+                continue;
+              }
+              if (/<script|<iframe|<embed|<object|onerror=|onload=|onclick=|onmouseover=|javascript:/i.test(content)) {
+                core.info(`Skipping PR #${prNumber}: disallowed HTML detected.`);
+                continue;
+              }
+              if (/\{\{|\{%/.test(content)) {
+                core.info(`Skipping PR #${prNumber}: disallowed template syntax detected.`);
+                continue;
+              }
+
+              try {
+                await github.rest.pulls.merge({
+                  owner,
+                  repo,
+                  pull_number: prNumber,
+                  sha: verifiedSha,
+                  merge_method: 'squash',
+                  commit_title: `Update profile: @${profileHandle} (#${prNumber})`
+                });
+
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: prNumber,
+                  body: `✅ Auto-merged owner-verified profile update for **@${profileHandle}** after validation and site build checks passed.\n\nYour updated profile will be live at https://directory.grcengclub.com/engineers/${profileHandle}/ in about a minute.`
+                });
+              } catch (err) {
+                core.warning(`Could not auto-merge PR #${prNumber}: ${err.message}`);
+              }
+            }

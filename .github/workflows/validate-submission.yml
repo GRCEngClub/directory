@@ -127,3 +127,14 @@ jobs:
           if [ $ERROR_COUNT -gt 0 ]; then
             exit 1
           fi
+
+      - name: Setup Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies and verify site build
+        run: |
+          npm ci
+          npm run build

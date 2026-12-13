@@ -2625,6 +2625,54 @@ body.filter-palette-open { overflow: hidden; }
 .profile-owner p { font-size: 0.84rem; }
 .profile-owner-note { font-size: 0.78rem; color: var(--text-muted); }
 
+.profile-owner-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.profile-owner-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.submit-edit-banner {
+  margin-top: 1rem;
+  padding: 0.9rem 1.05rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.submit-edit-banner[hidden] { display: none; }
+.submit-edit-banner strong { color: var(--text-primary); }
+
+.submit-edit-lookup {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.submit-edit-lookup input {
+  max-width: 240px;
+  padding: 0.48rem 0.72rem;
+  font-size: 0.85rem;
+}
+
+.hire-optin-box.is-highlighted {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px var(--brand-soft);
+}
+
 .job-header {
   padding-bottom: 1.5rem;
   border-bottom: 1px solid var(--border-strong);

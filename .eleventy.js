@@ -285,6 +285,91 @@ module.exports = function (eleventyConfig) {
     }).format(date);
   });
 
+  eleventyConfig.addFilter("engineerHandleMap", function (engineers) {
+    const map = {};
+    (engineers || []).forEach((engineer) => {
+      const gh = String(engineer.data.github || "").trim();
+      if (gh) map[gh.toLowerCase()] = gh;
+    });
+    return map;
+  });
+
+  eleventyConfig.addFilter("engineerProfileJson", function (engineer) {
+    if (!engineer || !engineer.data) return {};
+    const d = engineer.data;
+    let rawBody = "";
+    try {
+      if (engineer.inputPath && fs.existsSync(engineer.inputPath)) {
+        const raw = fs.readFileSync(engineer.inputPath, "utf8");
+        const fmMatch = raw.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?([\s\S]*)$/);
+        rawBody = fmMatch ? fmMatch[1].trim() : "";
+      }
+    } catch (e) {
+      rawBody = "";
+    }
+
+    const sections = { about: "", highlights: "", contact: "", extra: "" };
+    if (rawBody) {
+      const chunks = rawBody.split(/^##\s+/m);
+      const intro = (chunks[0] || "").trim();
+      const extraParts = [];
+      if (intro) sections.about = intro;
+
+      for (let i = 1; i < chunks.length; i += 1) {
+        const lines = chunks[i].split(/\r?\n/);
+        const heading = (lines.shift() || "").trim();
+        const body = lines.join("\n").trim();
+        const key = heading.toLowerCase();
+        if (key === "about me" || key === "about") {
+          sections.about = sections.about ? sections.about + "\n\n" + body : body;
+        } else if (key === "experience highlights" || key === "highlights") {
+          sections.highlights = body
+            .split(/\r?\n/)
+            .map((line) => line.replace(/^\s*[-*•]+\s+/, "").trim())
+            .filter(Boolean)
+            .join("\n");
+        } else if (key === "get in touch" || key === "contact") {
+          sections.contact = body;
+        } else if (heading || body) {
+          extraParts.push("## " + heading + (body ? "\n\n" + body : ""));
+        }
+      }
+      sections.extra = extraParts.join("\n\n").trim();
+    }
+
+    return {
+      name: d.name || "",
+      github: d.github || "",
+      title: d.title || "",
+      company: d.company || "",
+      location: d.location || "",
+      linkedin: d.linkedin || "",
+      twitter: d.twitter || "",
+      bluesky: d.bluesky || "",
+      blog: d.blog || d.website || "",
+      huggingface: d.huggingface || "",
+      specializations: asArray(d.specializations),
+      frameworks: asArray(d.frameworks),
+      languages: asArray(d.languages),
+      certifications: asArray(d.certifications),
+      available_for: asArray(d.available_for),
+      hire_now: d.hire_now && d.hire_now.role
+        ? { role: String(d.hire_now.role || ""), where: String(d.hire_now.where || "") }
+        : null,
+      projects: Array.isArray(d.projects)
+        ? d.projects.map((p) => ({
+            name: String((p && p.name) || ""),
+            url: String((p && p.url) || ""),
+            description: String((p && p.description) || "")
+          })).filter((p) => p.name)
+        : [],
+      about: sections.about,
+      highlights: sections.highlights,
+      contact: sections.contact,
+      extra_sections: sections.extra
+    };
+  });
+
   eleventyConfig.addFilter("relatedEngineers", function (engineers, specializations, frameworks, languages, limit) {
     const specSet = normalizedSet(specializations);
     const frameworkSet = normalizedSet(frameworks);

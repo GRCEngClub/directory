@@ -1,0 +1,9 @@
+---
+pagination:
+  data: collections.engineers
+  size: 1
+  alias: engineer
+permalink: "/engineers/{{ engineer.data.github }}/profile.json"
+eleventyExcludeFromCollections: true
+---
+{{ engineer | engineerProfileJson | dump | safe }}
