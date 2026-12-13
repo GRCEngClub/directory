@@ -7,34 +7,47 @@ linkedin: "https://www.linkedin.com/in/john-flack"
 website: "https://jtflack-grc.github.io/portfolio/"
 
 specializations:
-  - "Audit & Assurance"
-  - "Security Governance"
-  - "Risk Management"
-  - "Compliance Automation"
+  - "GRC Engineering"
   - "Control Evidence Engineering"
+  - "Cyber Risk Quantification"
   - "Legacy Systems Governance"
+  - "AI Governance"
+  - "AI Assurance"
+  - "AI Security"
+  - "Audit & Assurance"
+  - "Compliance Automation"
+  - "Risk Management"
+  - "Security Governance"
+  - "Operational Resilience"
+  - "Technology Risk"
+  - "Policy-as-Code"
+  - "Continuous Assurance"
+  - "Modernization Risk"
   - "Security Architecture"
   - "Third-Party Risk"
   - "Vulnerability Management"
-  - "AI Governance"
-  - "Cyber Risk Quantification"
   - "Cloud Security"
   - "IBM i"
   - "AIX"
   - "Solaris 11"
   - "Linux"
   - "VMware"
-  - "COBOL"
   - "Financial Modeling"
 
 frameworks:
+  - "FAIR"
+  - "SCF"
+  - "OSCAL"
   - "COBIT"
   - "CSA STAR"
   - "HIPAA"
   - "HITRUST"
   - "ISO 27001"
+  - "ISO 27005"
   - "ISO 27701"
   - "ISO 31000"
+  - "ISO 22301"
+  - "ISO 23894"
   - "ISO 42001"
   - "NIST AI RMF"
   - "NIST RMF"
@@ -43,13 +56,26 @@ frameworks:
 
 languages:
   - "Bash"
+  - "JavaScript"
+  - "OPA/Rego"
+  - "OSCAL"
   - "PowerShell"
   - "Python"
   - "SQL"
   - "Terraform"
   - "RPG (IBM i / AS/400)"
+  - "IBM i CL"
+  - "COBOL"
+  - "Docker"
+  - "GitHub Actions"
 
 certifications:
+  - "FAIR-CCRP"
+  - "GRC Engineering Club CGE-P"
+  - "GRC Engineering Club CGE-AUD"
+  - "GRC Engineering Club CGE-AZ"
+  - "GRC Engineering Club CGE-GCP"
+  - "SCF Practitioner"
   - "CompTIA CySA+"
   - "CompTIA Security+"
   - "GIAC Foundational Cybersecurity Technologies (GFACT)"
@@ -59,15 +85,20 @@ certifications:
   - "OCEG GRCP"
   - "OCEG GRCA"
   - "ISO/IEC 27001 Lead Auditor"
-  - "ISO/IEC 42001 Lead Auditor"
+  - "ISO/IEC 27005 Risk Manager"
   - "ISO 31000 Foundations"
-  - "NIST AI Risk Management Framework"
+  - "ISO 31000 Risk Manager"
+  - "ISO/IEC 42001"
+  - "ISO/IEC 23894 Lead Implementer"
+  - "ISO 22301 Lead Implementer"
+  - "NIST AI RMF Lead Implementer"
+  - "NIST RMF Lead Implementer"
   - "FAIR Foundations"
   - "FAIR Cyber Risk Analysis"
   - "FAIR Third-Party Risk Management"
-  - "GRC Engineering Club CGE-AUD"
-  - "GRC Engineering Club CGE-P"
   - "FMVA"
+  - "FPAP"
+  - "BIDA"
   - "ISC2 CC"
   - "IRMP"
   - "IAIP"
@@ -82,142 +113,88 @@ available_for:
 projects:
   - name: "Legacy Control Lab"
     url: "https://github.com/jtflack-grc/legacy-control-lab"
-    description: "An interactive IBM i evidence and assurance environment that turns legacy-platform security, audit evidence, privileged access, journaling, and control testing into hands-on GRC exercises. Built to show how modern evidence engineering and assurance practices can be applied to systems that rarely appear in cloud-native GRC examples."
+    description: "Docker-based IBM i-style governance and security range. Guided missions make privileged access, audit journaling, evidence quality, and control testing inspectable in a realistic synthetic workload."
 
-  - name: "Power & IBM i Security Sort"
+  - name: "IMPACT!"
+    url: "https://jtflack-grc.github.io/impact/"
+    description: "FAIR-informed cyber risk decision environment connecting scenario decomposition, loss frequency, Monte Carlo tail exploration, financial consequences, causal traces, and executive risk communication."
+
+  - name: "ChangeProof"
+    url: "https://github.com/jtflack-grc/changeproof"
+    description: "Reusable software change-assurance runtime separating executed, observed, and inferred evidence, preserving release holds when validation remains incomplete. Demonstrated across IBM i-style and Node/config workloads; built for the IBM TechXchange 2026 Pre-conference Dev Day Hackathon."
+
+  - name: "ControlSift"
+    url: "https://github.com/jtflack-grc/controlsift"
+    description: "Reproducible AI assurance research on control-evidence classification: leakage-hardened synthetic benchmark, classical baselines, Gemma prompting, QLoRA, failure analysis, and research-governance artifacts. Preserves negative results and model-version boundaries."
+
+  - name: "INQUISITION"
+    url: "https://jtflack-grc.github.io/inquisition/"
+    description: "Public cyber-loss casebook with cited incident evidence, source-quality labels, explicit loss assumptions, and bounded FAIR-informed simulation. Separates reported facts from illustrative estimates and does not present modeled ranges as observed losses."
+
+  - name: "IBM i Vulnerability Curator"
     url: "https://jtflack-grc.github.io/power-and-ibm-i-security-sort/"
-    description: "A browser-based IBM i security and evidence triage experience combining platform security context, PTF and PSIRT information, interactive 5250-style workflows, and SQL evidence engineering. Designed to make legacy infrastructure security findings understandable and actionable for GRC and assurance practitioners."
+    description: "Connects IBM CVE claims and bulletin remedies to observed PTF and Group PTF evidence through SQL collection and browser-local export comparison. A remediation evidence aid, not a live scanner."
 
   - name: "GRC Engineering Pipeline"
     url: "https://github.com/jtflack-grc/grc-engineering-pipeline"
-    description: "An end-to-end control evidence engineering pipeline covering control definitions, OSCAL artifacts, automated validation, regression blocking, signed evidence bundles, and immutable evidence storage. Built during the GRC Engineering Club six-week challenge and awarded second place."
-
-  - name: "Inquisition"
-    url: "https://github.com/jtflack-grc/inquisition"
-    description: "A decision-oriented GRC application for consolidating and interrogating risk information from multiple sources. Uses a risk 'nutrition label' approach to expose assumptions, provenance, materiality, and evidence quality rather than presenting risk outputs as unquestioned conclusions."
-
-  - name: "Impact!"
-    url: "https://jtflack-grc.github.io/impact/"
-    description: "A browser-based cyber risk financial impact model connecting cyber scenarios to executive finance concepts such as EBITDA impact, recovery cost, debt service coverage, and operational loss exposure. Built to move risk conversations beyond heatmaps and toward decision-grade financial analysis."
-
-  - name: "Decision-Ready Risk Canvas"
-    url: "https://jtflack-grc.github.io/decision-ready/"
-    description: "A companion artifact to 'Audit-Ready Is Not Decision-Ready' that demonstrates how governance work can move from risk display toward decision support. It focuses on legacy systems, operational resilience, audit evidence, modernization risk, and cyber risk quantification."
-
-  - name: "Inheritance"
-    url: "https://jtflack-grc.github.io/inheritance/"
-    description: "An interactive governance and risk simulation exploring complex decision-making in animal welfare systems. Users can test how funding choices, policy interventions, enforcement strategies, and resource constraints alter real-world outcomes."
-
+    description: "Terraform, OPA/Rego, OSCAL, CI/CD enforcement, signed evidence, and verification paths for a regulated workload. Second place in the GRC Engineering Club six-week engineering challenge."
 ---
 
 ## About Me
 
-I'm at a strange intersection of legacy infrastructure, governance, risk, and practical assurance. My background is rooted in IBM i, AIX, infrastructure operations, change governance, disaster recovery, audit response, security engineering, and regulated healthcare environments. Over time, that operational work has evolved into a broader focus on how organizations govern the systems they depend on but often do not fully understand.
+**Technology risk, controls, and governance engineering — from the operational layer up.**
 
-My GRC interests center on the gap between frameworks and operating reality. I’m especially interested in legacy systems governance, control evidence engineering, cyber risk quantification, AI governance, cloud risk, modernization debt, third-party risk, and the practical evidence organizations need to make better decisions.
+I come to GRC through more than two decades of enterprise systems and infrastructure work: IBM i, UNIX, regulated healthcare, change governance, disaster recovery, security and audit response. I've spent much of my career on the systems that tend to disappear from the architecture diagram just before someone asks for assurance.
 
-I tend to approach GRC less as a documentation exercise and more as a way to create visibility, accountability, and decision support.
+Frameworks can tell us what should happen. The harder question is whether the system can tell us what actually happened. I build public tools, research artifacts and learning environments to make that distinction inspectable: policy-as-code, reproducible control evidence, change assurance, legacy-system security, and quantitative models that keep their assumptions visible. As a FAIR-CCRP, I'm particularly interested in how technical evidence becomes financial exposure, how uncertainty survives aggregation, and what gets lost between the analyst's model and the board's decision.
 
-A lot of my current work is artifact-driven. I build tools, simulations, labs, evidence pipelines, models, and explainers that connect control language to real-world systems.
+I also work at the intersection of AI and assurance, where a convincing document is not necessarily proof that a control operated, and a good model score is not necessarily evidence that the model is safe to rely on. My research and writing focus on testing those claims rather than taking them on faith.
 
-Projects such as **Legacy Control Lab** and **Power & IBM i Security Sort** focus specifically on bringing modern assurance and evidence-engineering concepts into IBM i and other legacy environments. **Impact!** explores the connection between cyber risk and financial outcomes. **Inquisition** focuses on risk-source provenance and materiality. My **GRC Engineering Pipeline** explores automated control validation, OSCAL, signed evidence, and immutable evidence storage.
+I'm the founding president of the GRC Engineering Club's Raleigh chapter, vice president of the Cloud Security Alliance Piedmont Triad chapter, and membership chair of the ISC2 Piedmont Triad chapter. I publish practitioner writing through *i on GRC*, build open-source learning artifacts, and contribute to professional education, mentoring, speaking and AI governance facilitation.
 
-My big thing is helping make invisible infrastructure visible enough to govern.
+## How I Work
 
-Whether the subject is IBM i, AI systems, cloud services, third parties, or quantitative risk, I’m most interested in the point where governance stops being abstract and starts helping people understand what they own, what they depend on, what the evidence actually says, and what decisions they need to make.
+| Operating principle | What it means in practice |
+| --- | --- |
+| Expose the system | Start with actual dependencies, identities, failure modes and inherited constraints. |
+| Engineer the evidence | Make control performance reproducible and inspectable, including failures and gaps. |
+| Interrogate the number | Separate observations from assumptions, decompose loss, and communicate uncertainty. |
+| Translate the decision | Connect technical findings to business consequences, accountability and action. |
 
-## Experience Highlights
+## Experience & Community
 
-- More than two decades of enterprise systems and infrastructure experience spanning IBM i, AIX, UNIX, Linux, security, and regulated environments
-- Practical experience with change governance, audit response, disaster recovery, privileged access, operational controls, and control evidence
-- Deep focus on IBM i and legacy systems governance, including modernization risk and accountability gaps in critical business platforms
-- Builder of hands-on GRC labs and evidence-engineering artifacts rather than framework-only demonstrations
-- Experience translating technical platform constraints and operational realities into governance, risk, audit, and executive-facing language
-- Work spanning cyber risk quantification, financial impact modeling, control assurance, vulnerability governance, third-party risk, cloud security, and AI governance
-- Active writer on governance, legacy infrastructure, AI assurance, modernization risk, and decision-grade GRC
-- Contributor to open-source and community GRC engineering projects
-- Leadership and volunteer involvement across cybersecurity, cloud security, GRC, and professional mentoring communities
+- Enterprise infrastructure and operational systems experience spanning more than two decades, including IBM i, AIX, UNIX, Linux and regulated environments.
+- Practical work in change governance, privileged access, audit response, disaster recovery, technical debt, modernization and operational resilience.
+- Second place in the GRC Engineering Club six-week engineering challenge; hands-on evidence pipelines, OSCAL, policy-as-code and CI/CD assurance.
+- FAIR-informed cyber risk quantification, calibration, loss modeling, financial analysis and executive risk communication.
+- Applied AI assurance research, reproducible model evaluation, benchmark governance and failure analysis.
+- Founding president, [GRC Engineering Club Raleigh](https://grcengclub.com/chapters/raleigh); community leadership with CSA and ISC2; Electric Sheep facilitator.
+- Speaker at BSides Triad and a FAIR practitioner community session; professional mentoring, technical writing and hands-on education.
 
 ## Selected Work
 
-### Legacy Control Lab
+The [portfolio](https://jtflack-grc.github.io/portfolio/) curates seven flagship builds, with source, live demonstrations and explicit scope boundaries. These are public research, learning and demonstration artifacts, not claims about production deployments.
 
-**Legacy Control Lab (LCL)** is an interactive IBM i evidence runtime built around a deliberately underrepresented problem in GRC engineering: applying modern assurance practices to legacy and on-premises systems.
+| Project | Inspectable contribution |
+| --- | --- |
+| [Legacy Control Lab](https://github.com/jtflack-grc/legacy-control-lab) | Legacy-system controls and evidence missions. |
+| [IMPACT!](https://jtflack-grc.github.io/impact/) | Risk scenario, financial impact and tail-risk decision support. |
+| [ChangeProof](https://github.com/jtflack-grc/changeproof) | Change evidence, validation boundaries and release holds. |
+| [ControlSift](https://github.com/jtflack-grc/controlsift) | Model evaluation, failure analysis and research governance. |
+| [INQUISITION](https://jtflack-grc.github.io/inquisition/) | Public incident evidence, transparent loss assumptions and bounded simulation. |
+| [IBM i Vulnerability Curator](https://jtflack-grc.github.io/power-and-ibm-i-security-sort/) | CVE-to-PTF remediation evidence. |
+| [GRC Engineering Pipeline](https://github.com/jtflack-grc/grc-engineering-pipeline) | Policy-as-code, signed evidence and continuous control enforcement. |
 
-The lab uses IBM i-style workflows, 5250 interfaces, audit-journal evidence, user-profile analysis, privileged-access scenarios, and guided missions to demonstrate how control objectives translate into actual platform evidence.
+## Writing & Research
 
-Repository:  
-https://github.com/jtflack-grc/legacy-control-lab
-
-### Power & IBM i Security Sort
-
-**Power & IBM i Security Sort** extends that work into security triage and evidence engineering. It combines IBM i platform context, PTF and PSIRT data, interactive terminal workflows, and SQL-based evidence techniques to help practitioners move from raw technical findings toward assurance decisions.
-
-Project:  
-https://jtflack-grc.github.io/power-and-ibm-i-security-sort/
-
-### GRC Engineering Pipeline
-
-Built as part of the GRC Engineering Club six-week challenge, the pipeline demonstrates an end-to-end evidence lifecycle using control definitions, OSCAL, automated checks, regression blocking, signed evidence bundles, and immutable storage.
-
-The project received **second place in the GRC Engineering Club six-week challenge**.
-
-Repository:  
-https://github.com/jtflack-grc/grc-engineering-pipeline
-
-### Inquisition
-
-**Inquisition** explores what happens when risk information from multiple sources is treated as evidence to be interrogated rather than as authoritative output.
-
-Its "risk nutrition label" approach surfaces provenance, assumptions, materiality, confidence, and evidence quality so decision-makers can understand what sits underneath a risk conclusion.
-
-Repository:  
-https://github.com/jtflack-grc/inquisition
-
-### Impact!
-
-**Impact!** connects cyber risk scenarios to financial measures including EBITDA impact, recovery cost, operational loss, and debt-service implications.
-
-It is designed to help bridge the persistent gap between technical security findings and the financial decisions executives actually have to make.
-
-Project:  
-https://jtflack-grc.github.io/impact/
-
-### Decision-Ready Risk Canvas
-
-The **Decision-Ready Risk Canvas** explores the distinction between being able to satisfy an audit request and actually providing enough information to make a risk decision.
-
-It is particularly oriented toward legacy systems, modernization risk, resilience, technical debt, control evidence, and quantitative risk.
-
-Project:  
-https://jtflack-grc.github.io/decision-ready/
-
-### Inheritance
-
-**Inheritance** is an interactive governance simulation exploring how policy, funding, enforcement, resource allocation, and uncertainty interact in complex animal-welfare systems.
-
-It serves as a broader demonstration of my interest in using interactive artifacts to make governance tradeoffs visible rather than leaving them buried in static documentation.
-
-Project:  
-https://jtflack-grc.github.io/inheritance/
-
-## Current Areas of Interest
-
-- Legacy and on-premises GRC engineering
-- IBM i security and assurance
-- Control evidence engineering
-- Auditability and continuous assurance
-- Cyber risk quantification
-- FAIR-style risk analysis
-- AI governance and AI assurance
-- Third-party risk
-- Cloud and hybrid-environment governance
-- Modernization and technology-debt risk
-- Operational resilience
-- Translating technical evidence into executive decisions
+- **FAIRly Decomposed** — A practitioner series and autopsy report on scenario decomposition, loss anatomy, calibration and uncertainty.
+- **The C's of CRQ** — An ongoing visual field guide to defensible cyber risk quantification.
+- **i on GRC** — Long-form practitioner writing connecting governance requirements to real systems, evidence and accountable decisions. See the [selected writing and research](https://jtflack-grc.github.io/portfolio/#writing).
 
 ## Get in Touch
 
-LinkedIn DM is the best way to connect.
+I welcome conversations about GRC engineering, legacy-system assurance, quantitative cyber risk, AI assurance, operational resilience and evidence engineering. I'm particularly interested in work that bridges disciplines that too often operate in isolation.
 
-I'm especially interested in thoughtful conversations and collaborations around GRC engineering, legacy systems, IBM i, cyber risk quantification, AI governance, cloud security, auditability, control evidence, modernization risk, and practical ways to make governance more decision-ready.
+**Governance should leave a system behind.**
+
+[LinkedIn](https://www.linkedin.com/in/john-flack) · [Portfolio](https://jtflack-grc.github.io/portfolio/) · [GitHub](https://github.com/jtflack-grc)
