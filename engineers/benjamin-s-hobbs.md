@@ -77,6 +77,9 @@ projects:
   - name: "GCP-based CI/CD GRC-Engineered evidence pipeline"
     url: "https://github.com/benjamin-s-hobbs/cgegcp"
     description: "Built a secure CI/CD pipeline (in Google Cloud) Using Terraform for IaC, artifact signing using Cosign (for cryptographic integrity), and Automated Security Gates via GitHub Actions, I created a secure CI/CD pipeline that protects production with automated security gates and ensures relevant events are stored in an immutable evidence-vault to preserve chain-of-custody-grade evidence. I also built a narrative AI layer (using Vertex AI) grounded in existing reports for executive summary reporting."
+hire_now:
+  role: "Senior GRC engineering + AI governance roles"
+  where: "Remote, Phoenix or San Diego"
 ---
 
 ## About Me
