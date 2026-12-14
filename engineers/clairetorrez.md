@@ -5,10 +5,12 @@ specializations:
   - "Audit & Assurance"
   - "Cloud Security"
   - "Compliance Automation"
+  - "Identity & Access Management"
+  - "Privacy"
   - "Risk Management"
   - "Security Governance"
-title: "Cybersecurity & Compliance Consultant"
-company: "Fortreum"
+  - "Cloud Governance"
+title: "IT Audit & Technology Risk Professional"
 location: "San Diego, CA"
 linkedin: "https://www.linkedin.com/in/clairetorrez/"
 blog: "https://clairetorrez.github.io/"
@@ -39,7 +41,7 @@ certifications:
   - "CMMC RP"
   - "AWS Certified Cloud Practitioner"
   - "ISO/IEC 27701:2025 Lead Auditor"
-  - "AZ-900"
+  - "Microsoft Azure Fundamentals"
 available_for:
   - "consulting"
   - "open-source"
@@ -66,22 +68,24 @@ projects:
 
 ## About Me
 
-I’m a Cyber Defense and Readiness Consultant at Fortreum, advising organizations on IT audit readiness, technology risk, and security compliance across CMMC, FedRAMP, ISO 27001, and SOC 2.
+I'm an IT audit, technology risk, and cybersecurity compliance specialist, advising clients on CMMC, FedRAMP, ISO 27001, HIPAA, and SOC 2.
 
-My background includes Salesforce consulting, quality assurance, and regulated system validation across healthcare, life sciences, and the public sector.
+My experience includes security control assessments, audit readiness, Salesforce consulting, quality assurance, and regulated system validation across healthcare, life sciences, and pharmaceutical industries, as well as supporting federal and public sector initiatives.
 
-I’m particularly interested in the intersection of IT audit and GRC engineering, including compliance as code, continuous control monitoring, and automated evidence collection. I’m currently pursuing a master’s degree in Cybersecurity Analytics and Operations at Penn State, with a growing interest in AI governance and assurance.
+I am interested in IT audit, cloud assurance, and GRC engineering, with a focus on compliance as code, automated control testing, continuous monitoring, and evidence automation. I also develop technical projects and resources for the GRC community.
+
+I'm pursuing a master's in Cybersecurity Analytics and Operations at Penn State, with a focus on AI governance and assurance.
 
 ## Experience Highlights
 
-- CMMC and FedRAMP assessment readiness and advisory
-- Security control assessments, gap analysis, and remediation planning
-- Control mapping, evidence validation, and audit documentation
-- Federal cloud and secure Salesforce environment initiatives
-- 15+ Salesforce implementations across regulated industries
-- Quality assurance, requirements traceability, and regulated system validation
-- Hands-on cloud security, compliance as code, and automated control testing labs
-- GRC community resource development and learning initiatives
+- CMMC and FedRAMP security control assessments and readiness advisory
+- IT audit, technology risk, gap analysis, and remediation planning
+- Control mapping, audit evidence validation, and compliance documentation
+- Federal cloud compliance and secure Salesforce environment initiatives
+- 15+ Salesforce implementations across healthcare, life sciences, and pharmaceutical industries
+- Regulated system validation, requirements traceability, and quality assurance
+- Cloud security and compliance as code projects using AWS, Terraform, and OPA/Rego
+- Automated compliance pipelines, evidence signing, and chain of custody
 
 ## Get in Touch
 
