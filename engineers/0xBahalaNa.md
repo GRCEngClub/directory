@@ -39,13 +39,11 @@ certifications:
   - Network+
   - A+
   - Project+
-  - ITIL 4 Foundations
-  - Linux LPI Essentials
+  - ITIL 4
+  - LPI LE
 
 available_for:
   - collaboration
-  - freelance
-  - hiring
   - open-source
 
 projects:
@@ -84,7 +82,7 @@ projects:
 
 ## About Me
 
-I'm a GRC Engineer focused on compliance automation for public safety technology. My background spans Identity Governance and Administration (IGA) in financial services — privileged access monitoring, user access reviews, RBAC analysis, and security grids — and product support at public safety software companies whose platforms run under CJIS and FedRAMP High and serve federal, state, and local agencies.
+I turn audit evidence into a query-able data product. My background spans Identity Governance and Administration (IGA) in financial services — privileged access monitoring, user access reviews, RBAC analysis, and security grids — and product support at a public safety software company whose platform runs under CJIS and FedRAMP High and serves federal, state, and local agencies.
 
 That combination shaped how I think about compliance: not as a checkbox exercise, but as something that should be engineered into systems. Supporting customers on a FedRAMP High platform that handles criminal justice information showed me why these controls matter. I learned CJIS, FedRAMP, and NIST 800-53 on my own and built tools against them.
 
