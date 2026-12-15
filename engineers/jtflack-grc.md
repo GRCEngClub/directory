@@ -1,7 +1,7 @@
 ---
 name: "John Flack"
 github: "jtflack-grc"
-title: "Systems & Security Engineer"
+title: "Systems, Security & GRC Engineer"
 location: "High Point, NC"
 linkedin: "https://www.linkedin.com/in/john-flack"
 website: "https://jtflack-grc.github.io/portfolio/"
@@ -109,6 +109,7 @@ available_for:
   - "consulting"
   - "open-source"
   - "collaboration"
+  - "work"
 
 projects:
   - name: "Legacy Control Lab"
