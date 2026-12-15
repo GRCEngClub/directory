@@ -1,7 +1,7 @@
 ---
 city: Atlanta, GA
 slug: atlanta
-status: provisional
+status: official
 country: United States
 region: North America
 chapter_url: https://grcengclub.com/chapters/atlanta

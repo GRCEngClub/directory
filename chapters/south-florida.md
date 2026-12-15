@@ -11,4 +11,6 @@ leads:
   - name: Christine Portieles
     role: President
     linkedin: https://www.linkedin.com/in/cportieles
+  - name: Kristopher Brattin
+    role: Vice President
 ---
