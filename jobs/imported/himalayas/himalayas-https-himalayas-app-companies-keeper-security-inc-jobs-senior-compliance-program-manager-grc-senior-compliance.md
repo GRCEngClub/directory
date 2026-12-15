@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/keeper-security-inc/jobs/senior-compliance-program-manager-grc"
 role_url: "https://himalayas.app/companies/keeper-security-inc/jobs/senior-compliance-program-manager-grc"
 apply_url: "https://himalayas.app/companies/keeper-security-inc/jobs/senior-compliance-program-manager-grc?utm_source=api"
-posted_date: "2026-11-19"
-expires_date: "2026-12-14"
+posted_date: "2026-12-14"
+expires_date: "2027-02-12"
 location: "Remote, United States"
 work_modes:
   - "Remote"
