@@ -79,6 +79,9 @@ Note: All official Rillet recruiting communications will come from an @rillet.co
 
 Rillet is an equal opportunity employer and is committed to providing reasonable accommodations for candidates with disabilities throughout our hiring process. If you need an accommodation to apply or interview, please contact talent-coordination@rillet.com and we'll work with you.
 
+Applicant Privacy Notice
+For information on how Rillet collects, uses, and processes your personal information throughout the recruitment process, including your applicable privacy rights, please review our Applicant Privacy Notice.
+
 Life at Rillet
 
 - Grow with us. Take meaningful ownership, expand your scope, and make an impact as Rillet scales.

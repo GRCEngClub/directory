@@ -30,7 +30,7 @@ frameworks:
 languages:
   - "Go"
   - "Rust"
-compensation: ""
+compensation: "$225K – $300K"
 summary: "About Town Town is an applied AI company building a powerful assistant that makes it easy for anyone to create and use software in their everyday work. We're building unusually..."
 ---
 

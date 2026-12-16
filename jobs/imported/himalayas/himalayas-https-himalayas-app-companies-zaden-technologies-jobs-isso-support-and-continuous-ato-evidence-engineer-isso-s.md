@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/zaden-technologies/jobs/isso-support-and-continuous-ato-evidence-engineer"
 role_url: "https://himalayas.app/companies/zaden-technologies/jobs/isso-support-and-continuous-ato-evidence-engineer"
 apply_url: "https://himalayas.app/companies/zaden-technologies/jobs/isso-support-and-continuous-ato-evidence-engineer?utm_source=api"
-posted_date: "2026-11-19"
-expires_date: "2026-12-15"
+posted_date: "2026-12-15"
+expires_date: "2027-02-13"
 location: "Remote, United States"
 work_modes:
   - "Remote"
