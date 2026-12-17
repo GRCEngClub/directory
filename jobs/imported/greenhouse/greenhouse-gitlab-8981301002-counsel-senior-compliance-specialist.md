@@ -9,9 +9,9 @@ sources:
 source_url: "https://boards-api.greenhouse.io/v1/boards/gitlab/jobs?content=true"
 role_url: "https://job-boards.greenhouse.io/gitlab/jobs/8981301002"
 apply_url: "https://job-boards.greenhouse.io/gitlab/jobs/8981301002"
-posted_date: "2026-12-15"
-expires_date: "2027-01-14"
-location: "Remote"
+posted_date: "2026-12-16"
+expires_date: "2027-01-15"
+location: "Remote, Netherlands"
 work_modes:
   - "Remote"
 job_types:
@@ -50,19 +50,7 @@ summary: "GitLab is the intelligent orchestration platform for DevSecOps. GitLab
 &lt;li&gt;Helpful, not required: cross-border works council or employment law experience, team member relations or people operations experience, or proficiency in German, Dutch, or French.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2&gt;&lt;strong&gt;About the team&lt;/strong&gt;&lt;/h2&gt;
-&lt;p&gt;You will join our Litigation &amp; Employment team. We support GitLab throughout the employment relationship and work closely with People Business Partners, Team Member Relations, and Legal Operations.&lt;/p&gt;
-&lt;p&gt;&nbsp;&lt;/p&gt;
-&lt;h4&gt;&lt;strong&gt;How GitLab will support you&lt;/strong&gt;&lt;/h4&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href="https://about.gitlab.com/handbook/total-rewards/benefits/general-and-entity-benefits/" target="_blank"&gt;Benefits to support your health, finances, and well-being&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://handbook.gitlab.com/handbook/people-group/paid-time-off/" target="_blank"&gt;Flexible Paid Time Off&lt;/a&gt;&nbsp;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://about.gitlab.com/company/culture/inclusion/erg-guide/#:~:text=Definition%20of%20the%20TMRG%20%2D%20Team%20Member%20Resource%20Groups,-TMRGs%20are%20voluntary&amp;text=The%20purpose%20for%20this%20type,developing%20the%20sense%20of%20belonging." target="_blank"&gt;Team Member Resource Groups&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://handbook.gitlab.com/handbook/total-rewards/stock-options/" target="_blank"&gt;Equity Compensation &amp; Employee Stock Purchase Plan&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://handbook.gitlab.com/handbook/people-group/learning-and-development/growth-and-development/" target="_blank"&gt;Growth and Development Fund&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://about.gitlab.com/handbook/total-rewards/benefits/general-and-entity-benefits/#parental-leave" target="_blank"&gt;Parental leave&lt;/a&gt;&nbsp;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://handbook.gitlab.com/handbook/finance/expenses/#equipment" target="_blank"&gt;Home office&lt;/a&gt; support&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Please note that we welcome interest from candidates with varying levels of experience; many successful candidates do not meet every single requirement. Additionally, studies have shown that people from &lt;a href="https://about.gitlab.com/company/culture/inclusion/#examples-of-select-underrepresented-groups"&gt;underrepresented groups&lt;/a&gt; are less likely to apply to a job unless they meet every single qualification. If you're excited about this role, please apply and allow our recruiters to assess your application.&lt;/p&gt;&lt;div class="content-conclusion"&gt;&lt;h4&gt;&lt;strong&gt;How GitLab Supports Full-Time Employees&lt;/strong&gt;&lt;/h4&gt;
+&lt;p&gt;You will join our Litigation &amp; Employment team. We support GitLab throughout the employment relationship and work closely with People Business Partners, Team Member Relations, and Legal Operations.&lt;/p&gt;&lt;div class="content-conclusion"&gt;&lt;h4&gt;&lt;strong&gt;How GitLab Supports Full-Time Employees&lt;/strong&gt;&lt;/h4&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href="https://about.gitlab.com/handbook/total-rewards/benefits/general-and-entity-benefits/"&gt;Benefits to support your health, finances, and well-being&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/#flexible-paid-time-off-pto"&gt;Flexible Paid Time Off&nbsp;&lt;/a&gt;&lt;/li&gt;
