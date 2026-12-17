@@ -13,4 +13,5 @@ leads:
     linkedin: https://www.linkedin.com/in/cportieles
   - name: Kristopher Brattin
     role: Vice President
+    linkedin: https://www.linkedin.com/in/c-137ghost/
 ---
