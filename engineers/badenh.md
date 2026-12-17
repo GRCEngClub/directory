@@ -34,7 +34,7 @@ available_for:
   - "collaboration"
 
 title: "Security Tooling & Compliance Engineer"
-location: "Australia, New Zealand, South/East Asia (Singapore, Malaysia, Thailand, Hong Kong, Japan)"
+location: "Australia, New Zealand, Southeast Asia (Singapore, Malaysia, Thailand, Hong Kong, Japan)"
 linkedin: "https://www.linkedin.com/in/badenhughes/"
 
 projects:
@@ -67,7 +67,7 @@ projects:
     description: "Monetary Authority of Singapore's (MAS) Technology Risk Management Guidelines (TRMG) control set in OSCAL"
   - name: "CyberSecurity Agency of Singapore's Cybersecurity Code of Practice for Critical Information Infrastructure (CCoP CII) control set in OSCAL"
     url: "https://github.com/badenh/sg-csa-ccop-cii-oscal"
-    description: "yberSecurity Agency of Singapore's Cybersecurity Code of Practice for Critical Information Infrastructure (CCoP CII) control set expressed in OSCAL"
+    description: "CyberSecurity Agency of Singapore's Cybersecurity Code of Practice for Critical Information Infrastructure (CCoP CII) control set expressed in OSCAL"
   - name: "Hong Kong Baseline IT Security Policy [S17] in OSCAL Format"
     url: "https://github.com/badenh/hk-s17-baseline-itsecpol-oscal"
     description: "Hong Kong Baseline IT Security Policy [S17] in OSCAL Format."
@@ -78,8 +78,8 @@ projects:
     url: "https://github.com/badenh/my-ncsb-oscal"
     description: "Malaysia's National Cyber Security Baseline (NCSB) — Garis Asas Keselamatan Siber Negara — expressed in OSCAL. Includes 3 maturity level profiles based on the Self Assessment Template."
   - name: "Bank Negara Malaysia (BNM) - Risk Management in Technology (RMiT) control set in OSCAL"
-  url: "https://github.com/badenh/my-bnm-rmit-oscal/"
-  description: "Bank Negara Malaysia (BNM) - Risk Management in Technology (RMiT) control set expressed in OSCAL"
+    url: "https://github.com/badenh/my-bnm-rmit-oscal/"
+    description: "Bank Negara Malaysia (BNM) - Risk Management in Technology (RMiT) control set expressed in OSCAL"
   - name: "Japan's Common Standards for Cybersecurity Measures for Government Agencies - expressed in OSCAL"
     url: "https://github.com/badenh/jp-nco-kijyun-cmgara-fy23-oscal"
     description: "OSCAL rendering of the English translation of Japan's Common Standards for Cybersecurity Measures for Government Agencies and Related Agencies (FY2023) (政府機関等のサイバーセキュリティ 対策のための統一基準, 令和5年度版)."
@@ -111,7 +111,7 @@ The last few years I've been more specifically active in security & compliance e
 
 My more recent work focuses on AWS (as a partner and contracted service provider with a focus on Landing Zone Accelerators -  LZA and LZA UC). 
 
-I'm currently on a bit of a streak putting out public/free or open-source contributions related to security and compliance standards and frameworks in my home region (Australia/New Zealand) and close by (South/East Asia).
+I'm currently on a bit of a streak putting out public/free or open-source contributions related to security and compliance standards and frameworks in my home region (Australia/New Zealand) and close by (Southeast Asia).
 
 ## Get in Touch
 
