@@ -9,8 +9,8 @@ sources:
 source_url: "https://boards-api.greenhouse.io/v1/boards/onetrust/jobs?content=true"
 role_url: "https://job-boards.greenhouse.io/onetrust/jobs/8364772"
 apply_url: "https://job-boards.greenhouse.io/onetrust/jobs/8364772"
-posted_date: "2026-12-02"
-expires_date: "2027-01-01"
+posted_date: "2026-12-18"
+expires_date: "2027-01-17"
 location: "Atlanta, Georgia"
 work_modes:
   - "Hybrid / On-site"

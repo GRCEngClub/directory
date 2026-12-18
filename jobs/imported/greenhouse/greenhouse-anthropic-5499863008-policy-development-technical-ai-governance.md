@@ -9,9 +9,9 @@ sources:
 source_url: "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true"
 role_url: "https://job-boards.greenhouse.io/anthropic/jobs/5499863008"
 apply_url: "https://job-boards.greenhouse.io/anthropic/jobs/5499863008"
-posted_date: "2026-12-16"
-expires_date: "2027-01-15"
-location: "New York City, NY; San Francisco, CA"
+posted_date: "2026-12-18"
+expires_date: "2027-01-17"
+location: "New York City, NY; San Francisco, CA; Washington, DC"
 work_modes:
   - "Hybrid / On-site"
 job_types:
@@ -29,70 +29,34 @@ summary: "About Anthropic Anthropic’s mission is to create reliable, interpret
 ---
 
 &lt;div class="content-intro"&gt;&lt;h2&gt;&lt;strong&gt;About Anthropic&lt;/strong&gt;&lt;/h2&gt;
-&lt;p&gt;Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build beneficial AI systems.&lt;/p&gt;&lt;/div&gt;&lt;h2&gt;&lt;strong&gt;About the role&lt;/strong&gt;&lt;/h2&gt;
-&lt;p&gt;Anthropic believes AI capabilities are improving rapidly, and that AI safety policy needs to keep pace. Our Policy Development team translates technical insights into workable new policy ideas for governing frontier AI. As a member of the Policy Development team, you will drive our work on technical and cross-lab safety practices, deepen our work on frontier AI legislation, and develop new technical governance ideas that you pressure-test with researchers and carry into policy proposals. You will work closely with policy colleagues and with research, alignment, safety, and legal teams, and you’ll move easily between technical detail and how policy actually gets made.&lt;/p&gt;
-&lt;h2&gt;&lt;strong&gt;Key responsibilities&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build beneficial AI systems.&lt;/p&gt;&lt;/div&gt;&lt;h2&gt;About the role&lt;/h2&gt;
+&lt;p&gt;Anthropic believes AI capabilities are improving rapidly, and that AI safety policy needs to keep pace. Our Policy Development team within the Public Policy organization translates technical insights into workable new policy ideas for governing frontier AI. As a member of the Policy Development team, you will drive our work on frontier AI safety legislation and develop new policy ideas on issues like pacing, the automation of AI R&amp;D, and extreme risks. You’ll pressure-test these ideas with researchers and turn them into policy proposals. You will work closely with policy colleagues and with research, alignment, safety, and legal teams, and you'll move easily between technical detail and how policy actually gets made.&nbsp;&lt;/p&gt;
+&lt;h2&gt;Responsibilities&lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;Help develop technical safety best practices and standards for frontier development, working closely with policy, research, and safeguards teams&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Support cross-lab discussions and initiatives and serve as the Anthropic representative in key standards initiatives and groups&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Review and give substantive input on federal, state, and global frontier AI safety bills, including on risk reporting, independent evaluation, and incident reporting, helping shape AI safety legislation development&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Work with our external affairs policy teams to strengthen our frontier AI legislative framework&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Contribute research and analysis across the policy team’s pacing workstreams, including developing novel policy proposals that address challenges related to the acceleration of AI R&amp;D&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Engage with the external AI safety and governance community to track new thinking and feed it into our own&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Write clear memos and briefings that help leadership align on decisions&lt;/p&gt;
-&lt;/li&gt;
+&lt;li&gt;Help develop our positions on frontier AI safety policy, working closely with policy, research, and safeguards teams&lt;/li&gt;
+&lt;li&gt;Develop novel policy proposals on pacing the frontier, the acceleration of AI R&amp;D, and risks like loss of control, and partner with research and technical teams on how to implement them&lt;/li&gt;
+&lt;li&gt;Work with our research, safety, and Responsible Scaling Policy (RSP) teams to translate our own safety practices into novel policy frameworks&lt;/li&gt;
+&lt;li&gt;Engage with the external AI safety and governance community to track new thinking and feed it into our own&lt;/li&gt;
+&lt;li&gt;Review and give substantive input on federal, state, and global frontier AI safety bills, including on risk reporting, agency rulemaking, and government authority to block dangerous models&lt;/li&gt;
+&lt;li&gt;Work with our external affairs policy teams to strengthen our frontier AI legislative framework&lt;/li&gt;
+&lt;li&gt;Write clear memos and briefings that help senior leadership align on priority policy decisions&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2&gt;&lt;strong&gt;Minimum qualifications&lt;/strong&gt;&lt;/h2&gt;
+&lt;h2&gt;You may be a good fit if you&lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;Are fluent in frontier AI safety and technical AI governance: the main players, proposals, and debates&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Can read legislative text and comment usefully on it&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Have expertise in any of the following domains: loss-of-control, alignment, compute governance, independent evaluation, model weight security, risk reporting&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Write clearly for researchers, leadership, and policymakers&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Can pick up new technical topics quickly and translate them to the broader policy landscape&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Are comfortable with ambiguity and can own a project end to end&lt;/p&gt;
-&lt;/li&gt;
+&lt;li&gt;Are fluent in frontier AI safety and technical AI governance: the main players, proposals, and debates&lt;/li&gt;
+&lt;li&gt;Are excited about shaping AI safety legislation, and also want to contribute across the wider technical governance agenda&lt;/li&gt;
+&lt;li&gt;Can read legislative text and comment usefully on it&lt;/li&gt;
+&lt;li&gt;Can pick up new technical topics quickly and connect them to the broader policy landscape&lt;/li&gt;
+&lt;li&gt;Have expertise in one or more of the following domains: loss of control, alignment, compute governance, independent evaluation, model weight security, or risk reporting&lt;/li&gt;
+&lt;li&gt;Write clearly for researchers, leadership, and policymakers&lt;/li&gt;
+&lt;li&gt;Are comfortable with ambiguity and can own a project end to end&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2&gt;&lt;strong&gt;Preferred qualifications&lt;/strong&gt;&lt;/h2&gt;
+&lt;h2&gt;Strong candidates may also have&lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;Are excited about standards work, and also want to contribute across the wider technical governance agenda&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Have direct experience in an AI governance or safety research organization or frontier lab&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Have experience working closely with standards bodies or industry consortia&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Have experience developing and shaping technical legislation&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Have published novel policy thinking on AI governance&lt;/p&gt;
-&lt;/li&gt;
+&lt;li&gt;Direct experience at an AI governance or safety research organization, or at a technology company&lt;/li&gt;
+&lt;li&gt;Experience working closely with legislators, legislative staff, or government agencies&lt;/li&gt;
+&lt;li&gt;Experience developing and shaping technical legislation&lt;/li&gt;
+&lt;li&gt;Published novel policy thinking or research on AI governance&lt;/li&gt;
 &lt;/ul&gt;&lt;div class="content-pay-transparency"&gt;&lt;div class="pay-input"&gt;&lt;div class="description"&gt;&lt;p&gt;The annual compensation range for this role is listed below.&nbsp;&lt;/p&gt;
 &lt;p&gt;For sales roles, the range provided is the role’s On Target Earnings ("OTE") range, meaning that the range includes both the sales commissions/sales bonuses target and annual base salary for the role.&lt;/p&gt;&lt;/div&gt;&lt;div class="title"&gt;Annual Salary:&lt;/div&gt;&lt;div class="pay-range"&gt;&lt;span&gt;$265,000&lt;/span&gt;&lt;span class="divider"&gt;&mdash;&lt;/span&gt;&lt;span&gt;$295,000 USD&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="content-conclusion"&gt;&lt;h2&gt;&lt;strong&gt;Logistics&lt;/strong&gt;&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;Minimum education: &lt;/strong&gt;Bachelor’s degree or an equivalent combination of education, training, and/or experience&lt;/p&gt;

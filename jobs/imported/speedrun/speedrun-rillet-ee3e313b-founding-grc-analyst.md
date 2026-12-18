@@ -29,7 +29,7 @@ frameworks:
   - "CCPA"
 languages:
   - "Rust"
-compensation: "$190K – $250K • Offers Equity • Multiple Ranges"
+compensation: "$200K – $270K • Offers Equity"
 summary: "What We Do Rillet serves accounting and finance teams, the financial brains of their companies. Our job is to help them run the numbers with impossible speed, accuracy, and..."
 ---
 
