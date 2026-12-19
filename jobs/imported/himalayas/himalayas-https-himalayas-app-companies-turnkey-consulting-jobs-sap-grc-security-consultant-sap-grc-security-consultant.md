@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/turnkey-consulting/jobs/sap-grc-security-consultant"
 role_url: "https://himalayas.app/companies/turnkey-consulting/jobs/sap-grc-security-consultant"
 apply_url: "https://himalayas.app/companies/turnkey-consulting/jobs/sap-grc-security-consultant?utm_source=api"
-posted_date: "2026-10-19"
-expires_date: "2026-12-18"
+posted_date: "2026-12-18"
+expires_date: "2027-02-16"
 location: "Remote, United States"
 work_modes:
   - "Remote"
