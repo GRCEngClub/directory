@@ -9,8 +9,8 @@ sources:
 source_url: "https://boards-api.greenhouse.io/v1/boards/gitlab/jobs?content=true"
 role_url: "https://job-boards.greenhouse.io/gitlab/jobs/8981301002"
 apply_url: "https://job-boards.greenhouse.io/gitlab/jobs/8981301002"
-posted_date: "2026-12-18"
-expires_date: "2027-01-17"
+posted_date: "2026-12-21"
+expires_date: "2027-01-20"
 location: "Remote, Netherlands"
 work_modes:
   - "Remote"
