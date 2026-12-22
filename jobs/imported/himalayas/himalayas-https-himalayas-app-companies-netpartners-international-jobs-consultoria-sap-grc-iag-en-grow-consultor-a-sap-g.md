@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/netpartners-international/jobs/consultoria-sap-grc-iag-en-grow"
 role_url: "https://himalayas.app/companies/netpartners-international/jobs/consultoria-sap-grc-iag-en-grow"
 apply_url: "https://himalayas.app/companies/netpartners-international/jobs/consultoria-sap-grc-iag-en-grow?utm_source=api"
-posted_date: "2026-10-23"
-expires_date: "2026-12-22"
+posted_date: "2026-12-22"
+expires_date: "2027-02-20"
 location: "Remote, Peru"
 work_modes:
   - "Remote"
