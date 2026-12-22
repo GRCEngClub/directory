@@ -14,4 +14,6 @@ leads:
   - name: Zahid Kamil
     role: Vice President
     linkedin: https://www.linkedin.com/in/zahid-kamil
+  - name: Ben Fiser
+    role: Director of Marketing
 ---
