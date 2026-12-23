@@ -29,10 +29,8 @@ frameworks:
 languages:
   - "Rust"
 compensation: ""
-summary: "POSITION SUMMARY The Security Consultant participates in compliance-related engagements identifying gaps, advising, developing compliance documentation, and evaluating the..."
+summary: "The Security Consultant participates in compliance-related engagements identifying gaps, advising, developing compliance documentation, and evaluating the security and compliance..."
 ---
-
-### POSITION SUMMARY
 
 The Security Consultant participates in compliance-related engagements identifying gaps, advising, developing compliance documentation, and evaluating the security and compliance of client systems and services to meet regulatory and industry requirements and standards, and against security best practice frameworks. This role will have a developing understanding of framework requirements, perform security evaluations and/or consulting, and develop reports for clients. They will collaborate with Project Managers, Directors and other Delivery team members to effectively execute project timelines and associated deliverables.
 

@@ -9,8 +9,8 @@ sources:
 source_url: "https://boards-api.greenhouse.io/v1/boards/trace3/jobs?content=true"
 role_url: "https://job-boards.greenhouse.io/trace3/jobs/8353764?gh_jid=8353764"
 apply_url: "https://job-boards.greenhouse.io/trace3/jobs/8353764?gh_jid=8353764"
-posted_date: "2026-12-03"
-expires_date: "2027-01-02"
+posted_date: "2026-12-22"
+expires_date: "2027-01-21"
 location: "Dallas, TX, United States"
 work_modes:
   - "Hybrid / On-site"

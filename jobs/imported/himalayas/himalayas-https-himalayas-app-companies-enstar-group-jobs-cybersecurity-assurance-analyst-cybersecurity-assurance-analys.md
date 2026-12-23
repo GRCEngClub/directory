@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/enstar-group/jobs/cybersecurity-assurance-analyst"
 role_url: "https://himalayas.app/companies/enstar-group/jobs/cybersecurity-assurance-analyst"
 apply_url: "https://himalayas.app/companies/enstar-group/jobs/cybersecurity-assurance-analyst?utm_source=api"
-posted_date: "2026-11-19"
-expires_date: "2026-12-22"
+posted_date: "2026-12-22"
+expires_date: "2027-01-21"
 location: "Remote, United States"
 work_modes:
   - "Remote"
