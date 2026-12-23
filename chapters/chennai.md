@@ -11,4 +11,9 @@ leads:
   - name: Thiruselvan Packirisamy
     role: President
     linkedin: https://www.linkedin.com/in/thiruselvanpackirisamy/
+  - name: Deepakraj S
+    role: Vice President
+  - name: Anandavelu V
+    role: Secretary
+    linkedin: https://www.linkedin.com/in/anandavelu/
 ---
