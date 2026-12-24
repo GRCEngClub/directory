@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/dudek/jobs/security-and-compliance-manager"
 role_url: "https://himalayas.app/companies/dudek/jobs/security-and-compliance-manager"
 apply_url: "https://himalayas.app/companies/dudek/jobs/security-and-compliance-manager?utm_source=api"
-posted_date: "2026-11-19"
-expires_date: "2026-12-23"
+posted_date: "2026-12-23"
+expires_date: "2027-01-22"
 location: "Remote, United States"
 work_modes:
   - "Remote"

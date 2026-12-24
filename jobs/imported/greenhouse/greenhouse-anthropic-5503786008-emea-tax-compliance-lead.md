@@ -9,8 +9,8 @@ sources:
 source_url: "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true"
 role_url: "https://job-boards.greenhouse.io/anthropic/jobs/5503786008"
 apply_url: "https://job-boards.greenhouse.io/anthropic/jobs/5503786008"
-posted_date: "2026-12-10"
-expires_date: "2027-01-09"
+posted_date: "2026-12-24"
+expires_date: "2027-01-23"
 location: "Dublin, IE"
 work_modes:
   - "Hybrid / On-site"
