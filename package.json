@@ -9,7 +9,7 @@
     "import:jobs": "node scripts/import-jobs.js"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.0.0",
+    "@11ty/eleventy": "^3.2.0",
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@phosphor-icons/core": "^2.1.1",
