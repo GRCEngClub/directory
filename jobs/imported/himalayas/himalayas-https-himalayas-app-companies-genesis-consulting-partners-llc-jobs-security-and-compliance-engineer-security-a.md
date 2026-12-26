@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/genesis-consulting-partners-llc/jobs/security-and-compliance-engineer"
 role_url: "https://himalayas.app/companies/genesis-consulting-partners-llc/jobs/security-and-compliance-engineer"
 apply_url: "https://himalayas.app/companies/genesis-consulting-partners-llc/jobs/security-and-compliance-engineer?utm_source=api"
-posted_date: "2026-11-19"
-expires_date: "2026-12-25"
+posted_date: "2026-12-25"
+expires_date: "2027-02-23"
 location: "Remote, United States"
 work_modes:
   - "Remote"
