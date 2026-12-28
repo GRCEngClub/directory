@@ -9,8 +9,8 @@ sources:
 source_url: "https://himalayas.app/companies/cyera-com/jobs/sr-grc-risk-analyst"
 role_url: "https://himalayas.app/companies/cyera-com/jobs/sr-grc-risk-analyst"
 apply_url: "https://himalayas.app/companies/cyera-com/jobs/sr-grc-risk-analyst?utm_source=api"
-posted_date: "2026-10-28"
-expires_date: "2026-12-27"
+posted_date: "2026-12-27"
+expires_date: "2027-02-25"
 location: "Remote, United States"
 work_modes:
   - "Remote"
