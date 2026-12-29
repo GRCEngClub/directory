@@ -29,3 +29,14 @@ test("current snapshots and future imports use the same technical terms", () => 
   assert.deepEqual(eleventyComputed.languages({ page: { rawInput: text } }), expected);
   assert.deepEqual(importedTools("Golang and Open Policy Agent. Node.js for security controls."), ["OPA/Rego", "JavaScript", "Go"]);
 });
+
+test("emphasized language lists after the summary still supply Go context", () => {
+  const intro = "Own security controls and automate audit evidence. ".repeat(5);
+  const expected = ["Python", "Go", "Rust"];
+  assert.deepEqual(importedTools(intro + "<strong>Python</strong>, <strong>Go</strong> and <strong>Rust</strong>"), expected);
+  assert.deepEqual(eleventyComputed.languages({
+    summary: intro.slice(0, 180),
+    page: { rawInput: intro + "**Python**, **Go** and **Rust**" }
+  }), expected);
+  assert.deepEqual(importedTools(intro + "**Go** beyond compliance for the trust team."), []);
+});

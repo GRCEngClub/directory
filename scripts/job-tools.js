@@ -25,7 +25,9 @@ const TOOL_RULES = [
 ];
 
 function extractJobTools({ title, summary, body }) {
-  const text = [title, summary, body].join(" ");
+  // Saved descriptions use Markdown. Keep adjacent language names together
+  // when the source emphasized each item (e.g. **Python**, **Go**).
+  const text = [title, summary, body].join(" ").replace(/[*_`]+/g, "");
   return TOOL_RULES.filter(([, pattern]) => pattern.test(text)).map(([name]) => name);
 }
 
