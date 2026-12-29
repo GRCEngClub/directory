@@ -7,10 +7,76 @@ permalink: /index.html
 {% set chapterLeads = collections.chapters %}
 {% set engineerCount = collections.engineers.length %}
 
+<section class="directory engineers-directory" id="directory" aria-labelledby="engineers-heading">
+  <div class="engineers-heading">
+    <h1 id="engineers-heading">Find a GRC engineer</h1>
+    <a href="/jobs/"><span>Browse </span>{{ activeJobs.length }} jobs {% icon "arrow-right", 16 %}</a>
+  </div>
+  {% include "partials/filter-bar.njk" %}
+  <div class="directory-toolbar" aria-hidden="true">
+    <span>Engineer</span>
+    <span>Available for</span>
+    <span>Specializes in</span>
+    <span>Works with</span>
+    <span>Contact</span>
+  </div>
+  <div class="card-grid">
+    {% for engineer in collections.engineers %}
+      {% set paged = loop.index0 >= 30 %}
+      {% include "partials/engineer-card.njk" %}
+    {% endfor %}
+  </div>
+  <div class="show-more" data-show-more{% if engineerCount <= 30 %} hidden{% endif %}>
+    <p class="show-more-status" data-show-more-status aria-live="polite">Showing 30 of {{ engineerCount }}</p>
+    <button type="button" class="btn btn-outline">Show {{ 30 if engineerCount - 30 > 30 else engineerCount - 30 }} more</button>
+  </div>
+  <div id="no-results" class="no-results" hidden>
+    <p>No engineers match your search. Try fewer keywords or a broader location.</p>
+    <button type="button" class="btn btn-outline btn-compact" data-clear-filters>Clear search and filters</button>
+  </div>
+</section>
+
+{% set browseGroups = [
+  { title: "Specializations", field: "specializations", key: "specializations" },
+  { title: "Frameworks", field: "frameworks", key: "frameworks" },
+  { title: "Languages & tools", field: "languages", key: "languages" },
+  { title: "Available for", field: "available_for", key: "available" }
+] %}
+<section class="browse" aria-labelledby="browse-heading">
+  <div class="section-header-bar">
+    <div class="section-header-stack">
+      <h2 id="browse-heading">Browse by expertise</h2>
+      <p class="section-lead">Most common skills and frameworks across {{ engineerCount }} practitioner profiles. Select any row to filter the directory.</p>
+    </div>
+  </div>
+  <div class="browse-grid">
+    {% for group in browseGroups %}
+    {% set rows = collections.engineers | topValues(group.field, 8, 2) %}
+    {% set maxCount = rows[0].count if rows.length else 1 %}
+    <div class="browse-group">
+      <h3>{{ group.title }}</h3>
+      <ol class="browse-list">
+        {% for row in rows %}
+        <li>
+          <a href="/?{{ group.key }}={{ row.value | urlencode }}#directory" class="browse-row" style="--share-ratio: {{ (row.count / maxCount) | round(3) }}">
+            <span class="browse-row-top">
+              <span class="browse-label">{% if group.key == "available" %}{{ row.label | availabilityLabel }}{% else %}{{ row.label }}{% endif %}</span>
+              <span class="browse-count">{{ row.count }}</span>
+            </span>
+            <span class="browse-bar" aria-hidden="true"></span>
+          </a>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
 <section class="hero" id="hero">
   <div class="hero-split">
     <div class="hero-copy">
-      <h1>Where GRC engineers and hiring teams meet.</h1>
+      <h2>Where GRC engineers and hiring teams meet.</h2>
       <p class="hero-tagline">Search {{ engineerCount }} GRC Engineering Club practitioners by framework and tooling, browse {{ activeJobs.length }} open roles, or post your GRC position.</p>
       <div class="hero-actions">
         <a href="/jobs/post/" class="btn btn-primary btn-lg">{% icon "plus", 16 %}<span>Post a job</span></a>
@@ -23,8 +89,8 @@ permalink: /index.html
         alt="GRC Engineering Club members at the New York City Beyond the Checklist roundtable"
         width="1400"
         height="935"
-        loading="eager"
-        fetchpriority="high"
+        loading="lazy"
+        decoding="async"
       >
     </div>
   </div>
@@ -157,69 +223,6 @@ permalink: /index.html
 </section>
 {% endif %}
 
-{% include "partials/filter-bar.njk" %}
-
-<section class="directory" id="directory" aria-label="Engineers">
-  <div class="directory-toolbar" aria-hidden="true">
-    <span>Engineer</span>
-    <span>Available for</span>
-    <span>Specializes in</span>
-    <span>Works with</span>
-    <span>Contact</span>
-  </div>
-  <div class="card-grid">
-    {% for engineer in collections.engineers %}
-      {% set paged = loop.index0 >= 30 %}
-      {% include "partials/engineer-card.njk" %}
-    {% endfor %}
-  </div>
-  <div class="show-more" data-show-more{% if engineerCount <= 30 %} hidden{% endif %}>
-    <p class="show-more-status" data-show-more-status aria-live="polite">Showing 30 of {{ engineerCount }}</p>
-    <button type="button" class="btn btn-outline">Show {{ 30 if engineerCount - 30 > 30 else engineerCount - 30 }} more</button>
-  </div>
-  <div id="no-results" class="no-results" hidden>
-    <p>No engineers match these filters.</p>
-    <button type="button" class="btn btn-outline btn-compact" data-clear-filters>Clear filters</button>
-  </div>
-</section>
-
-{% set browseGroups = [
-  { title: "Specializations", field: "specializations", key: "specializations" },
-  { title: "Frameworks", field: "frameworks", key: "frameworks" },
-  { title: "Languages & tools", field: "languages", key: "languages" },
-  { title: "Available for", field: "available_for", key: "available" }
-] %}
-<section class="browse" aria-labelledby="browse-heading">
-  <div class="section-header-bar">
-    <div class="section-header-stack">
-      <h2 id="browse-heading">Browse by expertise</h2>
-      <p class="section-lead">Most common skills and frameworks across {{ engineerCount }} practitioner profiles. Select any row to filter the directory.</p>
-    </div>
-  </div>
-  <div class="browse-grid">
-    {% for group in browseGroups %}
-    {% set rows = collections.engineers | topValues(group.field, 8, 2) %}
-    {% set maxCount = rows[0].count if rows.length else 1 %}
-    <div class="browse-group">
-      <h3>{{ group.title }}</h3>
-      <ol class="browse-list">
-        {% for row in rows %}
-        <li>
-          <a href="/?{{ group.key }}={{ row.value | urlencode }}#directory" class="browse-row" style="--share-ratio: {{ (row.count / maxCount) | round(3) }}">
-            <span class="browse-row-top">
-              <span class="browse-label">{% if group.key == "available" %}{{ row.label | availabilityLabel }}{% else %}{{ row.label }}{% endif %}</span>
-              <span class="browse-count">{{ row.count }}</span>
-            </span>
-            <span class="browse-bar" aria-hidden="true"></span>
-          </a>
-        </li>
-        {% endfor %}
-      </ol>
-    </div>
-    {% endfor %}
-  </div>
-</section>
-
 <section class="jobs-band" aria-labelledby="jobs-preview-heading">
   <div class="section-header-bar">
     <div class="section-header-stack">
@@ -317,6 +320,3 @@ permalink: /index.html
     </div>
   </div>
 </section>
-
-<script src="/site/assets/js/search.js"></script>
-<script src="/site/assets/js/filter-scroll.js"></script>

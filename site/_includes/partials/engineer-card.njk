@@ -7,16 +7,18 @@
 {% set profileUrl = "/engineers/" + engineer.data.github + "/" %}
 <article
   class="card engineer-card"
-  data-specializations="{{ specializations | join(',') | lower }}"
-  data-frameworks="{{ frameworks | join(',') | lower }}"
-  data-certifications="{{ certifications | join(',') | lower }}"
-  data-available="{{ availableFor | join(',') | lower }}"
-  data-languages="{{ languages | join(',') | lower }}"
+  {% if page.url == "/" %}
+  data-tags="{{ {available: availableFor, specializations: specializations, frameworks: frameworks, languages: languages, certifications: certifications} | dump }}"
+  data-github="{{ engineer.data.github }}"
+  {% if engineer.data.hire_now and engineer.data.hire_now.role %}
+  data-hire-role="{{ engineer.data.hire_now.role }}"
+  data-hire-location="{{ engineer.data.hire_now.where or '' }}"
+  {% endif %}
   data-name="{{ engineer.data.name | lower }}"
   data-title="{{ (engineer.data.title or '') | lower }}"
   data-company="{{ (engineer.data.company or '') | lower }}"
   data-location="{{ (engineer.data.location or '') | lower }}"
-  data-profile-depth="{{ specializations.length + frameworks.length + availableFor.length + certifications.length + languages.length }}"
+  {% endif %}
   {%- if paged %} data-paged{% endif %}
 >
   <div class="card-header">
@@ -41,43 +43,40 @@
     </div>
   </div>
 
-  <div class="card-skill-group" data-tag-group data-limit="3">
+  <div class="card-skill-group" data-tag-group="available" data-limit="3">
     <p class="card-skill-label">Available for</p>
     {% if availableFor.length %}
     <div class="card-tags">
-      {% for item in availableFor %}<span class="tag tag-available" data-key="available" data-value="{{ item | lower }}"{% if loop.index0 >= 3 %} hidden{% endif %}>{{ item | availabilityLabel }}</span>{% endfor %}
-      <span class="tag tag-muted tag-more"{% if availableFor.length <= 3 %} hidden{% endif %}>+{{ availableFor.length - 3 }}</span>
+      {% for item in availableFor %}{% if loop.index0 < 3 %}<span class="tag tag-available">{{ item | availabilityLabel }}</span>{% endif %}{% endfor %}
+      {% if availableFor.length > 3 %}<span class="tag tag-muted tag-more">+{{ availableFor.length - 3 }}</span>{% endif %}
     </div>
     {% else %}
     <p class="card-empty">Not listed</p>
     {% endif %}
   </div>
 
-  <div class="card-skill-group" data-tag-group data-limit="3">
+  <div class="card-skill-group" data-tag-group="specializations" data-limit="3">
     <p class="card-skill-label">Specializes in</p>
     {% if specializations.length %}
     <div class="card-tags">
-      {% for spec in specializations %}<span class="tag tag-accent" data-key="specializations" data-value="{{ spec | lower }}"{% if loop.index0 >= 3 %} hidden{% endif %}>{{ spec }}</span>{% endfor %}
-      <span class="tag tag-muted tag-more"{% if specializations.length <= 3 %} hidden{% endif %}>+{{ specializations.length - 3 }}</span>
+      {% for spec in specializations %}{% if loop.index0 < 3 %}<span class="tag tag-accent">{{ spec }}</span>{% endif %}{% endfor %}
+      {% if specializations.length > 3 %}<span class="tag tag-muted tag-more">+{{ specializations.length - 3 }}</span>{% endif %}
     </div>
     {% else %}
     <p class="card-empty">Not listed</p>
     {% endif %}
   </div>
 
-  <div class="card-skill-group" data-tag-group data-limit="4">
+  <div class="card-skill-group" data-tag-group="frameworks languages certifications" data-limit="4">
     <p class="card-skill-label">Works with</p>
     {% if worksWithCount or certifications.length %}
     <div class="card-tags">
-      {% for framework in frameworks %}<span class="tag tag-outline" data-key="frameworks" data-value="{{ framework | lower }}"{% if loop.index0 >= 4 %} hidden{% endif %}>{{ framework }}</span>{% endfor %}
-      {% for language in languages %}<span class="tag tag-language" data-key="languages" data-value="{{ language | lower }}"{% if frameworks.length + loop.index0 >= 4 %} hidden{% endif %}>{{ language }}</span>{% endfor %}
-      {% for cert in certifications %}<span class="tag tag-cert" data-key="certifications" data-value="{{ cert | lower }}" data-match-only hidden>{{ cert }}</span>{% endfor %}
-      <span class="tag tag-muted tag-more"{% if worksWithCount <= 4 %} hidden{% endif %}>+{{ worksWithCount - 4 }}</span>
+      {% for framework in frameworks %}{% if loop.index0 < 4 %}<span class="tag tag-outline">{{ framework }}</span>{% endif %}{% endfor %}
+      {% for language in languages %}{% if frameworks.length + loop.index0 < 4 %}<span class="tag tag-language">{{ language }}</span>{% endif %}{% endfor %}
+      {% if worksWithCount > 4 %}<span class="tag tag-muted tag-more">+{{ worksWithCount - 4 }}</span>{% endif %}
     </div>
-    {% if not worksWithCount %}<p class="card-empty">Not listed</p>{% endif %}
-    {% else %}
-    <p class="card-empty">Not listed</p>
     {% endif %}
+    {% if not worksWithCount %}<p class="card-empty">Not listed</p>{% endif %}
   </div>
 
   <div class="card-actions">

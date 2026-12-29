@@ -182,11 +182,11 @@ layout: layouts/base.njk
 <script>
 (function() {
   var back = document.querySelector('[data-directory-back]');
-  if (back) {
-    try {
-      var q = sessionStorage.getItem('directoryQuery');
-      if (q && q.charAt(0) === '?') back.setAttribute('href', '/' + q + '#directory');
-    } catch (e) {}
+  if (back && document.referrer) {
+    var from = new URL(document.referrer);
+    if (from.origin === location.origin && from.pathname === '/') {
+      back.href = from.pathname + from.search;
+    }
   }
 
   var btn = document.getElementById('share-btn');
