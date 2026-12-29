@@ -4,31 +4,32 @@ title: Chapter Leads - GRC Engineer Directory
 permalink: /chapters/index.html
 description: Meet the GRC Engineering Club chapter leads organizing local communities around the world.
 ---
-<section class="hero page-hero chapters-hero">
-  <div class="page-hero-grid">
-    <div>
-      <h1>GRC Engineering chapter leads</h1>
-      <p class="hero-tagline">The people organizing GRC Engineering Club chapters around the world. Find a chapter near you and meet its founding team.</p>
-    </div>
-    <div class="page-hero-cta">
-      <a href="https://grcengclub.com/chapters" class="btn btn-outline" target="_blank" rel="noopener">Start a chapter {% icon "arrow-up-right", 14 %}</a>
-    </div>
+{% set chapterCount = collections.chapters.length %}
+<section class="directory chapters-directory" aria-labelledby="chapters-heading">
+  <div class="directory-heading">
+    <h1 id="chapters-heading">Chapter leads</h1>
+    <a href="https://grcengclub.com/chapters" target="_blank" rel="noopener">Start a chapter {% icon "arrow-up-right", 16 %}</a>
   </div>
-</section>
-
-{% include "partials/chapter-filter-bar.njk" %}
-
-<section class="directory chapters-directory">
-  {% if collections.chapters.length %}
+  {% if chapterCount %}
+  {% include "partials/filter-bar.njk" %}
   <div class="directory-toolbar chapters-toolbar" aria-hidden="true">
     <span>Chapter</span>
-    <span>Leads</span>
-    <span>Actions</span>
+    <span>Leadership team</span>
+    <span>Club website</span>
   </div>
   <div class="card-grid chapters-grid">
     {% for chapter in collections.chapters %}
+      {% set paged = loop.index0 >= 30 %}
       {% include "partials/chapter-card.njk" %}
     {% endfor %}
+  </div>
+  <div class="show-more" data-show-more{% if chapterCount <= 30 %} hidden{% endif %}>
+    <p class="show-more-status" data-show-more-status aria-live="polite">Showing 30 of {{ chapterCount }}</p>
+    <button type="button" class="btn btn-outline">Show {{ 30 if chapterCount - 30 > 30 else chapterCount - 30 }} more</button>
+  </div>
+  <div id="no-results" class="no-results" hidden>
+    <p>No chapters match your search. Try a different name, role, or location.</p>
+    <button type="button" class="btn btn-outline btn-compact" data-clear-filters>Clear search and filters</button>
   </div>
   {% else %}
   <div class="jobs-empty">
@@ -36,12 +37,4 @@ description: Meet the GRC Engineering Club chapter leads organizing local commun
     <p>Add a chapter file under <code>chapters/</code> using <code>chapters/_template.md</code> to list its leadership team here.</p>
   </div>
   {% endif %}
-
-  <div id="no-results" class="no-results" hidden>
-    <p>No chapters match these filters.</p>
-    <button type="button" class="btn btn-outline btn-compact" data-clear-filters>Clear filters</button>
-  </div>
 </section>
-
-<script src="/site/assets/js/chapters-search.js"></script>
-<script src="/site/assets/js/filter-scroll.js"></script>

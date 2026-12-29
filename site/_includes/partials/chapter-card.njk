@@ -1,65 +1,47 @@
 {% set leads = chapter.data.leads or [] %}
 <article
   class="card chapter-card"
-  data-city="{{ chapter.data.city | lower }}"
-  data-region="{{ (chapter.data.region or '') | lower }}"
-  data-country="{{ (chapter.data.country or '') | lower }}"
-  data-status="{{ (chapter.data.status or '') | lower }}"
-  data-leads="{% for lead in leads %}{{ lead.name }}{% if not loop.last %},{% endif %}{% endfor %}"
-  data-roles="{% for lead in leads %}{{ lead.role }}{% if not loop.last %},{% endif %}{% endfor %}"
+  data-city="{{ chapter.data.city }}"
+  data-slug="{{ chapter.data.slug }}"
+  data-region="{{ chapter.data.region or '' }}"
+  data-country="{{ chapter.data.country or '' }}"
+  data-status="{{ chapter.data.status or '' }}"
+  {% if paged %}data-paged{% endif %}
 >
   <div class="chapter-card-top">
-    <div>
-      <a href="{{ chapter.url }}" class="card-name chapter-card-city">{{ chapter.data.city }}</a>
-      {% if chapter.data.region or chapter.data.country %}
-      <p class="chapter-card-location">
-        {% if chapter.data.region %}{{ chapter.data.region }}{% endif %}
-        {% if chapter.data.region and chapter.data.country %} - {% endif %}
-        {% if chapter.data.country %}{{ chapter.data.country }}{% endif %}
-      </p>
-      {% endif %}
-      {% if chapter.data.status %}<p class="chapter-status chapter-status-{{ chapter.data.status | slugify }}">{{ chapter.data.status | capitalize }} chapter</p>{% endif %}
-    </div>
-    {% if chapter.data.members %}
-    <p class="chapter-card-members"><strong>{{ chapter.data.members }}</strong> members</p>
+    <h3><a href="{{ chapter.url }}" class="card-name chapter-card-city">{{ chapter.data.city }}</a></h3>
+    {% if chapter.data.country or chapter.data.region %}
+    <p class="chapter-card-location">{{ chapter.data.country }}{% if chapter.data.country and chapter.data.region %} · {% endif %}{{ chapter.data.region }}</p>
     {% endif %}
+    {% if chapter.data.status %}<span class="chapter-status chapter-status-{{ chapter.data.status | slugify }}">{{ chapter.data.status | capitalize }}</span>{% endif %}
+    {% if chapter.data.members %}<span class="chapter-card-members">{{ chapter.data.members }} members</span>{% endif %}
   </div>
 
-  {% if chapter.data.summary %}
-  <p class="chapter-card-summary">{{ chapter.data.summary }}</p>
-  {% endif %}
-
-  <div class="chapter-card-leads" aria-label="Chapter leads">
+  <ul class="chapter-card-leads" aria-label="{{ chapter.data.city }} leadership team">
     {% for lead in leads %}
-    <div class="chapter-card-lead">
+    <li class="chapter-card-lead">
       {% if lead.github %}
-      <img
-        src="https://github.com/{{ lead.github }}.png?size=80"
-        alt=""
-        class="chapter-card-lead-avatar"
-        width="34"
-        height="34"
-        loading="lazy"
-        data-initial="{{ lead.name | first }}"
-      >
+      <img src="https://github.com/{{ lead.github }}.png?size=80" alt="" class="chapter-card-lead-avatar" width="34" height="34" loading="lazy" data-initial="{{ lead.name | first }}">
       {% endif %}
       <div>
         {% if lead.github %}
         <a href="/engineers/{{ lead.github }}/" class="chapter-card-lead-name">{{ lead.name }}</a>
+        {% elif lead.linkedin %}
+        <a href="{{ lead.linkedin }}" class="chapter-card-lead-name" target="_blank" rel="noopener" aria-label="{{ lead.name }} on LinkedIn (opens in new tab)">{{ lead.name }}</a>
         {% else %}
         <span class="chapter-card-lead-name">{{ lead.name }}</span>
         {% endif %}
         <p class="chapter-lead-role">{{ lead.role }}</p>
       </div>
-    </div>
+    </li>
     {% endfor %}
-  </div>
+  </ul>
 
   {% if chapter.data.chapter_url %}
   <div class="card-actions chapter-card-actions">
     <a href="{{ chapter.data.chapter_url }}" class="card-contact" target="_blank" rel="noopener">
       <span>Chapter page</span>
-      {% icon "arrow-up-right", 14, "card-contact-icon" %}
+      <span aria-hidden="true">↗</span>
       <span class="sr-only">: {{ chapter.data.city }} on grcengclub.com (opens in new tab)</span>
     </a>
   </div>

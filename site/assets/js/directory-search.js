@@ -18,6 +18,7 @@
       .replace(/\bgolang\b/g, "go")
       .replace(/\bnode ?js\b/g, "javascript")
       .replace(/\bu s(?: a)?\b/g, "us")
+      .replace(/\bd c\b/g, "dc")
       .replace(/\bu k\b/g, "uk");
   }
 
@@ -43,7 +44,7 @@
   }
 
   function indexRecord(data, index, config) {
-    var record = config.read(data);
+    var record = config.read(data, normalize);
     record.index = index;
     record.location = " " + locationText(record.location) + " ";
     // Priority fields are ordered by relevance, e.g. person, title, company.
@@ -67,11 +68,12 @@
   }
 
   function createSearch(records, config) {
+    var queryTerms = config.terms || terms;
     // Eleventy supplies the default order. Stable sorts retain it for ties.
     // Reuse the ranking when only the location or selected filters change.
     var orders = new Map();
     var previousQuery, previousSort, ordered;
-    function order(query, sort) {
+    function order(query, sort, words) {
       if (query === previousQuery && sort === previousSort) return ordered;
       previousQuery = query;
       previousSort = sort;
@@ -79,7 +81,6 @@
       if (compare && !orders.has(sort)) orders.set(sort, records.slice().sort(compare));
       var source = orders.get(sort) || records;
       if (!query) return source;
-      var words = terms(query);
       var found = source.filter(function (row) { return matches(row.text, words); });
       if (sort === "relevance" && found.length > 1) {
         found.forEach(function (row) { row.score = relevance(row, query, words); });
@@ -91,8 +92,10 @@
     }
 
     return function search(state) {
-      ordered = order(normalize(state.query), state.sort || "relevance");
-      var location = terms(normalize(state.location));
+      var query = normalize(state.query);
+      var words = queryTerms(query);
+      ordered = order(query, state.sort || "relevance", words);
+      var location = queryTerms(normalize(state.location));
       var filters = state.filters || {};
       var keys = config.groups.filter(function (key) { return filters[key] && filters[key].length; });
       var cutoff = "";
@@ -104,9 +107,10 @@
       return ordered.filter(function (row) {
         if (cutoff && (!row.posted || row.posted < cutoff)) return false;
         if (!matches(row.location, location)) return false;
-        return keys.every(function (key) {
+        var selected = keys.every(function (key) {
           return filters[key].some(function (value) { return row.groups[key].includes(value); });
         });
+        return selected && (!config.matchRow || config.matchRow(row, words, filters));
       }).map(function (row) { return row.index; });
     };
   }
@@ -151,7 +155,9 @@
     var pageSize = 30;
     var grid = document.querySelector(".directory .card-grid");
     var cards = Array.from(grid.children);
-    var records = cards.map(function (card, i) { return index(card.dataset, i); });
+    var records = cards.map(function (card, i) {
+      return index(config.readCard ? config.readCard(card) : card.dataset, i);
+    });
     var search = createSearch(records, config);
     var keywords = document.getElementById("search-input");
     var locationInput = document.getElementById("location-input");
@@ -290,7 +296,7 @@
       row.highlighted = "";
     });
 
-    function renderRows() {
+    function prioritizeTags() {
       var query = " " + normalize(keywords.value) + " ";
       // Once a complete phrase matches, e.g. ISO 27001, don't highlight
       // every other ISO standard on the same row.
@@ -303,16 +309,25 @@
         else if (query.includes(option.text)) option.priority = 2;
         else option.priority = words.some(function (word) { return option.text.includes(word); }) ? 1 : 0;
       });
+    }
+
+    function renderTags(card, row) {
+      var active = row.tags.filter(function (tag) { return tag.priority; });
+      if (active.length > 1) active.sort(function (a, b) { return b.priority - a.priority; });
+      var highlight = active.map(function (tag) { return tag.id + ":" + tag.priority; }).join(",");
+      if (highlight !== row.highlighted) {
+        config.showTags(card, active, row.tags);
+        row.highlighted = highlight;
+      }
+    }
+
+    function renderRows() {
+      if (config.showTags) prioritizeTags();
       var next = new Set();
       results.slice(0, page * pageSize).forEach(function (i) {
         var card = cards[i], row = records[i];
-        var active = row.tags.filter(function (tag) { return tag.priority; });
-        if (active.length > 1) active.sort(function (a, b) { return b.priority - a.priority; });
-        var highlight = active.map(function (tag) { return tag.id + ":" + tag.priority; }).join(",");
-        if (highlight !== row.highlighted) {
-          config.showTags(card, active, row.tags);
-          row.highlighted = highlight;
-        }
+        if (config.showTags) renderTags(card, row);
+        if (config.renderRow) config.renderRow(card, row);
         next.add(card);
       });
       visible.forEach(function (card) {

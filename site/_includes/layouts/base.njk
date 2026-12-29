@@ -1,8 +1,8 @@
 {%- set pageTitle = seoTitle if seoTitle else (name + " - GRC Engineer Directory" if name else (title or "GRC Engineer Directory")) -%}
 {%- set pageDesc = seoDescription or description or "Find GRC engineers to hire by specialization, framework expertise, and availability, or browse open GRC engineering roles." -%}
 {%- set pageUrl = "https://directory.grcengclub.com" + page.url -%}
-{%- set directoryPage = page.url == "/" or page.url == "/jobs/" -%}
-{%- set compactLogo = directoryPage or (page.url and (page.url.startsWith("/jobs/") or page.url.startsWith("/engineers/"))) -%}
+{%- set searchScripts = {"/": "search", "/jobs/": "jobs-search", "/chapters/": "chapters-search"} -%}
+{%- set compactLogo = page.url == "/" or (page.url and (page.url.startsWith("/jobs/") or page.url.startsWith("/engineers/") or page.url.startsWith("/chapters/"))) -%}
 {%- set navLogo = "/site/assets/images/logo-small.webp" if compactLogo else "/logo.jpeg" -%}
 <!DOCTYPE html>
 <html lang="en">
@@ -35,10 +35,10 @@
   <link rel="apple-touch-icon" href="/logo.jpeg">
   <link rel="preload" href="/site/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site/assets/css/style.css">
-  {%- if directoryPage %}
+  {%- if searchScripts[page.url] %}
   <link rel="stylesheet" href="/site/assets/css/directory-search.css">
   <script defer src="/site/assets/js/directory-search.js"></script>
-  <script defer src="/site/assets/js/{{ "search" if page.url == "/" else "jobs-search" }}.js"></script>
+  <script defer src="/site/assets/js/{{ searchScripts[page.url] }}.js"></script>
   {%- endif %}
   <!-- GA4: same property as grcengclub.com so directory traffic is no longer
        invisible in analytics. The /seo report tooling excludes this hostname

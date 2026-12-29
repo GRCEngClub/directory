@@ -1,8 +1,19 @@
 {% set people = page.url == "/" %}
-{% set entries = collections.engineers if people else collections.jobs %}
-{% set kind = "engineer" if people else "job" %}
-{% set noun = "engineer" if people else "role" %}
-{% set keywords = "Name, title, company, or skill" if people else "Title, company, or keyword" %}
+{% set chapters = page.url == "/chapters/" %}
+{% if chapters %}
+  {% set entries = collections.chapters %}
+  {% set kind = "chapter" %}
+  {% set keywords = "Lead name, role, or chapter" %}
+{% elif people %}
+  {% set entries = collections.engineers %}
+  {% set kind = "engineer" %}
+  {% set keywords = "Name, title, company, or skill" %}
+{% else %}
+  {% set entries = collections.jobs %}
+  {% set kind = "job" %}
+  {% set keywords = "Title, company, or keyword" %}
+{% endif %}
+{% set noun = "role" if kind == "job" else kind %}
 {% set locationHint = "City or remote" if people else "City or country" %}
 
 {% macro options(key, field, label) %}
@@ -20,7 +31,8 @@
       <label><input type="checkbox" name="hireNow" value="1"><span>Open to work</span></label>
       {% endif %}
       {% for value in values %}
-      <label><input type="checkbox" name="{{ key }}" value="{{ value | lower }}"><span>{{ value | availabilityLabel if key == "available" else value }}</span></label>
+      {% set optionLabel = value | capitalize if key == "status" else value %}
+      <label><input type="checkbox" name="{{ key }}" value="{{ value | lower }}"><span>{{ optionLabel | availabilityLabel if key == "available" else optionLabel }}</span></label>
       {% endfor %}
     </div>
   {% if people %}</details>{% else %}</fieldset>{% endif %}
@@ -50,7 +62,10 @@
       <button type="button" class="btn btn-outline" id="open-filters" aria-haspopup="dialog" aria-controls="{{ kind }}-filters">
         {% icon "sliders-horizontal", 17 %}Filters <span class="count-badge" hidden></span>
       </button>
-      {% if people %}
+      {% if chapters %}
+      {{ quick("status", "official", "Official") }}
+      {{ quick("status", "provisional", "Provisional") }}
+      {% elif people %}
       {{ quick("hireNow", "1", "Open to work") }}
       {{ quick("available", "consulting", "Consulting") }}
       {% else %}
@@ -67,12 +82,18 @@
       {{ quick("workModes", "remote", "Remote") }}
       {% endif %}
     </div>
-    {{ quick("frameworks", "fedramp", "FedRAMP") }}
-    {{ quick("frameworks", "soc 2", "SOC 2") }}
-    {% if people %}{{ quick("specializations", "ai governance", "AI governance") }}{% endif %}
-    {{ quick("frameworks", "iso 27001", "ISO 27001") }}
-    {{ quick("specializations", "cloud security", "Cloud security") }}
-    {{ quick("specializations", "compliance automation", "Compliance automation") }}
+    {% if chapters %}
+      {% for region in entries | uniqueValues("region") %}
+      {{ quick("region", region | lower, region) }}
+      {% endfor %}
+    {% else %}
+      {{ quick("frameworks", "fedramp", "FedRAMP") }}
+      {{ quick("frameworks", "soc 2", "SOC 2") }}
+      {% if people %}{{ quick("specializations", "ai governance", "AI governance") }}{% endif %}
+      {{ quick("frameworks", "iso 27001", "ISO 27001") }}
+      {{ quick("specializations", "cloud security", "Cloud security") }}
+      {{ quick("specializations", "compliance automation", "Compliance automation") }}
+    {% endif %}
     <div class="active-filter-pills" id="{{ kind }}-selections"></div>
   </div>
 
@@ -87,19 +108,26 @@
     </div>
     <div class="search-filter-options">
       <p role="status" hidden>No filters found. Try a different name.</p>
-      {% if people %}
-      {{ options("available", "available_for", "Availability") }}
+      {% if chapters %}
+        {{ options("status", "status", "Status") }}
+        {{ options("region", "region", "Region") }}
+        {{ options("role", "leadRoles", "Leadership role") }}
+        {{ options("country", "country", "Country") }}
       {% else %}
-      {{ options("workModes", "work_modes", "Work mode") }}
-      {{ options("jobTypes", "job_types", "Job type") }}
-      {% endif %}
-      {{ options("frameworks", "frameworks", "Frameworks") }}
-      {{ options("specializations", "specializations", "Specializations") }}
-      {{ options("languages", "languages", "Languages and tools") }}
-      {% if people %}
-      {{ options("certifications", "certifications", "Certifications") }}
-      {% else %}
-      {{ options("sources", "sources", "Source") }}
+        {% if people %}
+        {{ options("available", "available_for", "Availability") }}
+        {% else %}
+        {{ options("workModes", "work_modes", "Work mode") }}
+        {{ options("jobTypes", "job_types", "Job type") }}
+        {% endif %}
+        {{ options("frameworks", "frameworks", "Frameworks") }}
+        {{ options("specializations", "specializations", "Specializations") }}
+        {{ options("languages", "languages", "Languages and tools") }}
+        {% if people %}
+        {{ options("certifications", "certifications", "Certifications") }}
+        {% else %}
+        {{ options("sources", "sources", "Source") }}
+        {% endif %}
       {% endif %}
     </div>
     <div class="search-dialog-actions">
@@ -118,7 +146,11 @@
     <span>Sort by</span>
     <select id="sort-select">
       <option value="relevance">Best match</option>
-      {% if people %}
+      {% if chapters %}
+      <option value="status" selected>Official first</option>
+      <option value="city">City A–Z</option>
+      <option value="country">Country A–Z</option>
+      {% elif people %}
       <option value="name" selected>Name A–Z</option>
       <option value="available">Available first</option>
       <option value="profileDepth">Most complete</option>
