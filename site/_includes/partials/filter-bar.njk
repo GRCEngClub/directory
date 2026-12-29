@@ -1,139 +1,133 @@
-<div class="filters" aria-label="Search and filter engineers">
-  <div class="filters-compact-bar">
-    <div class="filter-compact-status">
-      <p class="filter-compact-label" aria-live="polite" aria-atomic="true"><strong data-compact-results>{{ collections.engineers.length }}</strong> <span data-compact-noun data-singular="engineer" data-plural="engineers">engineers</span></p>
-      <div class="compact-pills active-filter-pills" data-compact-pills aria-label="Active filters"></div>
-      <button class="btn-clear" type="button" data-clear-filters data-compact-clear hidden>Clear</button>
+{% set people = page.url == "/" %}
+{% set entries = collections.engineers if people else collections.jobs %}
+{% set kind = "engineer" if people else "job" %}
+{% set noun = "engineer" if people else "role" %}
+{% set keywords = "Name, title, company, or skill" if people else "Title, company, or keyword" %}
+{% set locationHint = "City or remote" if people else "City or country" %}
+
+{% macro options(key, field, label) %}
+  {% set values = entries | uniqueValues(field) %}
+  {% if values.length %}
+  {% if people %}
+  <details data-filter-group{% if key == "available" %} open{% endif %}>
+    <summary>{{ label }} <span class="count-badge" hidden></span>{% icon "caret-down", 16 %}</summary>
+  {% else %}
+  <fieldset data-filter-group>
+    <legend>{{ label }}</legend>
+  {% endif %}
+    <div class="search-options" data-options="{{ key }}">
+      {% if key == "available" and collections.hireNow.length %}
+      <label><input type="checkbox" name="hireNow" value="1"><span>Open to work</span></label>
+      {% endif %}
+      {% for value in values %}
+      <label><input type="checkbox" name="{{ key }}" value="{{ value | lower }}"><span>{{ value | availabilityLabel if key == "available" else value }}</span></label>
+      {% endfor %}
     </div>
-    <div class="filter-quick" role="group" aria-label="Quick filters">
-      <button class="filter-preset" type="button" data-frameworks="fedramp" aria-pressed="false">FedRAMP</button>
-      <button class="filter-preset" type="button" data-specializations="cloud security" aria-pressed="false">Cloud security</button>
-      <button class="filter-preset" type="button" data-specializations="ai governance" aria-pressed="false">AI governance</button>
-      <button class="filter-preset" type="button" data-specializations="compliance automation" aria-pressed="false">Compliance automation</button>
-      <button class="filter-preset" type="button" data-available="consulting" aria-pressed="false">Consulting</button>
-    </div>
-    <button class="filter-toggle filter-command-trigger" type="button" data-filter-toggle aria-expanded="false" aria-controls="filter-panel">
-      {% icon "magnifying-glass", 15 %}
-      <span>Search &amp; filter</span>
-      <kbd class="filter-shortcut" aria-hidden="true">/</kbd>
-    </button>
-  </div>
+  {% if people %}</details>{% else %}</fieldset>{% endif %}
+  {% endif %}
+{% endmacro %}
 
-  <button class="filter-palette-backdrop" type="button" data-filter-dismiss tabindex="-1" aria-hidden="true" aria-label="Close search and filters"></button>
+{% macro quick(key, value, label) %}
+  <button type="button" class="search-quick" data-group="{{ key }}" value="{{ value }}" aria-pressed="false">{{ label }}</button>
+{% endmacro %}
 
-  <div class="filters-expanded-panel" id="filter-panel">
-    <div class="controls-header">
-      <div class="filter-palette-heading">
-        <p class="filter-palette-title">Search &amp; filter</p>
-        <p class="results-count" aria-live="polite" aria-atomic="true"><span id="results-count">{{ collections.engineers.length }}</span> of {{ collections.engineers.length }} engineers</p>
-      </div>
-      <div class="controls-actions">
-        <button class="filter-toggle filter-palette-close" type="button" data-filter-toggle aria-expanded="true" aria-controls="filter-panel">Done</button>
-      </div>
-    </div>
+<div class="directory-search">
+  <form role="search" aria-label="Search {{ kind }}s" class="search-query" autocomplete="off">
+    <label class="search-input">
+      {% icon "magnifying-glass", 21 %}
+      <input type="search" name="q" id="search-input" placeholder="{{ keywords }}" aria-label="{{ keywords }}" aria-keyshortcuts="/ Meta+k Control+k" enterkeyhint="search">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <label class="search-input">
+      {% icon "map-pin", 21 %}
+      <input type="search" name="location" id="location-input" placeholder="{{ locationHint }}" aria-label="{{ locationHint }}" enterkeyhint="search">
+    </label>
+    <button class="btn btn-primary" type="submit">Search<span> {{ kind }}s</span></button>
+  </form>
 
-    <div class="controls-bar">
-      <div class="search-box">
-        <input type="search" id="search-input" placeholder="Name, title, company, location, or skill" aria-label="Search engineers" autocomplete="off">
-      </div>
-
-      <label class="sort-control" for="sort-select">
-        <span>Sort</span>
-        <select id="sort-select">
-          <option value="name">Name A-Z</option>
-          <option value="available">Available first</option>
-          <option value="profileDepth">Most complete</option>
+  <div class="search-refine" role="group" aria-label="Filter {{ kind }}s">
+    <div class="search-basic">
+      <button type="button" class="btn btn-outline" id="open-filters" aria-haspopup="dialog" aria-controls="{{ kind }}-filters">
+        {% icon "sliders-horizontal", 17 %}Filters <span class="count-badge" hidden></span>
+      </button>
+      {% if people %}
+      {{ quick("hireNow", "1", "Open to work") }}
+      {{ quick("available", "consulting", "Consulting") }}
+      {% else %}
+      <label class="search-select search-date">
+        <span class="sr-only">Date posted</span>
+        <select id="date-posted">
+          <option value="">Date posted</option>
+          <option value="1">Today</option>
+          <option value="7">Past 7 days</option>
+          <option value="30">Past 30 days</option>
         </select>
+        {% icon "caret-down", 14 %}
       </label>
+      {{ quick("workModes", "remote", "Remote") }}
+      {% endif %}
     </div>
-
-    <div id="active-filters-summary" class="active-filters-summary" hidden>
-      <span class="active-filters-label">Active</span>
-      <div id="active-filter-pills" class="active-filter-pills"></div>
-      <button id="clear-filters" class="btn-clear" type="button" data-clear-filters>Clear all</button>
-    </div>
-
-    <div class="filter-workbench">
-      <div class="filter-workbench-header">
-        <span>Filter by</span>
-        <label class="filter-option-search">
-          <span>Find option</span>
-          <input type="search" class="filter-option-input" placeholder="Type to narrow options">
-        </label>
-      </div>
-
-      <div class="filter-groups">
-    <div class="filter-group open" data-group="specializations">
-      <button class="filter-group-header" type="button" aria-expanded="true">
-        {% icon "caret-right", 13, "chevron" %}
-        <span>Specializations</span>
-        <span class="count-badge" hidden>0</span>
-      </button>
-      <div class="filter-chips" data-filter="specializations">
-        {% set allSpecs = collections.engineers | uniqueValues("specializations") %}
-        {% for spec in allSpecs %}
-        <button class="chip" type="button" data-value="{{ spec | lower }}" aria-pressed="false">{{ spec }}</button>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div class="filter-group" data-group="frameworks">
-      <button class="filter-group-header" type="button" aria-expanded="false">
-        {% icon "caret-right", 13, "chevron" %}
-        <span>Frameworks</span>
-        <span class="count-badge" hidden>0</span>
-      </button>
-      <div class="filter-chips" data-filter="frameworks">
-        {% set allFrameworks = collections.engineers | uniqueValues("frameworks") %}
-        {% for fw in allFrameworks %}
-        <button class="chip" type="button" data-value="{{ fw | lower }}" aria-pressed="false">{{ fw }}</button>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div class="filter-group" data-group="certifications">
-      <button class="filter-group-header" type="button" aria-expanded="false">
-        {% icon "caret-right", 13, "chevron" %}
-        <span>Certifications</span>
-        <span class="count-badge" hidden>0</span>
-      </button>
-      <div class="filter-chips" data-filter="certifications">
-        {% set allCerts = collections.engineers | uniqueValues("certifications") %}
-        {% for cert in allCerts %}
-        <button class="chip" type="button" data-value="{{ cert | lower }}" aria-pressed="false">{{ cert }}</button>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div class="filter-group" data-group="languages">
-      <button class="filter-group-header" type="button" aria-expanded="false">
-        {% icon "caret-right", 13, "chevron" %}
-        <span>Languages &amp; tools</span>
-        <span class="count-badge" hidden>0</span>
-      </button>
-      <div class="filter-chips" data-filter="languages">
-        {% set allLanguages = collections.engineers | uniqueValues("languages") %}
-        {% for lang in allLanguages %}
-        <button class="chip" type="button" data-value="{{ lang | lower }}" aria-pressed="false">{{ lang }}</button>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div class="filter-group" data-group="available">
-      <button class="filter-group-header" type="button" aria-expanded="false">
-        {% icon "caret-right", 13, "chevron" %}
-        <span>Available for</span>
-        <span class="count-badge" hidden>0</span>
-      </button>
-      <div class="filter-chips" data-filter="available">
-        {% set allAvailable = collections.engineers | uniqueValues("available_for") %}
-        {% for a in allAvailable %}
-        <button class="chip" type="button" data-value="{{ a | lower }}" aria-pressed="false">{{ a | availabilityLabel }}</button>
-        {% endfor %}
-        <p class="filter-group-note">What each engineer says they're open to. "Is hiring" means they have open roles on their own team.</p>
-      </div>
-    </div>
-    </div>
+    {{ quick("frameworks", "fedramp", "FedRAMP") }}
+    {{ quick("frameworks", "soc 2", "SOC 2") }}
+    {% if people %}{{ quick("specializations", "ai governance", "AI governance") }}{% endif %}
+    {{ quick("frameworks", "iso 27001", "ISO 27001") }}
+    {{ quick("specializations", "cloud security", "Cloud security") }}
+    {{ quick("specializations", "compliance automation", "Compliance automation") }}
+    <div class="active-filter-pills" id="{{ kind }}-selections"></div>
   </div>
-  </div>
+
+  <dialog class="search-filters" id="{{ kind }}-filters" aria-labelledby="{{ kind }}-filters-title">
+    <div class="search-dialog-heading">
+      <h2 id="{{ kind }}-filters-title">Filter {{ kind }}s</h2>
+      <label class="search-input">
+        {% icon "magnifying-glass", 16 %}
+        <input type="search" id="find-filter" aria-label="Find a filter" placeholder="Find a filter" autocomplete="off">
+      </label>
+      <button class="btn btn-ghost" type="button" aria-label="Close filters" data-close-filters autofocus>{% icon "x", 20 %}</button>
+    </div>
+    <div class="search-filter-options">
+      <p role="status" hidden>No filters found. Try a different name.</p>
+      {% if people %}
+      {{ options("available", "available_for", "Availability") }}
+      {% else %}
+      {{ options("workModes", "work_modes", "Work mode") }}
+      {{ options("jobTypes", "job_types", "Job type") }}
+      {% endif %}
+      {{ options("frameworks", "frameworks", "Frameworks") }}
+      {{ options("specializations", "specializations", "Specializations") }}
+      {{ options("languages", "languages", "Languages and tools") }}
+      {% if people %}
+      {{ options("certifications", "certifications", "Certifications") }}
+      {% else %}
+      {{ options("sources", "sources", "Source") }}
+      {% endif %}
+    </div>
+    <div class="search-dialog-actions">
+      <button class="btn-clear" type="button" id="reset-options">Reset filters</button>
+      <button class="btn btn-primary" type="button" data-close-filters aria-live="polite" id="show-matches">Show {{ kind }}s</button>
+    </div>
+  </dialog>
+</div>
+
+<div class="search-summary">
+  <h2 id="{{ kind }}-results" tabindex="-1" aria-live="polite" aria-atomic="true">
+    <span id="results-count">{{ entries.length }}</span> <span id="results-noun">{{ noun }}{% if entries.length != 1 %}s{% endif %}</span>
+  </h2>
+  <button class="btn-clear" type="button" data-clear-filters hidden>Clear all</button>
+  <label class="search-select search-sort">
+    <span>Sort by</span>
+    <select id="sort-select">
+      <option value="relevance">Best match</option>
+      {% if people %}
+      <option value="name" selected>Name A–Z</option>
+      <option value="available">Available first</option>
+      <option value="profileDepth">Most complete</option>
+      {% else %}
+      <option value="newest" selected>Newest</option>
+      <option value="title">Title A–Z</option>
+      <option value="company">Company A–Z</option>
+      {% endif %}
+    </select>
+    {% icon "caret-down", 14 %}
+  </label>
 </div>

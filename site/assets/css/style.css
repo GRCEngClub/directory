@@ -621,7 +621,7 @@ button:focus-visible,
   align-items: center;
 }
 
-.hero-copy h1 {
+.hero-copy :is(h1, h2) {
   font-size: clamp(2.4rem, 4.6vw, 3.7rem);
   font-weight: 800;
   line-height: 1.03;
