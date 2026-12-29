@@ -40,3 +40,20 @@ test("emphasized language lists after the summary still supply Go context", () =
   }), expected);
   assert.deepEqual(importedTools(intro + "**Go** beyond compliance for the trust team."), []);
 });
+
+test("separate bullet points do not turn an ordinary Go verb into a language", () => {
+  for (const body of [
+    "* Automate with Python\n* Go deep on security controls",
+    "* Automate with **Python**,\n* Go beyond the audit checklist",
+    "<ul><li>Automate with Python</li><li>Go beyond regulations.</li></ul>"
+  ]) {
+    assert.deepEqual(importedTools(body), ["Python"]);
+    assert.deepEqual(eleventyComputed.languages({
+      summary: "Automate with Python Go beyond regulations.",
+      page: { rawInput: body }
+    }), ["Python"]);
+  }
+  for (const list of ["Python, Go", "Python or Go", "Go/Rust", "Go and Python", "Python,\nGo"]) {
+    assert.ok(importedTools("Automate security controls with " + list + ".").includes("Go"), list);
+  }
+});

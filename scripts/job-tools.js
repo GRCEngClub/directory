@@ -1,6 +1,8 @@
 // "Go" needs programming context or a neighboring language in a list.
 const language = "(?:python|rust|java|ruby|javascript|typescript|bash|powershell|sql|c\\+\\+)";
-const separator = "(?:[,/]\\s*|\\s+)(?:(?:and|or)\\s+)?";
+// Import summaries can flatten neighboring bullets to "Python Go deep...".
+// Require list punctuation or a conjunction between language names.
+const separator = "(?:[,/]\\s*(?:(?:and|or)\\s+)?|\\s+(?:and|or)\\s+)";
 const goPattern = new RegExp([
   "\\bgolang\\b",
   "\\bgo (?:programming|developer|engineer|language|code)\\b",
@@ -25,9 +27,9 @@ const TOOL_RULES = [
 ];
 
 function extractJobTools({ title, summary, body }) {
-  // Saved descriptions use Markdown. Keep adjacent language names together
-  // when the source emphasized each item (e.g. **Python**, **Go**).
-  const text = [title, summary, body].join(" ").replace(/[*_`]+/g, "");
+  // Strip emphasis next to text (e.g. **Python**, **Go**) but keep standalone
+  // bullet markers and field boundaries between unrelated phrases.
+  const text = [title, summary, body].join(" | ").replace(/(?<=\S)[*_`]+|[*_`]+(?=\S)/g, "");
   return TOOL_RULES.filter(([, pattern]) => pattern.test(text)).map(([name]) => name);
 }
 
