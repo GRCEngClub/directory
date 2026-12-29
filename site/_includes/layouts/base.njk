@@ -1,8 +1,8 @@
 {%- set pageTitle = seoTitle if seoTitle else (name + " - GRC Engineer Directory" if name else (title or "GRC Engineer Directory")) -%}
 {%- set pageDesc = seoDescription or description or "Find GRC engineers to hire by specialization, framework expertise, and availability, or browse open GRC engineering roles." -%}
 {%- set pageUrl = "https://directory.grcengclub.com" + page.url -%}
-{%- set searchScripts = {"/": "search", "/jobs/": "jobs-search", "/chapters/": "chapters-search"} -%}
-{%- set compactLogo = page.url == "/" or (page.url and (page.url.startsWith("/jobs/") or page.url.startsWith("/engineers/") or page.url.startsWith("/chapters/"))) -%}
+{%- set searchScripts = {"/": "search", "/hire/": "search", "/jobs/": "jobs-search", "/chapters/": "chapters-search"} -%}
+{%- set compactLogo = searchScripts[page.url] or (page.url and (page.url.startsWith("/jobs/") or page.url.startsWith("/engineers/") or page.url.startsWith("/chapters/"))) -%}
 {%- set navLogo = "/site/assets/images/logo-small.webp" if compactLogo else "/logo.jpeg" -%}
 <!DOCTYPE html>
 <html lang="en">

@@ -1,17 +1,22 @@
 (function () {
   var core = typeof module === "object" ? require("./directory-search") : window.DirectorySearch;
-  var skills = ["available", "specializations", "frameworks", "languages", "certifications"];
+  var skills = ["specializations", "frameworks", "languages", "certifications"];
+  var engineerSkills = ["available"].concat(skills);
+  var hireGroups = ["workModes"].concat(skills);
 
-  function readEngineer(data) {
+  function readGroups(data, keys) {
     var tags = data.tags ? JSON.parse(data.tags) : data;
     var groups = {};
-    var depth = 0;
-    skills.forEach(function (key) {
+    keys.forEach(function (key) {
       groups[key] = [].concat(tags[key] || []).filter(Boolean).map(function (value) {
         return String(value).toLowerCase();
       });
-      depth += groups[key].length;
     });
+    return groups;
+  }
+
+  function readEngineer(data) {
+    var groups = readGroups(data, engineerSkills);
     // The Hire now opt-in is distinct from an engineer who is hiring others.
     groups.hireNow = data.hireRole ? ["1"] : [];
     var status = data.hireRole ? "open to work " + data.hireRole : "";
@@ -22,7 +27,21 @@
       extra: status,
       groups: groups,
       available: groups.available.length > 0,
-      depth: depth
+      depth: engineerSkills.reduce(function (total, key) { return total + groups[key].length; }, 0)
+    };
+  }
+
+  function readCandidate(data) {
+    var groups = readGroups(data, hireGroups);
+    var location = data.hireLocation || "";
+    // Keep typed searches consistent with the checkbox for "no remote" listings.
+    if (!groups.workModes.includes("remote")) location = location.replace(/\bremote\b/gi, "");
+    return {
+      fields: [data.name, data.hireRole, data.github],
+      role: data.hireRole || "",
+      location: location,
+      extra: [data.title, data.company].join(" "),
+      groups: groups
     };
   }
 
@@ -70,23 +89,38 @@
     });
   }
 
-  var engineers = core.directory({
+  var shared = {
     noun: "engineer",
-    groups: skills.concat("hireNow"),
-    skills: skills,
     groupLabels: {
       frameworks: "framework", specializations: "specialization",
       languages: "tool", certifications: "certification"
     },
-    read: readEngineer,
     showTags: showTags,
-    defaultSort: "name",
+    defaultSort: "name"
+  };
+
+  var engineers = core.directory(Object.assign({}, shared, {
+    groups: engineerSkills.concat("hireNow"),
+    skills: engineerSkills,
+    read: readEngineer,
     sorts: {
       available: function (a, b) { return b.available - a.available; },
       profileDepth: function (a, b) { return b.depth - a.depth; }
     }
-  });
+  }));
 
-  if (typeof module === "object") module.exports = engineers;
-  else engineers.start();
+  var hire = core.directory(Object.assign({}, shared, {
+    groups: hireGroups,
+    skills: skills,
+    read: readCandidate,
+    sorts: {
+      role: function (a, b) { return a.role.localeCompare(b.role); }
+    }
+  }));
+
+  if (typeof module === "object") {
+    module.exports = { createSearch: engineers.createSearch, createHireSearch: hire.createSearch };
+  } else {
+    (document.querySelector(".hire-directory") ? hire : engineers).start();
+  }
 })();

@@ -30,6 +30,16 @@ function buildSeoTitle(data) {
   return `${data.name} - ${data.title || "GRC Engineer"} | ${SITE_NAME}`;
 }
 
+// Only the opt-in's preferred location describes where someone wants to work.
+// The general profile location may describe a different, current arrangement.
+function hireWorkModes(data) {
+  const where = String(data.hire_now?.where || "");
+  if (!data.hire_now?.role || !/\bremote\b/i.test(where)) return [];
+  if (/\b(?:no|not|non|except|excluding)[\s-]+(?:(?:open to|fully)\s+)?remote\b/i.test(where)) return [];
+  if (/\bremote\s+(?:is\s+)?(?:not|unavailable)\b/i.test(where)) return [];
+  return ["Remote"];
+}
+
 function buildSeoDescription(data) {
   if (!data.name) return null;
 
@@ -65,6 +75,7 @@ module.exports = {
   eleventyComputed: {
     eleventyExcludeFromCollections: data => data.page.fileSlug === "_template",
     isEngineerProfile: () => true,
+    hireWorkModes,
     seoTitle: data => buildSeoTitle(data),
     seoDescription: data => buildSeoDescription(data)
   }

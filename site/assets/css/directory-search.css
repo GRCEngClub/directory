@@ -1,4 +1,4 @@
-/* All three directories keep the full listing visible without JavaScript. */
+/* Keep the full listing visible without JavaScript. */
 html:not(.js) :is(.directory-search, .search-sort, .show-more) {
   display: none;
 }
@@ -386,6 +386,33 @@ html:has(.search-filters[open]) { overflow: hidden; }
 
 .directory-heading .icon { margin-left: 0.15rem; }
 
+.hire-directory .directory-heading h1 { margin-bottom: 0.5rem; }
+.hire-intro {
+  margin-bottom: 1.15rem;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+.hire-intro a { text-decoration: underline; text-underline-offset: 0.18em; }
+.hire-directory .card-header { align-items: center; }
+
+.card-target-role {
+  font-size: 0.89rem;
+  font-weight: 550;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.card-target-location {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.3rem;
+  margin-top: 0.28rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+.card-target-location .icon { margin-top: 0.12rem; }
+
 /* Keep the long lists of engineer credentials independently browsable. */
 .engineers-directory .search-options { padding-bottom: 1rem; }
 .engineers-directory .search-options:not([data-options="available"]) {
@@ -438,6 +465,10 @@ html:has(.search-filters[open]) { overflow: hidden; }
   }
 
   .engineers-directory .directory-toolbar span:last-child { text-align: center; }
+
+  .hire-directory .directory-toolbar, .hire-directory .engineer-card {
+    grid-template-columns: 1.12fr 1.28fr 1.1fr 1.08fr 6.5rem;
+  }
 }
 
 @media (max-width: 1150px) {
@@ -464,6 +495,10 @@ html:has(.search-filters[open]) { overflow: hidden; }
   }
 
   .engineer-card .card-skill-label { margin-bottom: 0; }
+}
+
+@media (max-width: 720px) {
+  .hire-directory .search-refine > .search-quick[aria-pressed="false"] { display: none; }
 }
 
 @media (max-width: 600px) {
