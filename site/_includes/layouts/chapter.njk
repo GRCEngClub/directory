@@ -6,6 +6,15 @@ layout: layouts/base.njk
   <div class="chapter-page-back">
     <a href="/chapters/">{% icon "arrow-left", 15 %}<span>Back to chapter leads</span></a>
   </div>
+  <script>
+    (function () {
+      if (!document.referrer) return;
+      var from = new URL(document.referrer);
+      if (from.origin === location.origin && from.pathname === "/chapters/") {
+        document.querySelector(".chapter-page-back a").href = from.pathname + from.search;
+      }
+    })();
+  </script>
 
   <header class="chapter-page-header">
     <h1>{{ city }}</h1>

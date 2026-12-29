@@ -16,6 +16,7 @@ module.exports = {
         : "Chapter Leads - GRC Engineer Directory",
     status: (data) => data.status || "provisional",
     leads: (data) => asArray(data.leads).filter((lead) => lead && lead.name),
+    leadRoles: (data) => asArray(data.leads).map((lead) => lead && lead.role).filter(Boolean),
     description: (data) =>
       data.description ||
       (data.city
