@@ -37,6 +37,7 @@ test("chapter and lead keywords combine in any order, with punctuation and accen
   assert.deepEqual(search({ query: "María" }), [2]);
   assert.deepEqual(search({ query: "gomez leon" }), [2]);
   assert.deepEqual(search({ query: "Singapore secretary" }), [3]);
+  assert.deepEqual(search({ query: "secretary in Singapore" }), [3]);
   assert.deepEqual(search({ query: "president singapore" }), []);
 });
 
@@ -72,6 +73,27 @@ test("location only searches chapter geography, including alternate names and po
   assert.deepEqual(search({ location: "CA" }), [3]);
   assert.deepEqual(search({ location: "Bangalore" }), [4]);
   assert.deepEqual(search({ location: "USA" }), [0, 1, 2, 3]);
+  for (const phrase of ["South Carolina North America", "North America South Carolina"]) {
+    assert.deepEqual(search({ query: phrase }), [1]);
+    assert.deepEqual(search({ location: phrase }), [1]);
+  }
+});
+
+test("postal codes also find spelled-out states and allow lead name prefixes in keywords", () => {
+  const search = createSearch([
+    { city: "Central Florida", country: "United States", leads: [{ name: "Kyle", role: "President" }] },
+    { city: "South Florida", country: "United States", leads: [{ name: "Matt", role: "Secretary" }] },
+    { city: "Boston, MA", country: "United States", leads: [{ name: "Alin", role: "President" }] }
+  ]);
+  for (const term of ["FL", "Florida"]) {
+    assert.deepEqual(search({ location: term }), [0, 1]);
+    assert.deepEqual(search({ query: term }), [0, 1]);
+  }
+  assert.deepEqual(search({ query: "Ky" }), [0]);
+  assert.deepEqual(search({ query: "Ma secretary" }), [1]);
+  assert.deepEqual(search({ query: "Al" }), [2]);
+  assert.deepEqual(search({ location: "MA" }), [2]);
+  assert.deepEqual(search({ location: "Ky" }), []);
 });
 
 test("status, region, country and role filters work together and preserve the keyword search", () => {

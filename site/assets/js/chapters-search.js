@@ -16,24 +16,32 @@
     WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming"
   };
 
-  var compoundStates = Object.keys(states).filter(function (code) {
-    return states[code].includes(" ");
+  var stateCodes = {};
+  Object.keys(states).forEach(function (code) {
+    stateCodes[states[code].toLowerCase()] = code;
   });
+  var compoundStates = Object.keys(stateCodes).filter(function (name) { return name.includes(" "); });
 
-  function chapterTerms(query) {
+  function chapterTerms(query, isLocation) {
     if (!query) return [];
-    var words = query.split(" ");
-    // Keep multi-word states together. Otherwise "North America" combined
-    // with "South Carolina" incorrectly satisfies a North Carolina search.
-    compoundStates.forEach(function (code) {
-      var parts = states[code].toLowerCase().split(" ");
+    // Resolve complete phrases first, so "South Carolina North America"
+    // cannot borrow "north" from the region to form North Carolina.
+    var text = " " + (isLocation ? query : query.replace(/ in /g, " ")) + " ";
+    compoundStates.forEach(function (name) {
+      text = text.replace(" " + name + " ", " " + stateCodes[name] + " ");
+    });
+    var words = text.trim().split(" ");
+    compoundStates.forEach(function (name) {
+      var parts = name.split(" ");
       if (!parts.every(function (part) { return words.includes(part); })) return;
-      words = words.filter(function (word) { return !parts.includes(word); });
-      words.push(code.toLowerCase());
+      parts.forEach(function (part) { words.splice(words.indexOf(part), 1); });
+      words.push(stateCodes[name]);
     });
     return words.map(function (word) {
-      var exact = Object.hasOwn(states, word.toUpperCase()) || /^(us|uk|sf|vp)$/.test(word);
-      return " " + word + (exact ? " " : "");
+      // Only expanded state names are uppercase. A typed "Ky" in keywords
+      // can also be the start of a lead's name.
+      var exact = Object.hasOwn(states, isLocation ? word.toUpperCase() : word) || /^(us|uk|sf|vp)$/.test(word);
+      return " " + word.toLowerCase() + (exact ? " " : "");
     });
   }
 
@@ -56,7 +64,15 @@
     var status = (data.status || "").toLowerCase();
     var place = [city, data.slug, region, country];
     var state = city.match(/,\s*([A-Z]{2})$/);
-    if (state && country === "united states") place.push(states[state[1]]);
+    if (country === "united states") {
+      if (state) place.push(states[state[1]]);
+      else {
+        var title = " " + normalize(city) + " ";
+        Object.keys(stateCodes).forEach(function (name) {
+          if (title.includes(" " + name + " ")) place.push(stateCodes[name]);
+        });
+      }
+    }
     if (data.slug === "bay-area") place.push("San Francisco Oakland");
     if (data.slug === "los-angeles") place.push("LA");
     if (country === "united arab emirates") place.push("UAE");
@@ -84,7 +100,10 @@
   // and any selected roles against a single lead before showing the chapter.
   function matchRow(row, words, filters) {
     var chapter = row.location + row.extra + " ";
-    var personal = words.filter(function (word) { return !chapter.includes(word); });
+    var personal = words.filter(function (word) {
+      var postal = Object.hasOwn(states, word.trim().toUpperCase());
+      return !chapter.includes(postal ? word.trimEnd() + " " : word);
+    });
     var roles = filters.role || [];
     if (!personal.length && !roles.length) {
       row.matches = null;

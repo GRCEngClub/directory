@@ -95,7 +95,7 @@
       var query = normalize(state.query);
       var words = queryTerms(query);
       ordered = order(query, state.sort || "relevance", words);
-      var location = queryTerms(normalize(state.location));
+      var location = queryTerms(normalize(state.location), true);
       var filters = state.filters || {};
       var keys = config.groups.filter(function (key) { return filters[key] && filters[key].length; });
       var cutoff = "";
