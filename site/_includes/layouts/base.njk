@@ -1,6 +1,8 @@
 {%- set pageTitle = seoTitle if seoTitle else (name + " - GRC Engineer Directory" if name else (title or "GRC Engineer Directory")) -%}
 {%- set pageDesc = seoDescription or description or "Find GRC engineers to hire by specialization, framework expertise, and availability, or browse open GRC engineering roles." -%}
 {%- set pageUrl = "https://directory.grcengclub.com" + page.url -%}
+{%- set onJobs = page.url and page.url.startsWith("/jobs/") -%}
+{%- set navLogo = "/site/assets/images/logo-small.webp" if onJobs else "/logo.jpeg" -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,10 +30,13 @@
   {% endif %}
   <meta name="twitter:title" content="{{ pageTitle }}">
   <meta name="twitter:description" content="{{ pageDesc }}">
-  <link rel="icon" type="image/jpeg" href="/logo.jpeg">
+  {% if onJobs %}<link rel="icon" type="image/png" sizes="32x32" href="/site/assets/images/favicon.png">{% else %}<link rel="icon" type="image/jpeg" href="/logo.jpeg">{% endif %}
   <link rel="apple-touch-icon" href="/logo.jpeg">
   <link rel="preload" href="/site/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site/assets/css/style.css">
+  {%- if page.url == "/jobs/" %}
+  <link rel="stylesheet" href="/site/assets/css/jobs.css">
+  {%- endif %}
   <!-- GA4: same property as grcengclub.com so directory traffic is no longer
        invisible in analytics. The /seo report tooling excludes this hostname
        from marketing-site metrics and reports it separately, so adding this
@@ -60,9 +65,9 @@
   <nav class="nav" aria-label="Main navigation">
     <div class="nav-inner">
       <a href="/" class="nav-brand">
-        <img src="/logo.jpeg" alt="" class="nav-brand-mark" width="28" height="28" decoding="async">
+        <img src="{{ navLogo }}" alt="" class="nav-brand-mark" width="28" height="28" decoding="async">
         <span class="nav-brand-long">GRC Engineer Directory</span>
-        <span class="nav-brand-short" aria-hidden="true">GRC Directory</span>
+        <span class="nav-brand-short"{% if not onJobs %} aria-hidden="true"{% endif %}>GRC Directory</span>
       </a>
       <div class="nav-tools">
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
@@ -95,7 +100,7 @@
     <div class="footer-grid">
       <div>
         <div class="footer-brand-row">
-          <img src="/logo.jpeg" alt="" class="nav-brand-mark" width="26" height="26" loading="lazy">
+          <img src="{{ navLogo }}" alt="" class="nav-brand-mark" width="26" height="26" loading="lazy">
           <span>GRC Engineer Directory</span>
         </div>
         <p class="footer-desc">An open community talent directory and curated job board operated by the GRC Engineering Club.</p>

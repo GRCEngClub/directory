@@ -33,6 +33,15 @@ layout: layouts/base.njk
   <div class="profile-back">
     <a href="/jobs/">{% icon "arrow-left", 15 %}<span>Back to jobs</span></a>
   </div>
+  <script>
+    (function () {
+      if (!document.referrer) return;
+      var from = new URL(document.referrer);
+      if (from.origin === location.origin && from.pathname === "/jobs/") {
+        document.querySelector(".profile-back a").href = from.pathname + from.search;
+      }
+    })();
+  </script>
 
   <div class="job-page-grid">
     <article class="job-main">

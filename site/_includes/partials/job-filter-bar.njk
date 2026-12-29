@@ -1,133 +1,97 @@
-<div class="filters" aria-label="Search and filter jobs">
-  <div class="filters-compact-bar">
-    <div class="filter-compact-status">
-      <p class="filter-compact-label" aria-live="polite" aria-atomic="true"><strong data-compact-results>{{ collections.jobs.length }}</strong> <span data-compact-noun data-singular="role" data-plural="roles">roles</span></p>
-      <div class="compact-pills active-filter-pills" data-compact-pills aria-label="Active filters"></div>
-      <button class="btn-clear" type="button" data-clear-filters data-compact-clear hidden>Clear</button>
-    </div>
-    <div class="filter-quick" role="group" aria-label="Quick filters">
-      <button class="filter-preset" type="button" data-work-modes="remote" aria-pressed="false">Remote</button>
-      <button class="filter-preset" type="button" data-frameworks="fedramp" aria-pressed="false">FedRAMP</button>
-      <button class="filter-preset" type="button" data-frameworks="soc 2" aria-pressed="false">SOC 2</button>
-      <button class="filter-preset" type="button" data-specializations="cloud security" aria-pressed="false">Cloud security</button>
-      <button class="filter-preset" type="button" data-specializations="compliance automation" aria-pressed="false">Compliance automation</button>
-    </div>
-    <button class="filter-toggle filter-command-trigger" type="button" data-filter-toggle aria-expanded="false" aria-controls="filter-panel">
-      {% icon "magnifying-glass", 15 %}
-      <span>Search &amp; filter</span>
-      <kbd class="filter-shortcut" aria-hidden="true">/</kbd>
-    </button>
-  </div>
-
-  <button class="filter-palette-backdrop" type="button" data-filter-dismiss tabindex="-1" aria-hidden="true" aria-label="Close search and filters"></button>
-
-  <div class="filters-expanded-panel" id="filter-panel">
-    <div class="controls-header">
-      <div class="filter-palette-heading">
-        <p class="filter-palette-title">Search &amp; filter</p>
-        <p class="results-count" aria-live="polite" aria-atomic="true"><span id="results-count">{{ collections.jobs.length }}</span> of {{ collections.jobs.length }} roles</p>
-      </div>
-      <div class="controls-actions">
-        <button class="filter-toggle filter-palette-close" type="button" data-filter-toggle aria-expanded="true" aria-controls="filter-panel">Done</button>
-      </div>
-    </div>
-
-    <div class="controls-bar">
-      <div class="search-box">
-        <input type="search" id="search-input" placeholder="Search title, company, location, or framework" aria-label="Search jobs">
-      </div>
-
-      <label class="sort-control" for="sort-select">
-        <span>Sort</span>
-        <select id="sort-select">
-          <option value="newest">Newest</option>
-          <option value="title">Title A-Z</option>
-          <option value="company">Company A-Z</option>
-        </select>
+{% macro options(key, field, label) %}
+  {% set values = collections.jobs | uniqueValues(field) %}
+  {% if values.length %}
+  <fieldset>
+    <legend>{{ label }}</legend>
+    <div class="job-options">
+      {% for value in values %}
+      <label>
+        <input type="checkbox" name="{{ key }}" value="{{ value | lower }}">
+        <span>{{ value }}</span>
       </label>
+      {% endfor %}
     </div>
+  </fieldset>
+  {% endif %}
+{% endmacro %}
 
-    <div id="active-filters-summary" class="active-filters-summary" hidden>
-      <span class="active-filters-label">Active</span>
-      <div id="active-filter-pills" class="active-filter-pills"></div>
-      <button id="clear-filters" class="btn-clear" type="button" data-clear-filters>Clear all</button>
-    </div>
+<div class="job-search">
+  <form role="search" aria-label="Search jobs" class="job-query" autocomplete="off">
+    <label class="job-input">
+      {% icon "magnifying-glass", 21 %}
+      <input type="search" name="q" id="search-input" placeholder="Title, company, or keyword" aria-label="Title, company, or keyword" aria-keyshortcuts="/ Meta+k Control+k" enterkeyhint="search">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <label class="job-input">
+      {% icon "map-pin", 21 %}
+      <input type="search" name="location" id="location-input" placeholder="City or country" aria-label="City or country" enterkeyhint="search">
+    </label>
+    <button class="btn btn-primary" type="submit">Search<span> jobs</span></button>
+  </form>
 
-    <div class="filter-workbench">
-      <div class="filter-workbench-header">
-        <span>Filter by</span>
-        <label class="filter-option-search">
-          <span>Find option</span>
-          <input type="search" class="filter-option-input" placeholder="Type to narrow options">
-        </label>
-      </div>
-
-      <div class="filter-groups">
-    <div class="filter-group open" data-group="specializations">
-      <button class="filter-group-header" type="button" aria-expanded="true">
-        {% icon "caret-right", 13, "chevron" %}
-        <span>Specializations</span>
-        <span class="count-badge" hidden>0</span>
+  <div class="job-refine" role="group" aria-label="Filter jobs">
+    <div class="job-basic">
+      <button type="button" class="btn btn-outline" id="open-filters" aria-haspopup="dialog" aria-controls="job-filters">
+        {% icon "sliders-horizontal", 17 %}Filters <span class="count-badge" hidden></span>
       </button>
-      <div class="filter-chips" data-filter="specializations">
-        {% for spec in collections.jobs | uniqueValues("specializations") %}
-        <button class="chip" type="button" data-value="{{ spec | lower }}" aria-pressed="false">{{ spec }}</button>
-        {% endfor %}
-      </div>
+      <label class="job-select job-date">
+        <span class="sr-only">Date posted</span>
+        <select id="date-posted">
+          <option value="">Date posted</option>
+          <option value="1">Today</option>
+          <option value="7">Past 7 days</option>
+          <option value="30">Past 30 days</option>
+        </select>
+        {% icon "caret-down", 14 %}
+      </label>
+      <button type="button" class="job-quick" data-group="workModes" value="remote" aria-pressed="false">Remote</button>
     </div>
-
-    <div class="filter-group" data-group="frameworks">
-      <button class="filter-group-header" type="button" aria-expanded="false">
-        {% icon "caret-right", 13, "chevron" %}
-        <span>Frameworks</span>
-        <span class="count-badge" hidden>0</span>
-      </button>
-      <div class="filter-chips" data-filter="frameworks">
-        {% for fw in collections.jobs | uniqueValues("frameworks") %}
-        <button class="chip" type="button" data-value="{{ fw | lower }}" aria-pressed="false">{{ fw }}</button>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div class="filter-group" data-group="workModes">
-      <button class="filter-group-header" type="button" aria-expanded="false">
-        {% icon "caret-right", 13, "chevron" %}
-        <span>Work mode</span>
-        <span class="count-badge" hidden>0</span>
-      </button>
-      <div class="filter-chips" data-filter="workModes">
-        {% for mode in collections.jobs | uniqueValues("work_modes") %}
-        <button class="chip" type="button" data-value="{{ mode | lower }}" aria-pressed="false">{{ mode }}</button>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div class="filter-group" data-group="jobTypes">
-      <button class="filter-group-header" type="button" aria-expanded="false">
-        {% icon "caret-right", 13, "chevron" %}
-        <span>Job type</span>
-        <span class="count-badge" hidden>0</span>
-      </button>
-      <div class="filter-chips" data-filter="jobTypes">
-        {% for type in collections.jobs | uniqueValues("job_types") %}
-        <button class="chip" type="button" data-value="{{ type | lower }}" aria-pressed="false">{{ type }}</button>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div class="filter-group" data-group="sources">
-      <button class="filter-group-header" type="button" aria-expanded="false">
-        {% icon "caret-right", 13, "chevron" %}
-        <span>Source</span>
-        <span class="count-badge" hidden>0</span>
-      </button>
-      <div class="filter-chips" data-filter="sources">
-        {% for source in collections.jobs | uniqueValues("sources") %}
-        <button class="chip" type="button" data-value="{{ source | lower }}" aria-pressed="false">{{ source }}</button>
-        {% endfor %}
-      </div>
-    </div>
-    </div>
+    <button type="button" class="job-quick" data-group="frameworks" value="fedramp" aria-pressed="false">FedRAMP</button>
+    <button type="button" class="job-quick" data-group="frameworks" value="soc 2" aria-pressed="false">SOC 2</button>
+    <button type="button" class="job-quick" data-group="frameworks" value="iso 27001" aria-pressed="false">ISO 27001</button>
+    <button type="button" class="job-quick" data-group="specializations" value="cloud security" aria-pressed="false">Cloud security</button>
+    <button type="button" class="job-quick" data-group="specializations" value="compliance automation" aria-pressed="false">Compliance automation</button>
+    <div class="active-filter-pills" id="job-selections"></div>
   </div>
-  </div>
+
+  <dialog id="job-filters" aria-labelledby="job-filters-title">
+    <div class="job-dialog-heading">
+      <h2 id="job-filters-title">Filter jobs</h2>
+      <label class="job-input">
+        {% icon "magnifying-glass", 16 %}
+        <input type="search" id="find-filter" aria-label="Find a filter" placeholder="Find a filter" autocomplete="off">
+      </label>
+      <button class="btn btn-ghost" type="button" aria-label="Close filters" data-close-filters autofocus>{% icon "x", 20 %}</button>
+    </div>
+    <div class="job-filter-options">
+      <p role="status" hidden>No filters found. Try a different name.</p>
+      {{ options("workModes", "work_modes", "Work mode") }}
+      {{ options("jobTypes", "job_types", "Job type") }}
+      {{ options("frameworks", "frameworks", "Frameworks") }}
+      {{ options("specializations", "specializations", "Specializations") }}
+      {{ options("languages", "languages", "Languages and tools") }}
+      {{ options("sources", "sources", "Source") }}
+    </div>
+    <div class="job-dialog-actions">
+      <button class="btn-clear" type="button" id="reset-options">Reset filters</button>
+      <button class="btn btn-primary" type="button" data-close-filters aria-live="polite" id="show-matches">Show jobs</button>
+    </div>
+  </dialog>
+</div>
+
+<div class="job-summary">
+  <h2 id="job-results" tabindex="-1" aria-live="polite" aria-atomic="true">
+    <span id="results-count">{{ collections.jobs.length }}</span> <span id="results-noun">{{ "role" if collections.jobs.length == 1 else "roles" }}</span>
+  </h2>
+  <button class="btn-clear" type="button" data-clear-filters hidden>Clear all</button>
+  <label class="job-select job-sort">
+    <span>Sort by</span>
+    <select id="sort-select">
+      <option value="relevance">Best match</option>
+      <option value="newest" selected>Newest</option>
+      <option value="title">Title A–Z</option>
+      <option value="company">Company A–Z</option>
+    </select>
+    {% icon "caret-down", 14 %}
+  </label>
 </div>
