@@ -78,7 +78,10 @@ function configuredBoards(envName, catalogBoards) {
 
 function toIsoDate(value) {
   if (!value) return new Date().toISOString().slice(0, 10);
-  const date = new Date(value);
+  // USAJOBS supplies local deadlines without an offset. Keep the calendar
+  // date on the posting regardless of the machine running the import.
+  const unzoned = typeof value === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?$/.test(value);
+  const date = new Date(unzoned ? value + "Z" : value);
   if (Number.isNaN(date.getTime())) return new Date().toISOString().slice(0, 10);
   return date.toISOString().slice(0, 10);
 }
@@ -86,7 +89,7 @@ function toIsoDate(value) {
 function addDays(value, days) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return null;
-  date.setDate(date.getDate() + days);
+  date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 }
 

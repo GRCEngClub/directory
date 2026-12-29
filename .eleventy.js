@@ -48,7 +48,7 @@ function isLiveJob(data) {
   if (!expires) return true;
 
   const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  today.setUTCHours(0, 0, 0, 0);
   return expires >= today;
 }
 
@@ -279,6 +279,7 @@ module.exports = function (eleventyConfig) {
     const date = toValidDate(value);
     if (!date) return value;
     return new Intl.DateTimeFormat("en-US", {
+      timeZone: "UTC",
       month: "short",
       day: "numeric",
       year: "numeric"

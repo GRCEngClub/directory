@@ -1,7 +1,7 @@
 function addDays(dateValue, days) {
   const base = dateValue ? new Date(dateValue) : new Date();
   if (Number.isNaN(base.getTime())) return null;
-  base.setDate(base.getDate() + days);
+  base.setUTCDate(base.getUTCDate() + days);
   return base.toISOString().slice(0, 10);
 }
 
