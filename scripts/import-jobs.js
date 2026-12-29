@@ -2,6 +2,7 @@ const fs = require("fs/promises");
 const path = require("path");
 const { decodeHTMLStrict } = require("entities");
 const TurndownService = require("turndown");
+const { extractJobTools } = require("./job-tools");
 const { greenhouseBoards: catalogGreenhouseBoards, ashbyBoards: catalogAshbyBoards, workableBoards: catalogWorkableBoards, leverBoards: catalogLeverBoards, ripplingBoards: catalogRipplingBoards, boardCompanyNames } = require("./job-board-sources");
 
 const ROOT = process.cwd();
@@ -25,19 +26,6 @@ const FRAMEWORK_RULES = [
   ["CMMC", ["cmmc"]],
   ["CJIS", ["cjis"]],
   ["HITRUST", ["hitrust"]]
-];
-
-const LANGUAGE_RULES = [
-  ["Python", ["python"]],
-  ["Terraform", ["terraform"]],
-  ["OPA/Rego", ["rego", "open policy agent", "opa"]],
-  ["SQL", ["sql"]],
-  ["Bash", ["bash", "shell scripting"]],
-  ["JavaScript", ["javascript", "node.js", "nodejs"]],
-  ["Go", ["golang", " go ", "go/"]],
-  ["PowerShell", ["powershell"]],
-  ["OSCAL", ["oscal"]],
-  ["Rust", ["rust"]]
 ];
 
 const SPECIALIZATION_RULES = [
@@ -670,7 +658,7 @@ function buildNormalizedJob(job) {
     ? job.specializations
     : collectMatches(content, SPECIALIZATION_RULES, 4);
   const frameworks = collectMatches(content, FRAMEWORK_RULES, 5);
-  const languages = collectMatches(content, LANGUAGE_RULES, 5);
+  const languages = extractJobTools(job);
 
   const compensation = job.compensation || extractCompensation(job.body || "");
 
