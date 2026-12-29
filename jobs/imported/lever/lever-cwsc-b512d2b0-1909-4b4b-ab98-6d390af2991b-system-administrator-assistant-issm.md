@@ -34,22 +34,35 @@ Member of a dynamic team responsible for maintaining and securing the TCOSS plat
 
 ### Key Tasks & Responsibilities
 
-- Install and maintain Dell PowerEdge Servers and associated equipment in the Production and Test locations at Scott AFB. - Install Windows Server 2022 or later O/S and configure servers with required software components and services (e.g. Domain Controllers, Hyper-V, Backup Clients, etc.) for all host and virtual machine servers needed for the TCOSS team. - Set up and maintain all Admin accounts; audit logging requirements, and group policy objects on servers. - Apply patches and securities fixes to all servers; work closely with Air Force Cybersecurity offices to assist in the installation and monitoring of required cyber related tools and clients. - Review server event, backup and web logs daily across all Government-furnished servers. - Provide assistance with Information System Security Manager (ISSM) tasks and requirements associated with the DoD Risk Management Framework (RMF) program and assessment of applying security controls. - Assist local Cyber unit in running weekly ACAS Vulnerability Scans on all servers; run Quarterly SCAP Scans using latest benchmarks; work with ISSO and development team to address all findings and vulnerabilities. - Utilizes AI queries on DoD’s GEN.AI platform (which currently hosts instances of Google Gemini, ChatGPT, and Grok) to assist in research and automation of functions.
+-   Install and maintain Dell PowerEdge Servers and associated equipment in the Production and Test locations at Scott AFB.
+-   Install Windows Server 2022 or later O/S and configure servers with required software components and services (e.g. Domain Controllers, Hyper-V, Backup Clients, etc.) for all host and virtual machine servers needed for the TCOSS team.
+-   Set up and maintain all Admin accounts; audit logging requirements, and group policy objects on servers.
+-   Apply patches and securities fixes to all servers; work closely with Air Force Cybersecurity offices to assist in the installation and monitoring of required cyber related tools and clients.
+-   Review server event, backup and web logs daily across all Government-furnished servers.
+-   Provide assistance with Information System Security Manager (ISSM) tasks and requirements associated with the DoD Risk Management Framework (RMF) program and assessment of applying security controls.
+-   Assist local Cyber unit in running weekly ACAS Vulnerability Scans on all servers; run Quarterly SCAP Scans using latest benchmarks; work with ISSO and development team to address all findings and vulnerabilities.
+-   Utilizes AI queries on DoD’s GEN.AI platform (which currently hosts instances of Google Gemini, ChatGPT, and Grok) to assist in research and automation of functions.
 
 ### Education & Experience
 
-- 6+ years of experience with performing system administrative work on modern server platforms and tools. - Bachelor's degree desired. Related commercial or military experience in related field can substitute for formal education. - Must have excellent communications skills and experience working with Microsoft Office applications (Outlook, Teams, Excel, PowerPoint, etc.).
+-   6+ years of experience with performing system administrative work on modern server platforms and tools.
+-   Bachelor's degree desired.  Related commercial or military experience in related field can substitute for formal education.
+-   Must have excellent communications skills and experience working with Microsoft Office applications (Outlook, Teams, Excel, PowerPoint, etc.).
 
 ### Certifications
 
-- Security+ certification or DoD 8140 certification at the Information Assurance Management or Information Assurance Technical Level II is required.
+-   Security+ certification or DoD 8140 certification at the Information Assurance Management or Information Assurance Technical Level II is required.
 
 ### Security Clearance
 
-- Secret clearance required and must be eligible for Top Secret. Person may start work with an approved INTERIM SECRET clearance which normally takes only 2-4 weeks in most cases. - Must be a US citizen--no exceptions.
+-   Secret clearance required and must be eligible for Top Secret.  Person may start work with an approved INTERIM SECRET clearance which normally takes only 2-4 weeks in most cases.
+-   Must be a US citizen--no exceptions.
 
 ### Other (Travel, Work Environment, DoD 8570 Requirements, Administrative Notes, etc.)
 
-- Work is full time On-site at Scott AFB, Illinois office – yet Telework is occasionally authorized by the government on bad projected weather days, facility/network issues and some selected Holiday periods. - No official travel is required.
+-   Work is full time On-site at Scott AFB, Illinois office – yet Telework is occasionally authorized by the government on bad projected weather days, facility/network issues and some selected Holiday periods.
+-   No official travel is required.
 
-Computer World Services is an affirmative action and equal employment opportunity employer. Current employees and/or qualified applicants will receive consideration for employment without regard to race, color, religion, sex, disability, age, sexual orientation, gender identity, national origin, disability, protected veteran status, genetic information or any other characteristic protected by local, state, or federal laws, rules, or regulations. Computer World Services is committed to the full inclusion of all qualified individuals. As part of this commitment, Computer World Services will ensure that individuals with disabilities (IWD) are provided reasonable accommodations. If reasonable accommodation is needed to participate in the job application or interview process, to perform essential job functions, and/or to receive other benefits and privileges of employment, please contact Human Resources at hr@cwsc.com (mailto:hr@cwsc.com).
+Computer World Services is an affirmative action and equal employment opportunity employer. Current employees and/or qualified applicants will receive consideration for employment without regard to race, color, religion, sex, disability, age, sexual orientation, gender identity, national origin, disability, protected veteran status, genetic information or any other characteristic protected by local, state, or federal laws, rules, or regulations.
+
+Computer World Services is committed to the full inclusion of all qualified individuals. As part of this commitment, Computer World Services will ensure that individuals with disabilities (IWD) are provided reasonable accommodations. If reasonable accommodation is needed to participate in the job application or interview process, to perform essential job functions, and/or to receive other benefits and privileges of employment, please contact Human Resources at [hr@cwsc.com](mailto:hr@cwsc.com).
