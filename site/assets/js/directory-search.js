@@ -135,6 +135,13 @@
     }
   }
 
+  // Engineers and Hire now link to the same profiles. A profile referrer
+  // alone cannot tell us whether this is the listing the visitor came from.
+  function returnPosition(saved, listing, referrer) {
+    if (!saved || saved.from !== listing || saved.to !== referrer) return null;
+    return Number.isFinite(saved.y) ? saved.y : null;
+  }
+
   function directory(config) {
     function index(data, i) { return indexRecord(data, i, config); }
     return {
@@ -144,7 +151,7 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { directory: directory, readGroup: readGroup, writeGroup: writeGroup };
+    module.exports = { directory: directory, readGroup: readGroup, writeGroup: writeGroup, returnPosition: returnPosition };
     return;
   }
   window.DirectorySearch = { directory: directory };
@@ -412,21 +419,19 @@
 
     function restorePosition() {
       if (!document.referrer) return;
+      var saved;
+      try {
+        saved = JSON.parse(sessionStorage.getItem(returnKey));
+      } catch (error) { return; }
+      var y = returnPosition(saved, window.location.pathname + window.location.search, document.referrer);
+      if (y === null) return;
       var link = Array.from(visible).map(function (card) {
         return card.querySelector(".card-name");
       }).find(function (link) { return link.href === document.referrer; });
       if (!link) return;
-      var saved;
-      try {
-        saved = JSON.parse(sessionStorage.getItem(returnKey));
-      } catch (error) { /* Fall back to the returning row. */ }
       document.fonts.ready.then(function () {
         link.focus({ preventScroll: true });
-        if (saved && saved.from === window.location.pathname + window.location.search && saved.to === link.href) {
-          window.scrollTo(0, saved.y);
-        } else {
-          link.scrollIntoView({ block: "center" });
-        }
+        window.scrollTo(0, y);
       });
     }
 

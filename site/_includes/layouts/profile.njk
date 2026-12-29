@@ -184,8 +184,9 @@ layout: layouts/base.njk
   var back = document.querySelector('[data-directory-back]');
   if (back && document.referrer) {
     var from = new URL(document.referrer);
-    if (from.origin === location.origin && from.pathname === '/') {
+    if (from.origin === location.origin && (from.pathname === '/' || from.pathname === '/hire/')) {
       back.href = from.pathname + from.search;
+      if (from.pathname === '/hire/') back.querySelector('span').textContent = 'Back to Hire now';
     }
   }
 

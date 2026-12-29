@@ -1,14 +1,17 @@
 {% set specializations = engineer.data.specializations or [] %}
 {% set frameworks = engineer.data.frameworks or [] %}
-{% set availableFor = engineer.data.available_for or [] %}
+{% if hire %}
+  {% set workModes = engineer.data.hireWorkModes %}
+{% else %}
+  {% set availableFor = engineer.data.available_for or [] %}
+{% endif %}
 {% set certifications = engineer.data.certifications or [] %}
 {% set languages = engineer.data.languages or [] %}
 {% set worksWithCount = frameworks.length + languages.length %}
 {% set profileUrl = "/engineers/" + engineer.data.github + "/" %}
 <article
   class="card engineer-card"
-  {% if page.url == "/" %}
-  data-tags="{{ {available: availableFor, specializations: specializations, frameworks: frameworks, languages: languages, certifications: certifications} | dump }}"
+  data-tags="{{ {available: availableFor, workModes: workModes, specializations: specializations, frameworks: frameworks, languages: languages, certifications: certifications} | dump }}"
   data-github="{{ engineer.data.github }}"
   {% if engineer.data.hire_now and engineer.data.hire_now.role %}
   data-hire-role="{{ engineer.data.hire_now.role }}"
@@ -17,8 +20,7 @@
   data-name="{{ engineer.data.name | lower }}"
   data-title="{{ (engineer.data.title or '') | lower }}"
   data-company="{{ (engineer.data.company or '') | lower }}"
-  data-location="{{ (engineer.data.location or '') | lower }}"
-  {% endif %}
+  {% if not hire %}data-location="{{ (engineer.data.location or '') | lower }}"{% endif %}
   {%- if paged %} data-paged{% endif %}
 >
   <div class="card-header">
@@ -36,13 +38,24 @@
       <a href="{{ profileUrl }}" class="card-name">{{ engineer.data.name }}</a>
       {% if engineer.data.title %}<p class="card-title">{{ engineer.data.title }}</p>{% endif %}
       {% if engineer.data.company %}<p class="card-company">{{ engineer.data.company }}</p>{% endif %}
-      {% if engineer.data.location %}<p class="card-location">{{ engineer.data.location }}</p>{% endif %}
-      {% if engineer.data.hire_now and engineer.data.hire_now.role %}
+      {% if not hire and engineer.data.location %}<p class="card-location">{{ engineer.data.location }}</p>{% endif %}
+      {% if not hire and engineer.data.hire_now and engineer.data.hire_now.role %}
       <p class="card-hire-now"><a href="/hire/" class="hire-badge">Hire now</a> <span>{{ engineer.data.hire_now.role }}{% if engineer.data.hire_now.where %} - {{ engineer.data.hire_now.where }}{% endif %}</span></p>
       {% endif %}
     </div>
   </div>
 
+  {% if hire %}
+  <div class="card-skill-group card-target">
+    <p class="card-skill-label" aria-hidden="true">Target role</p>
+    <div>
+      <p class="card-target-role"><span class="sr-only">Target role </span>{{ engineer.data.hire_now.role }}</p>
+      {% if engineer.data.hire_now.where %}
+      <p class="card-target-location">{% icon "map-pin", 14 %}<span class="sr-only">Preferred location </span>{{ engineer.data.hire_now.where }}</p>
+      {% endif %}
+    </div>
+  </div>
+  {% else %}
   <div class="card-skill-group" data-tag-group="available" data-limit="3">
     <p class="card-skill-label">Available for</p>
     {% if availableFor.length %}
@@ -54,6 +67,7 @@
     <p class="card-empty">Not listed</p>
     {% endif %}
   </div>
+  {% endif %}
 
   <div class="card-skill-group" data-tag-group="specializations" data-limit="3">
     <p class="card-skill-label">Specializes in</p>

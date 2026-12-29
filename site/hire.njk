@@ -4,38 +4,19 @@ title: Hire Them Now - GRC Engineers Looking for Work | GRC Engineer Directory
 permalink: /hire/index.html
 description: GRC Engineering Club members from Get Hired Month who are looking for GRC, risk, compliance, and AI governance roles right now. Contact them directly.
 ---
-<section class="hero page-hero">
-  <div class="page-hero-grid">
-    <div>
-      <h1>Hire them now.</h1>
-      <p class="hero-tagline">GRC Engineering Club members from Get Hired Month who are interviewing right now. Each profile lists target roles and location preferences so you can reach out directly.</p>
-    </div>
-    <div class="page-hero-cta">
-      <a href="/jobs/post/" class="btn btn-primary">{% icon "plus", 16 %}<span>Post a job</span></a>
-      <a href="/submit/?hire_now=1" class="btn btn-outline">Get listed here</a>
-    </div>
+<section class="directory engineers-directory hire-directory" aria-labelledby="hire-heading">
+  <div class="directory-heading">
+    <h1 id="hire-heading">Hire a GRC engineer</h1>
+    <a href="/submit/?hire_now=1">Get listed<span> here</span> {% icon "arrow-right", 16 %}</a>
   </div>
-</section>
-
-<section class="directory hire-directory" aria-label="Engineers looking for work">
   {% if collections.hireNow.length %}
-  <div class="directory-toolbar" aria-hidden="true">
-    <span>Engineer</span>
-    <span>Available for</span>
-    <span>Specializes in</span>
-    <span>Works with</span>
-    <span>Contact</span>
-  </div>
-  <div class="card-grid">
-    {% for engineer in collections.hireNow %}
-      {% set paged = false %}
-      {% include "partials/engineer-card.njk" %}
-    {% endfor %}
-  </div>
+  <p class="hire-intro">Get Hired Month members are interviewing now. Reach out directly or <a href="/jobs/post/">post a job</a>.</p>
+  {% include "partials/engineer-list.njk" %}
   {% else %}
   <div class="jobs-empty">
     <h2>No one listed yet</h2>
     <p>Get Hired Month members show up here once they opt in.</p>
+    <a href="/jobs/post/" class="btn btn-primary">Post a job</a>
   </div>
   {% endif %}
 </section>
