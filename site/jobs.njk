@@ -5,23 +5,11 @@ eleventyComputed:
   title: "{{ collections.jobs.length }} Open GRC Engineering Jobs | GRC Engineer Directory"
   description: "Browse {{ collections.jobs.length }} open GRC engineering, IT audit, and compliance roles by framework, specialization, and work mode. Hiring? Post a GRC job directly."
 ---
-<section class="hero page-hero">
-  <div class="page-hero-grid">
-    <div>
-      <h1>Open GRC engineering roles</h1>
-      <p class="hero-tagline">Direct roles from hiring managers alongside postings imported from public security engineering boards, filterable by framework, specialization, and work mode.</p>
-    </div>
-    <div class="page-hero-cta">
-      <a href="/jobs/post/" class="btn btn-primary btn-lg">{% icon "plus", 16 %}<span>Post a job</span></a>
-      <a href="/hire/" class="btn btn-outline">Hire them now</a>
-    </div>
-  </div>
-</section>
-
-{% include "partials/job-filter-bar.njk" %}
-
 <section class="directory jobs-directory">
+  <h1>Open GRC engineering roles</h1>
   {% if collections.jobs.length %}
+  {% include "partials/job-filter-bar.njk" %}
+
   <div class="directory-toolbar jobs-toolbar" aria-hidden="true">
     <span>Role</span>
     <span>Company</span>
@@ -41,6 +29,11 @@ eleventyComputed:
     <p class="show-more-status" data-show-more-status aria-live="polite">Showing 30 of {{ jobCount }}</p>
     <button type="button" class="btn btn-outline">Show {{ 30 if jobCount - 30 > 30 else jobCount - 30 }} more</button>
   </div>
+  <div id="no-results" class="no-results" hidden>
+    <p>No roles match your search. Try fewer keywords or a broader location.</p>
+    <button type="button" class="btn btn-outline" data-clear-filters>Clear search and filters</button>
+  </div>
+  <script src="/site/assets/js/jobs-search.js" defer></script>
   {% else %}
   <div class="jobs-empty">
     <h2>No jobs listed yet</h2>
@@ -48,12 +41,4 @@ eleventyComputed:
     <a href="/jobs/post/" class="btn btn-primary">Post a job</a>
   </div>
   {% endif %}
-
-  <div id="no-results" class="no-results" hidden>
-    <p>No roles match these filters.</p>
-    <button type="button" class="btn btn-outline btn-compact" data-clear-filters>Clear filters</button>
-  </div>
 </section>
-
-<script src="/site/assets/js/jobs-search.js"></script>
-<script src="/site/assets/js/filter-scroll.js"></script>

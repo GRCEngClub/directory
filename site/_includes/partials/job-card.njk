@@ -9,6 +9,7 @@
   data-work-modes="{{ (job.data.work_modes or []) | join(',') | lower }}"
   data-job-types="{{ (job.data.job_types or []) | join(',') | lower }}"
   data-sources="{{ (job.data.sources or []) | join(',') | lower }}"
+  data-languages="{{ (job.data.languages or []) | join(',') | lower }}"
   data-posted="{{ job.data.posted_date or '' }}"
   {%- if paged %} data-paged{% endif %}
 >
