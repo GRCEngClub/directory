@@ -23,9 +23,8 @@ specializations:
   - "Identity & Access Management"
 frameworks:
   - "FedRAMP"
-languages:
-  - "Rust"
-compensation: ""
+languages: []
+compensation: "$180,000 - $248,000"
 summary: "Secure Every Identity, from AI to Human Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables..."
 ---
 

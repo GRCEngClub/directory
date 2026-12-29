@@ -29,33 +29,34 @@ job_posting_schema: false
 noindex: true
 ---
 
-Would you enjoy translating security compliance into business and product requirements?
+**Would you enjoy translating security compliance into business and product requirements?**
 
 ### Do you relish the prospect of working with cutting-edge web security platforms?
 
-Join our global Information Security team!
+**Join our global Information Security team!**
 
 Akamai's Information Security Team within Security Compliance is looking for a creative, detail-oriented problem-solver to help operationalize and mature our GRC platform and processes. You will work with members of the Security Compliance Team along with business stakeholders to support the GRC tool improvements and to operationalize and mature the program.
 
 ### Partner with the best
 
-Akamai's InfoSec Team safeguards infrastructure security and promotes robust internal security practices across the organization. The Security Compliance team helps product teams meet security compliance needs for both customers and the public.
+Akamai's InfoSec Team safeguards infrastructure security and promotes robust internal security practices across the organization.\
+The Security Compliance team helps product teams meet security compliance needs for both customers and the public.
 
 As a Senior Security Compliance Specialist , you will be responsible for:
 
-- Specialising in the Akamai GRC tool, ensuring its operationalisation as a subject matter expert
-- Developing and implementing GRC strategies, monitoring compliance metrics, and analysing workflows to optimise efficiency
-- Partnering with ServiceNow architects, shaping GRC solutions, and empowering users through expert system training
+-   Specialising in the Akamai GRC tool, ensuring its operationalisation as a subject matter expert
+-   Developing and implementing GRC strategies, monitoring compliance metrics, and analysing workflows to optimise efficiency
+-   Partnering with ServiceNow architects, shaping GRC solutions, and empowering users through expert system training
 
 ### Do what you love
 
 To be successful in this role you will:
 
-- Have extensive experience in the information security or related field
-- Have experience with a GRC tool, such as ServiceNow IRM
-- Have a solid understanding of Risk and Control frameworks
-- Have a desire to improve information security and have a learning mindset
-- Have experience collaborating with stakeholders to ensure alignment between GRC initiatives and business objectives
+-   Have extensive experience in the information security or related field
+-   Have experience with a GRC tool, such as ServiceNow IRM
+-   Have a solid understanding of Risk and Control frameworks
+-   Have a desire to improve information security and have a learning mindset
+-   Have experience collaborating with stakeholders to ensure alignment between GRC initiatives and business objectives
 
 ### Build your career at Akamai
 
@@ -67,4 +68,4 @@ With our company moving so fast, it’s important that you’re able to build ne
 
 Not sure if this job is the right match for you or want to learn more about the job before you apply? Schedule a 15-minute exploratory call with the Recruiter and they would be happy to share more details.
 
-Originally posted on Himalayas (https://himalayas.app)
+Originally posted on [Himalayas](https://himalayas.app/)

@@ -22,9 +22,8 @@ specializations:
   - "Cloud Security"
   - "Identity & Access Management"
 frameworks: []
-languages:
-  - "Go"
-compensation: ""
+languages: []
+compensation: "$140,000 - $165,000"
 summary: "Join us in building the future of finance. Our mission is to democratize finance for all. An estimated $124 trillion of assets will be inherited by younger generations in the next..."
 ---
 

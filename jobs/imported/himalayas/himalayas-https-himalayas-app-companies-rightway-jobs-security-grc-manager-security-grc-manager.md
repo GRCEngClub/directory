@@ -25,8 +25,7 @@ frameworks:
   - "SOC 2"
   - "HIPAA"
   - "HITRUST"
-languages:
-  - "Rust"
+languages: []
 compensation: "$144,000 - $175,000"
 summary: "ABOUT THE ROLE:Join Rightway as a Security GRC Manager, a role that owns and matures our GRC function."
 job_posting_schema: false

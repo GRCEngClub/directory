@@ -25,15 +25,14 @@ frameworks:
   - "FedRAMP"
   - "NIST 800-53"
   - "NIST RMF"
-languages:
-  - "Rust"
+languages: []
 compensation: "$90,300 - $189,600"
 summary: "Job Title: Information System Security Officer (ISSO)Job Category: Information TechnologyTime Type: Full timeMinimum Clearance Required to Start: NoneEmployee Type:..."
 job_posting_schema: false
 noindex: true
 ---
 
-Job Title: Information System Security Officer (ISSO)Job Category: Information TechnologyTime Type: Full timeMinimum Clearance Required to Start: NoneEmployee Type: RegularPercentage of Travel Required: NoneType of Travel: None* * *
+Job Title: Information System Security Officer (ISSO)Job Category: Information TechnologyTime Type: Full timeMinimum Clearance Required to Start: NoneEmployee Type: RegularPercentage of Travel Required: NoneType of Travel: None\* \* \*
 
 ### The Opportunity:
 
@@ -45,31 +44,45 @@ The ISSO will execute complete Risk Management Framework (RMF) activities for Au
 
 ### Qualifications:
 
-Required:
+_Required:_
 
-- U.S. Citizenship required - DHS EOD suitability or Current DHS EOD preferred - BS/BA + 7 years of applicable experience in information security - 7+ years of experience in information security - Demonstrated expertise in RMF, Information Security processes, audits, tools, implementation, FISMA, NIST, IT security - Experience developing System Security Plans, POA&Ms, and Configuration Management Plans - Knowledge of NIST SP 800-37, NIST SP 800-53, and DHS 4300 Series requirements
+\- U.S. Citizenship required\
+\- DHS EOD suitability or Current DHS EOD preferred\
+\- BS/BA + 7 years of applicable experience in information security\
+\- 7+ years of experience in information security\
+\- Demonstrated expertise in RMF, Information Security processes, audits, tools, implementation, FISMA, NIST, IT security\
+\- Experience developing System Security Plans, POA&Ms, and Configuration Management Plans\
+\- Knowledge of NIST SP 800-37, NIST SP 800-53, and DHS 4300 Series requirements
 
-Desired:
+_Desired:_
 
-- One of the following Information Assurance Technician (IAT) Level III qualifications: - Certified Information System Security Professional (CISSP) - Certified Information Security Manager (CISM) - CompTIA Advanced Security Practitioner (CASP+) - Previous DHS experience - Experience with CSAM, RegScale, eMASS, or similar GRC tools - Experience supporting emergency operations or disaster response missions - Knowledge of cloud security and FedRAMP authorization processes - Experience with continuous monitoring and
+\- One of the following Information Assurance Technician (IAT) Level III qualifications:\
+\- Certified Information System Security Professional (CISSP)\
+\- Certified Information Security Manager (CISM)\
+\- CompTIA Advanced Security Practitioner (CASP+)\
+\- Previous DHS experience\
+\- Experience with CSAM, RegScale, eMASS, or similar GRC tools\
+\- Experience supporting emergency operations or disaster response missions\
+\- Knowledge of cloud security and FedRAMP authorization processes\
+\- Experience with continuous monitoring and
 
--
+\-
 
 ### What You Can Expect:
 
-A culture of integrity.
+**A culture of integrity.**
 
 At CACI, we place character and innovation at the center of everything we do. As a valued team member, you’ll be part of a high-performing group dedicated to our customer’s missions and driven by a higher purpose – to ensure the safety of our nation.
 
-An environment of trust.
+**An environment of trust.**
 
 CACI values the unique contributions that every employee brings to our company and our customers - every day. You’ll have the autonomy to take the time you need through a unique flexible time off benefit and have access to robust learning resources to make your ambitions a reality.
 
-A focus on continuous growth.
+**A focus on continuous growth.**
 
 Together, we will advance our nation's most critical missions, build on our lengthy track record of business success, and find opportunities to break new ground — in your career and in our legacy.
 
-Pay Range :
+**Pay Range**:
 
 There are a host of factors that can influence final salary including, but not limited to, geographic location, Federal Government contract labor categories and contract wage rates, relevant prior work experience, specific skills and competencies, education, and certifications. Our employees value the flexibility at CACI that allows them to balance quality work and their personal lives. We offer competitive compensation, benefits and learning and development opportunities. Our broad and competitive mix of benefits options is designed to support and protect employees and their families. At CACI, you will receive comprehensive benefits such as; healthcare, wellness, financial, retirement, family support, continuing education, and time off benefits.
 
@@ -81,6 +94,6 @@ $90,300-$189,600
 
 All offers are contingent upon a favorable background check. If applicable, screenings may include drug, credit, and motor vehicle & accident records.
 
-CACI is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, pregnancy, sexual orientation, age, national origin, disability, status as a protected veteran, or any other protected characteristic.
+_CACI is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, pregnancy, sexual orientation, age, national origin, disability, status as a protected veteran, or any other protected characteristic._
 
-Originally posted on Himalayas (https://himalayas.app)
+Originally posted on [Himalayas](https://himalayas.app/)

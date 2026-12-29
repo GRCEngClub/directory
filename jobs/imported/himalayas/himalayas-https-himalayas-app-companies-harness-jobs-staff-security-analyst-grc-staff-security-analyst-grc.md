@@ -27,8 +27,7 @@ frameworks:
   - "ISO 27001"
   - "NIST 800-53"
   - "PCI-DSS"
-languages:
-  - "Rust"
+languages: []
 compensation: "$150,000 - $164,000"
 summary: "Harness is the AI Software Delivery Platform company, led by technologist and entrepreneur Jyoti Bansal (founder of AppDynamics, acquired by Cisco for $3."
 job_posting_schema: false

@@ -22,8 +22,7 @@ specializations:
   - "Security Governance"
   - "Audit & Assurance"
 frameworks: []
-languages:
-  - "Rust"
+languages: []
 compensation: "$193,970 - $228,200"
 summary: "Ready to do the most impactful work of your career?"
 job_posting_schema: false

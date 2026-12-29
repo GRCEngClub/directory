@@ -25,15 +25,14 @@ frameworks:
   - "SOC 2"
   - "ISO 27001"
   - "GDPR"
-languages:
-  - "Rust"
+languages: []
 compensation: ""
 summary: "Who We Are Notion is the collaborative AI workspace where teams and agents think together . We're building one place where your knowledge, projects, meetings, and AI tools live..."
 ---
 
 # Who We Are
 
-Notion is the collaborative AI workspace where teams and agents think together (https://www.youtube.com/watch?v=vkpYpWfEK5s). We're building one place where your knowledge, projects, meetings, and AI tools live side by side, so work is faster, clearer, and less fragmented. Millions of individuals, small teams, and large companies run their work on Notion.
+Notion is the collaborative AI workspace where teams and agents [think together](https://www.youtube.com/watch?v=vkpYpWfEK5s). We're building one place where your knowledge, projects, meetings, and AI tools live side by side, so work is faster, clearer, and less fragmented. Millions of individuals, small teams, and large companies run their work on Notion.
 
 Notinos (our employees) are customer zero in bringing this future of work to life. We care about craft, building things that last, and the belief that great work is still fundamentally human. Our goal isn’t to ship the next feature. Each and every team of Notinos is working to set the standard for how humans work together in the AI era. From building a business’s system of record to making and managing AI agents to automating away the busy work, we care deeply about giving our customers more time for their life’s work.
 
@@ -47,34 +46,49 @@ This role is based in Dublin. We work from our offices on Mondays, Tuesdays and 
 
 # What You'll Achieve:
 
-- Answer customer security questions. Work through security questionnaires, one-off questions and documentation requests from prospects and customers. Draft answers using our knowledge base and trust materials, and learn when a question needs a subject-matter expert.
-- Join customer calls. Sit in on security calls with the team. Start by listening and taking notes, then lead parts of the conversation as your confidence grows.
-- Keep our knowledge base accurate. Update answers in our customer trust tool when our products, controls or policies change, and flag gaps when you spot them.
-- Support Sales. Work with account teams on security requests during deals and renewals so customers get clear, accurate answers on time.
-- Spot patterns . Keep track of questions customers ask again and again, and of gaps in our answers. Share them with the team so we can improve our content or raise them with Security and Product.
-- Help with trust content . Help keep our Trust Center and customer-facing security documents current, and help write new content when customers keep asking for something we don't have yet.
-- Make the work faster. Use AI tools and automation to cut repetitive work, with a human checking what goes out to customers.
+-   **Answer customer security questions.** Work through security questionnaires, one-off questions and documentation requests from prospects and customers. Draft answers using our knowledge base and trust materials, and learn when a question needs a subject-matter expert.
+
+-   **Join customer calls.** Sit in on security calls with the team. Start by listening and taking notes, then lead parts of the conversation as your confidence grows.
+
+-   **Keep our knowledge base accurate.** Update answers in our customer trust tool when our products, controls or policies change, and flag gaps when you spot them.
+
+-   **Support Sales.** Work with account teams on security requests during deals and renewals so customers get clear, accurate answers on time.
+
+-   **Spot patterns**. Keep track of questions customers ask again and again, and of gaps in our answers. Share them with the team so we can improve our content or raise them with Security and Product.
+
+-   **Help with trust content**. Help keep our Trust Center and customer-facing security documents current, and help write new content when customers keep asking for something we don't have yet.
+
+-   **Make the work faster.** Use AI tools and automation to cut repetitive work, with a human checking what goes out to customers.
 
 # Skills You'll Need to Bring:
 
-- A basic understanding of security concepts like access control, encryption and authentication, and why companies care about protecting their data. A degree, course, certification or personal projects in security, IT or a related field all count.
-- Clear, concise writing. You can explain something technical in plain language.
-- Care for accuracy. Customers rely on our answers, so you check your facts and confirm with the right people before you reply.
-- You're coachable. You ask questions, take feedback well and act on it.
-- You're comfortable talking to people across the business, including customers, salespeople and lawyers, and you ask for help when you need it.
-- Good organisation. You can manage several requests with different deadlines and keep people updated.
+-   A basic understanding of security concepts like access control, encryption and authentication, and why companies care about protecting their data. A degree, course, certification or personal projects in security, IT or a related field all count.
+
+-   Clear, concise writing. You can explain something technical in plain language.
+
+-   Care for accuracy. Customers rely on our answers, so you check your facts and confirm with the right people before you reply.
+
+-   You're coachable. You ask questions, take feedback well and act on it.
+
+-   You're comfortable talking to people across the business, including customers, salespeople and lawyers, and you ask for help when you need it.
+
+-   Good organisation. You can manage several requests with different deadlines and keep people updated.
 
 # Nice to Haves:
 
-- An internship, placement or early work experience in security, GRC, IT, audit or a customer-facing role at a tech company.
-- Familiarity with frameworks and regulations such as SOC 2, ISO 27001 or GDPR.
-- An entry-level security certification from CompTIA or ISC2.
-- Some exposure to cloud platforms like AWS.
-- Experience using Notion is a benefit.
+-   An internship, placement or early work experience in security, GRC, IT, audit or a customer-facing role at a tech company.
+
+-   Familiarity with frameworks and regulations such as SOC 2, ISO 27001 or GDPR.
+
+-   An entry-level security certification from CompTIA or ISC2.
+
+-   Some exposure to cloud platforms like AWS.
+
+-   Experience using Notion is a benefit.
 
 Notion is committed to providing highly competitive cash compensation, equity, and benefits. The compensation offered for this role will be based on multiple factors such as location, the role's scope and complexity, and the candidate's experience and expertise, and may vary from the range provided below. The estimated base salary range for this role is €55,000 - €75,000 per year.
 
-By clicking “Submit Application”, I understand and agree that Notion and its affiliates and subsidiaries will collect and process my information in accordance with Notion’s Global Recruiting Privacy Policy (https://notion.notion.site/Notion-Global-Recruiting-Privacy-Policy-fc3eb4e829354a26a2bb6fd5e289b550). (https://dev.notion.so/a3ce416456924276a59de91bca740028?pvs=21)
+By clicking “Submit Application”, I understand and agree that Notion and its affiliates and subsidiaries will collect and process my information in accordance with Notion’s [Global Recruiting Privacy Policy](https://notion.notion.site/Notion-Global-Recruiting-Privacy-Policy-fc3eb4e829354a26a2bb6fd5e289b550)[.](https://dev.notion.so/a3ce416456924276a59de91bca740028?pvs=21)
 
 #LI-Onsite
 

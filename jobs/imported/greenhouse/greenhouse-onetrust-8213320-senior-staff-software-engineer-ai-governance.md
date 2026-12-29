@@ -22,8 +22,7 @@ specializations:
   - "Cloud Security"
   - "Identity & Access Management"
 frameworks: []
-languages:
-  - "Rust"
+languages: []
 compensation: ""
 summary: "Strength in Trust OneTrust’s mission is to enable innovation through the responsible use of data and AI. We believe that ensuring data is trusted shouldn’t slow teams down—it..."
 ---

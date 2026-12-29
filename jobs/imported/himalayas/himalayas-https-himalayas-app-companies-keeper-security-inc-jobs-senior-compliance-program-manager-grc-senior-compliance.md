@@ -27,8 +27,7 @@ frameworks:
   - "ISO 27001"
   - "NIST 800-53"
   - "NIST RMF"
-languages:
-  - "Rust"
+languages: []
 compensation: ""
 summary: "Description Keeper Security is hiring a Senior Compliance Program Manager to join our CISO organization and help drive regulatory compliance, audit readiness and security..."
 job_posting_schema: false

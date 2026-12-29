@@ -27,8 +27,7 @@ frameworks:
   - "ISO 27001"
   - "NIST 800-53"
   - "NIST 800-171"
-languages:
-  - "Rust"
+languages: []
 compensation: ""
 summary: "About Coalfire Coalfire is on a mission to make the world a safer place by solving our clients’ hardest cybersecurity challenges. We work at the cutting edge of technology to..."
 ---

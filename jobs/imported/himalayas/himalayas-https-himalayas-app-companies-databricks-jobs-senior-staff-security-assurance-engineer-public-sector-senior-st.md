@@ -30,7 +30,6 @@ frameworks:
 languages:
   - "Python"
   - "OSCAL"
-  - "Rust"
 compensation: "$155,800 - $267,850"
 summary: "RDQ427R604 While candidates in the listed location(s) are encouraged for this role, candidates in other (US) locations will be considered."
 job_posting_schema: false

@@ -29,7 +29,6 @@ frameworks:
   - "PCI-DSS"
 languages:
   - "Python"
-  - "Rust"
 compensation: "$105,000 – $127,000"
 summary: "Who We Are Pindrop is a cybersecurity company delivering continuous identity verification across voice, video, and digital interactions. Powered by the Pindrop Intelligence..."
 ---
@@ -164,7 +163,7 @@ As a part of Pindrop, you’ll have a direct impact on our growing list of produ
 Please note that the base pay range is a general guideline only. Pindrop considers factors such as (but not limited to) scope and responsibilities of the position, a candidate's work experience, education/training, and key skills, as well as market and business considerations, when extending an offer.
 
 US Base Pay Range
-$105,000&mdash;$127,000 USD
+$105,000—$127,000 USD
 
 Not sure if this is you?
 

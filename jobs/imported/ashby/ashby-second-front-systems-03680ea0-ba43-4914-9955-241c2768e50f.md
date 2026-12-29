@@ -24,8 +24,7 @@ specializations:
 frameworks:
   - "FedRAMP"
   - "NIST 800-53"
-languages:
-  - "Rust"
+languages: []
 compensation: ""
 summary: "Director of Security Compliance & Authorization Second Front Systems is looking for a mission-focused, cloud-native, government-authorization-experienced director of Security..."
 ---

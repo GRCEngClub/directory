@@ -30,11 +30,11 @@ noindex: true
 
 ### NOW HIRING | SENIOR SERVICENOW LEAD – GRC | REMOTE
 
-Position Title: Senior ServiceNow Lead – GRC
+**Position Title:** Senior ServiceNow Lead – GRC
 
-Location : Fully Remote (Pakistani nationals preferred)
+**Location**: Fully Remote (Pakistani nationals preferred)
 
-Contract Type : 6-Month Contract
+**Contract Type**: 6-Month Contract
 
 ### Role Overview
 
@@ -66,8 +66,8 @@ Strong leadership, communication, and stakeholder management skills.
 
 Pakistani nationals preferred; other nationalities welcome.
 
-📩 Apply Now
+📩 **Apply Now**
 
 Send your CV to with the job title in the subject line.
 
-Originally posted on Himalayas (https://himalayas.app)
+Originally posted on [Himalayas](https://himalayas.app/)

@@ -27,8 +27,7 @@ frameworks:
   - "ISO 27001"
   - "NIST 800-53"
   - "NIST 800-171"
-languages:
-  - "Rust"
+languages: []
 compensation: "$215,000 - $260,000"
 summary: "Head of Governance, Risk & Compliance and IT Second Front Systems is looking for a hands-on, audit-ready, builder-operator head of Governance, Risk & Compliance and IT to..."
 ---

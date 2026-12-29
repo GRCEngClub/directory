@@ -25,8 +25,7 @@ frameworks:
   - "ISO 27001"
   - "NIST CSF"
   - "NIST RMF"
-languages:
-  - "Rust"
+languages: []
 compensation: "$113,000 - $160,000"
 summary: "Candidates should be able to work East Coast Hours."
 job_posting_schema: false

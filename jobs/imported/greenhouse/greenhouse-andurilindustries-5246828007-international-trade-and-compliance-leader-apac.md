@@ -22,8 +22,7 @@ specializations:
   - "Security Governance"
   - "Cloud Security"
 frameworks: []
-languages:
-  - "Rust"
+languages: []
 compensation: ""
 summary: "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise,..."
 ---

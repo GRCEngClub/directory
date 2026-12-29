@@ -22,8 +22,7 @@ specializations:
   - "Identity & Access Management"
   - "Privacy"
 frameworks: []
-languages:
-  - "Rust"
+languages: []
 compensation: "$99.2K – $181.3K • Offers Equity • Offers Bonus"
 summary: "Why Harvey At Harvey, we’re transforming how legal and professional services operate. By combining frontier agentic AI, an enterprise-grade platform, and deep domain expertise,..."
 ---

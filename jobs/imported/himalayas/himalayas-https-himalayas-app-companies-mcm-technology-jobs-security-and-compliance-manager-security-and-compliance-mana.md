@@ -27,8 +27,7 @@ frameworks:
   - "NIST 800-53"
   - "NIST AI RMF"
   - "CJIS"
-languages:
-  - "Rust"
+languages: []
 compensation: "$130,000 - $160,000"
 summary: "MCM helps law enforcement agencies know that every officer and every unit is ready for duty."
 job_posting_schema: false

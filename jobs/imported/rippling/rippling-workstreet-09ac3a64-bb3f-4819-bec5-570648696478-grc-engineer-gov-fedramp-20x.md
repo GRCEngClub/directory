@@ -31,7 +31,6 @@ languages:
   - "Python"
   - "Terraform"
   - "OPA/Rego"
-  - "Go"
   - "OSCAL"
 compensation: ""
 summary: "About Workstreet At Workstreet , we’re on an exciting journey to help businesses scale securely by designing and implementing cutting-edge security and compliance programs. As a..."

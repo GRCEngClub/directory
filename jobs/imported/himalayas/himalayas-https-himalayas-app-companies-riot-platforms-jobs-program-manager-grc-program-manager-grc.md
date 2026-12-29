@@ -25,8 +25,7 @@ frameworks:
   - "SOC 2"
   - "ISO 27001"
   - "NIST CSF"
-languages:
-  - "Rust"
+languages: []
 compensation: "$115,000 - $145,000"
 summary: "About Riot Platforms Riot’s (NASDAQ: RIOT) vision is to be the world’s most trusted platform for powering and building digital infrastructure."
 job_posting_schema: false

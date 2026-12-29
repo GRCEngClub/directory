@@ -30,8 +30,8 @@ frameworks:
 languages:
   - "Python"
   - "Terraform"
+  - "Go"
   - "OSCAL"
-  - "Rust"
 compensation: "$85,000 - $141,000"
 summary: "About Coalfire Coalfire is on a mission to make the world a safer place by solving our clients’ hardest cybersecurity challenges. We work at the cutting edge of technology to..."
 ---

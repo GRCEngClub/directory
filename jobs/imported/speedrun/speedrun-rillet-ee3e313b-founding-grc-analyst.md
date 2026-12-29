@@ -27,8 +27,7 @@ frameworks:
   - "NIST CSF"
   - "GDPR"
   - "CCPA"
-languages:
-  - "Rust"
+languages: []
 compensation: "$160K – $225K • Offers Equity"
 summary: "What We Do Rillet serves accounting and finance teams, the financial brains of their companies. Our job is to help them run the numbers with impossible speed, accuracy, and..."
 ---

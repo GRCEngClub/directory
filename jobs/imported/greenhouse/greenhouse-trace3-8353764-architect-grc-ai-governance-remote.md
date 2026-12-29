@@ -27,9 +27,8 @@ frameworks:
   - "NIST 800-53"
   - "NIST CSF"
   - "NIST RMF"
-languages:
-  - "Rust"
-compensation: ""
+languages: []
+compensation: "$135,000 - $163,000"
 summary: "Who is Trace3 ? Trace3 is a leading Transformative IT Authority, providing unique technology solutions and consulting services to our clients. Equipped with elite engineering and..."
 ---
 

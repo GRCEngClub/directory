@@ -25,8 +25,7 @@ frameworks:
   - "FedRAMP"
   - "NIST 800-53"
   - "NIST RMF"
-languages:
-  - "Rust"
+languages: []
 compensation: "$84,629 - $124,122"
 summary: "Lumen is the trusted network for the AI‑powered world, connecting people, data, and applications through our expansive fiber network and connected ecosystem."
 job_posting_schema: false

@@ -29,7 +29,7 @@ frameworks:
   - "HIPAA"
 languages:
   - "OSCAL"
-compensation: ""
+compensation: "$189,000 - $244,000"
 summary: "Company Overview IDMe is the next-generation digital identity wallet that simplifies how individuals securely prove their identity online. Consumers can verify their identity with..."
 ---
 

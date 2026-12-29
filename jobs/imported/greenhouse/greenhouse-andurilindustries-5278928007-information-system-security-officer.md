@@ -29,8 +29,7 @@ languages:
   - "Python"
   - "Bash"
   - "PowerShell"
-  - "Rust"
-compensation: ""
+compensation: "$124,000 - $164,000"
 summary: "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise,..."
 ---
 

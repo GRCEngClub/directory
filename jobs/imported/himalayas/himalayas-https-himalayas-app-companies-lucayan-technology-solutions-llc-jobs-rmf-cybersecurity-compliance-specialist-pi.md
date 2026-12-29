@@ -23,8 +23,7 @@ specializations:
   - "Cloud Security"
 frameworks:
   - "NIST RMF"
-languages:
-  - "Rust"
+languages: []
 compensation: ""
 summary: "About Lucayan Technology Solutions LLC At Lucayan Technology Solutions LLC, we deliver secure, innovative solutions in support of national defense and intelligence missions."
 job_posting_schema: false

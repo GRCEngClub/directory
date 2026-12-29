@@ -24,8 +24,7 @@ specializations:
 frameworks:
   - "FedRAMP"
   - "NIST 800-53"
-languages:
-  - "Rust"
+languages: []
 compensation: "$85,910 - $162,890"
 summary: "Overview Baker Tilly is a leading advisory, tax and assurance firm, providing clients with a genuine coast-to-coast and global advantage in major regions of the U."
 job_posting_schema: false

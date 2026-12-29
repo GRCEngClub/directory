@@ -26,9 +26,7 @@ frameworks:
   - "HIPAA"
   - "CCPA"
   - "HITRUST"
-languages:
-  - "OPA/Rego"
-  - "Rust"
+languages: []
 compensation: "$200,000 - $230,000"
 summary: "Pomelo Care is the leading virtual medical practice for women and children, providing care across pregnancy, postpartum, pediatrics, menopause, and perimenopause. We combine..."
 ---

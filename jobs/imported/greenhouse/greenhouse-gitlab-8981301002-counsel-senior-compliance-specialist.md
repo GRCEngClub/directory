@@ -22,8 +22,7 @@ specializations:
   - "Security Governance"
   - "Cloud Security"
 frameworks: []
-languages:
-  - "Rust"
+languages: []
 compensation: ""
 summary: "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security..."
 ---

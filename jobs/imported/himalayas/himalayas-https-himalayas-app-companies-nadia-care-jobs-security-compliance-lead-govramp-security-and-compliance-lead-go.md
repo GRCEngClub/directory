@@ -26,8 +26,7 @@ frameworks:
   - "SOC 2"
   - "NIST 800-53"
   - "HIPAA"
-languages:
-  - "Rust"
+languages: []
 compensation: "$150,000 - $160,000"
 summary: "About Us: The United States has the poorest maternal and birth outcomes of all developed countries with the underserved, Black, Brown, Indigenous communities disproportionately..."
 job_posting_schema: false

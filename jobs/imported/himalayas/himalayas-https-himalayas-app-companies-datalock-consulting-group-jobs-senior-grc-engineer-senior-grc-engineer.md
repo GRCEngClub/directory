@@ -28,7 +28,6 @@ frameworks:
   - "NIST RMF"
 languages:
   - "OSCAL"
-  - "Rust"
 compensation: ""
 summary: "This is a remote position. The Senior GRC Engineer is a seasoned cybersecurity professional responsible for maintaining and advancing the cybersecurity posture of a federal..."
 job_posting_schema: false

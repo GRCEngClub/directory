@@ -24,9 +24,8 @@ specializations:
 frameworks:
   - "NIST 800-53"
   - "NIST RMF"
-languages:
-  - "Rust"
-compensation: ""
+languages: []
+compensation: "$147,000 - $196,000"
 summary: "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise,..."
 ---
 

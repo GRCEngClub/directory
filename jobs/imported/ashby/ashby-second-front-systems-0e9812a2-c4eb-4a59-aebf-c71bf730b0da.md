@@ -23,8 +23,7 @@ specializations:
   - "Cloud Security"
 frameworks:
   - "NIST 800-53"
-languages:
-  - "Rust"
+languages: []
 compensation: "$135,000 - $170,000"
 summary: "Information Systems Security Officer (ISSO) Second Front Systems is looking for a detail-oriented, mission-focused, technically grounded Information Systems Security Officer..."
 ---

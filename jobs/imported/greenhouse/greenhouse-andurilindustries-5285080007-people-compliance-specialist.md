@@ -22,9 +22,8 @@ specializations:
   - "Security Governance"
   - "Audit & Assurance"
 frameworks: []
-languages:
-  - "Rust"
-compensation: ""
+languages: []
+compensation: "$117,000 - $154,000"
 summary: "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise,..."
 ---
 

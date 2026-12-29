@@ -26,8 +26,7 @@ frameworks:
   - "ISO 27001"
   - "HIPAA"
   - "HITRUST"
-languages:
-  - "Rust"
+languages: []
 compensation: "$155,000 - $185,000"
 summary: "What you’ll be part of Garner is on a mission to transform the U."
 job_posting_schema: false

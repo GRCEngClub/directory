@@ -32,7 +32,7 @@ job_posting_schema: false
 noindex: true
 ---
 
-Do you want an opportunity to lead an amazing team of information security professionals?
+**Do you want an opportunity to lead an amazing team of information security professionals?**
 
 ### Does having an impact on how Akamai approaches cyber risk excite you?
 
@@ -46,41 +46,27 @@ In this role you will be at the heart of Akamai's commitment to driving security
 
 As Senior Director of Information Security, you will be responsible for:
 
-- Shaping the vision for FedRAMP compliance for our portfolio of services, products and partnering closely with stakeholders.
-
-- Advising, influencing, and educating the rest of the company on matters of security and U.S. government compliance.
-
-- Bringing experience in information security, risk management, and compliance for cloud environments with deep knowledge in U.S. federal security compliance.
-
-- Facilitating the adoption of changes needed to comply with U.S. cybersecurity regulations, in harmony with cybersecurity regulations across the globe.
-
-- Supporting subject-matter experts in communicating compliance strategy and requirements across the organization
-
-- Building partnerships with the FedRAMP PMO to assist in evolving the FedRAMP program at scale
-
-- Liaising with peer organizations across the industry and the 3PAO
+-   Shaping the vision for FedRAMP compliance for our portfolio of services, products and partnering closely with stakeholders.
+-   Advising, influencing, and educating the rest of the company on matters of security and U.S. government compliance.
+-   Bringing experience in information security, risk management, and compliance for cloud environments with deep knowledge in U.S. federal security compliance.
+-   Facilitating the adoption of changes needed to comply with U.S. cybersecurity regulations, in harmony with cybersecurity regulations across the globe.
+-   Supporting subject-matter experts in communicating compliance strategy and requirements across the organization
+-   Building partnerships with the FedRAMP PMO to assist in evolving the FedRAMP program at scale
+-   Liaising with peer organizations across the industry and the 3PAO
 
 ### Do what you love
 
 To be successful in this role you will:
 
-- Have 12 years of experience and a master's degree or the equivalent work experience
-
-- Have experience with federal security compliance and risk management frameworks (NIST SP 800-53 Rev 5, NIST SP 800-218, and NIST RMF controls).
-
-- Possess a solid foundation in core security domains like secure software development practices, vulnerability management, encryption, networking, and security monitoring.
-
-- Have experience with cybersecurity and overseeing security audits
-
-- Understand complex technical systems, their control and measurement, and with describing the risks within those systems
-
-- Be able to communicate clearly, effectively and persuasively verbally and in writing to technical and business audiences
-
-- Demonstrate sound judgment in both meticulously planned strategic scenarios and rapid-response emergency situations, sometimes simultaneously.
-
-- Be capable of fostering focus and collaborative teamwork among a group of highly skilled, highly independent staff.
-
-- Be able to obtain and maintain a government security clearance
+-   Have 12 years of experience and a master's degree or the equivalent work experience
+-   Have experience with federal security compliance and risk management frameworks (NIST SP 800-53 Rev 5, NIST SP 800-218, and NIST RMF controls).
+-   Possess a solid foundation in core security domains like secure software development practices, vulnerability management, encryption, networking, and security monitoring.
+-   Have experience with cybersecurity and overseeing security audits
+-   Understand complex technical systems, their control and measurement, and with describing the risks within those systems
+-   Be able to communicate clearly, effectively and persuasively verbally and in writing to technical and business audiences
+-   Demonstrate sound judgment in both meticulously planned strategic scenarios and rapid-response emergency situations, sometimes simultaneously.
+-   Be capable of fostering focus and collaborative teamwork among a group of highly skilled, highly independent staff.
+-   Be able to obtain and maintain a government security clearance
 
 ### Work in a way that works for you
 
@@ -90,7 +76,7 @@ Learn what makes Akamai a great place to work
 
 Connect with us on social and see what life at Akamai is like!
 
-We power and protect life online, by solving the toughest challenges, together.
+**We power and protect life online, by solving the toughest challenges, together.**
 
 At Akamai, we're curious, innovative, collaborative and tenacious. We celebrate diversity of thought and we hold an unwavering belief that we can make a meaningful difference. Our teams use their global perspectives to put customers at the forefront of everything they do, so if you are people-centric, you'll thrive here.
 
@@ -98,15 +84,11 @@ At Akamai, we're curious, innovative, collaborative and tenacious. We celebrate 
 
 At Akamai, we will provide you with opportunities to grow, flourish, and achieve great things. Our benefit options are designed to meet your individual needs for today and in the future. We provide benefits surrounding all aspects of your life:
 
-- Your health
-
-- Your finances
-
-- Your family
-
-- Your time at work
-
-- Your time pursuing other endeavors
+-   Your health
+-   Your finances
+-   Your family
+-   Your time at work
+-   Your time pursuing other endeavors
 
 Our benefit plan options are designed to meet your individual needs and budget, both today and in the future.
 
@@ -122,4 +104,4 @@ Are you seeking an opportunity to make a real difference in a company with a glo
 
 Akamai is committed to fair and equitable compensation practices. The base salary for this position ranges from $165,100 - $342,900/year; a candidate’s salary is determined by various factors including, but not limited to, relevant work experience, skills, certifications and location. The compensation package may also include incentive compensation opportunities in the form of annual bonus or incentives, equity awards and an Employee Stock Purchase Plan (ESPP). Akamai provides industry-leading benefits including healthcare, 401K savings plan, company holidays, vacation (in the form of PTO), sick time, family friendly benefits including parental leave and an employee assistance program including a focus on mental and financial wellness; Eligibility requirements apply.
 
-Originally posted on Himalayas (https://himalayas.app)
+Originally posted on [Himalayas](https://himalayas.app/)

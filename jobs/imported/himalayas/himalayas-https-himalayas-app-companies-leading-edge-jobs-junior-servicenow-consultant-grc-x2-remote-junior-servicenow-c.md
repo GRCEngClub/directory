@@ -30,11 +30,11 @@ noindex: true
 
 ### JUNIOR SERVICENOW CONSULTANT – GRC (x2) | REMOTE
 
-Position Title: Junior ServiceNow Consultant – GRC
+**Position Title:** Junior ServiceNow Consultant – GRC
 
-Location : Fully Remote (Pakistani nationals preferred)
+**Location**: Fully Remote (Pakistani nationals preferred)
 
-Contract Type: 6-Month Contract
+**Contract** Type: 6-Month Contract
 
 ### Role Overview
 
@@ -68,8 +68,8 @@ Self-managed and reliable in a fully remote environment.
 
 Pakistani nationals preferred; other nationalities welcome.
 
-📩 Apply Now
+📩 **Apply Now**
 
 Send your CV to with the job title in the subject line.
 
-Originally posted on Himalayas (https://himalayas.app)
+Originally posted on [Himalayas](https://himalayas.app/)

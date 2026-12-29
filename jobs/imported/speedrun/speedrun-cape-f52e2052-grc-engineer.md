@@ -29,7 +29,7 @@ frameworks:
   - "CMMC"
 languages:
   - "Python"
-  - "Rust"
+  - "Go"
 compensation: "$155,000 - $185,000"
 summary: "About Cape Cape is America’s privacy-first mobile carrier. Our mission is to be a force for good in global wireless. Cape was founded in 2022 by people who believe privacy is a..."
 ---

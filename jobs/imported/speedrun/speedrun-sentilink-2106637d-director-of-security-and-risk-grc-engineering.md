@@ -25,8 +25,7 @@ frameworks:
   - "FedRAMP"
   - "SOC 2"
   - "PCI-DSS"
-languages:
-  - "Go"
+languages: []
 compensation: ""
 summary: "SentiLink helps institutions and protects customers by accurately resolving identities and flagging fraud risk. Each day, we verify more than 3 million identities, flagging 150k+..."
 ---

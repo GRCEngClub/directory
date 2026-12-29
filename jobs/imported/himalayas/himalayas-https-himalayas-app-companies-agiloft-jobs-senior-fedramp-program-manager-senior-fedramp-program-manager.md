@@ -24,9 +24,7 @@ specializations:
 frameworks:
   - "FedRAMP"
   - "NIST 800-53"
-languages:
-  - "OPA/Rego"
-  - "Rust"
+languages: []
 compensation: ""
 summary: "As the most trusted global leader in data-first contract lifecycle management (CLM) software, Agiloft helps organizations manage the end-to-end process of proposing, negotiating,..."
 job_posting_schema: false

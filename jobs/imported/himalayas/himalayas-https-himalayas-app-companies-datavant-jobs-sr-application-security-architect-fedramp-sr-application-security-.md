@@ -27,8 +27,7 @@ frameworks:
   - "PCI-DSS"
   - "HIPAA"
   - "HITRUST"
-languages:
-  - "Rust"
+languages: []
 compensation: "$184,000 - $230,000"
 summary: "Datavant is a data platform company and the world’s leader in health data exchange."
 job_posting_schema: false

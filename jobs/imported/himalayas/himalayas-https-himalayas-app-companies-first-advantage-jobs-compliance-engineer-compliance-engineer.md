@@ -24,8 +24,7 @@ specializations:
 frameworks:
   - "SOC 2"
   - "ISO 27001"
-languages:
-  - "Rust"
+languages: []
 compensation: ""
 summary: "Key Responsibilities Compliance Automation & Platform Administration • Serve as a subject matter expert for Drata."
 job_posting_schema: false

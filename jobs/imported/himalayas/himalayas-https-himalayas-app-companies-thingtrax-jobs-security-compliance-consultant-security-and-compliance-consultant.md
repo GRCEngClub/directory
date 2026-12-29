@@ -38,32 +38,21 @@ The Security & Compliance Consultant will be responsible for overseeing and main
 
 ### Key Responsibilities
 
-- Manage SOC 2 compliance, including documentation, control reviews, evidence collection, and audit readiness.
-
-- Conduct regular security audits, assessments, and reviews of company systems and infrastructure.
-
-- Perform threat modelling and security risk assessments to identify potential vulnerabilities and recommend mitigation measures.
-
-- Review and strengthen information security policies, procedures, and controls.
-
-- Oversee security practices relating to cloud infrastructure, applications, access management, and data protection.
-
-- Lead the implementation and ongoing monitoring of endpoint security across company IT machines, ensuring device security, compliance, threat detection, and timely resolution of identified vulnerabilities.
-
-- Identify security gaps and coordinate with relevant teams on remediation.
-
-- Monitor ongoing security risks and provide periodic updates on security and compliance status.
-
-- Support external audits and other security-related compliance requirements.
+-   Manage SOC 2 compliance, including documentation, control reviews, evidence collection, and audit readiness.
+-   Conduct regular security audits, assessments, and reviews of company systems and infrastructure.
+-   Perform threat modelling and security risk assessments to identify potential vulnerabilities and recommend mitigation measures.
+-   Review and strengthen information security policies, procedures, and controls.
+-   Oversee security practices relating to cloud infrastructure, applications, access management, and data protection.
+-   Lead the implementation and ongoing monitoring of endpoint security across company IT machines, ensuring device security, compliance, threat detection, and timely resolution of identified vulnerabilities.
+-   Identify security gaps and coordinate with relevant teams on remediation.
+-   Monitor ongoing security risks and provide periodic updates on security and compliance status.
+-   Support external audits and other security-related compliance requirements.
 
 ### Requirements
 
-- 3-5 years Relevant experience in information security, cybersecurity, and compliance.
+-   3-5 years Relevant experience in information security, cybersecurity, and compliance.
+-   Practical experience with SOC 2, security audits, threat modelling, and risk assessments.
+-   Strong understanding of security frameworks and technical security controls.
+-   Must hold at least one recognised professional security certification before commencing the consultancy engagement.
 
-- Practical experience with SOC 2, security audits, threat modelling, and risk assessments.
-
-- Strong understanding of security frameworks and technical security controls.
-
-- Must hold at least one recognised professional security certification before commencing the consultancy engagement.
-
-Originally posted on Himalayas (https://himalayas.app)
+Originally posted on [Himalayas](https://himalayas.app/)

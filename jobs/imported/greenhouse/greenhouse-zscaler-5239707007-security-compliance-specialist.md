@@ -24,9 +24,8 @@ specializations:
 frameworks:
   - "FedRAMP"
   - "NIST 800-53"
-languages:
-  - "Rust"
-compensation: ""
+languages: []
+compensation: "$118,000 - $148,000"
 summary: "Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile, efficient, resilient, and secure. The Zscaler Zero Trust Exchange platform protects..."
 ---
 

@@ -25,8 +25,7 @@ frameworks:
   - "SOC 2"
   - "ISO 27001"
   - "PCI-DSS"
-languages:
-  - "Rust"
+languages: []
 compensation: ""
 summary: "Why Entersekt Founded over 16 years ago, with more recent investments from Accel-KKR, Entersekt is a leader in digital banking fraud prevention and payment security, including..."
 job_posting_schema: false

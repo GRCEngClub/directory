@@ -26,8 +26,7 @@ frameworks:
   - "ISO 27001"
   - "PCI-DSS"
   - "HIPAA"
-languages:
-  - "Rust"
+languages: []
 compensation: "$134,000 - $202,000"
 summary: "About Vercel: Vercel is the agentic infrastructure company."
 job_posting_schema: false

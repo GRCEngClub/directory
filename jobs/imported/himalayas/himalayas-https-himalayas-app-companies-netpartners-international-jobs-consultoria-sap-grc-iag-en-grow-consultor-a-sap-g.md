@@ -39,16 +39,16 @@ noindex: true
 
 Revisar si les conviene irse con IAG o solo con una restructuración de roles, como una especie de assessment
 
-País de Asignación: Perú
+**País de Asignación:** Perú
 
-Tipo de Proyecto: ASSESSTMENT
+**Tipo de Proyecto:** ASSESSTMENT
 
-Inicio del Proyecto: 2026-09-21
+**Inicio del Proyecto:** 2026-09-21
 
-Duración del Proyecto: A demanda
+**Duración del Proyecto:** A demanda
 
-Modalidad de Trabajo: Remoto
+**Modalidad de Trabajo:** Remoto
 
-Idioma: español
+**Idioma:** español
 
-Originally posted on Himalayas (https://himalayas.app)
+Originally posted on [Himalayas](https://himalayas.app/)

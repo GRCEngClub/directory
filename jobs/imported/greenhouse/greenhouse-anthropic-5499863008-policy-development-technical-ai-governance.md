@@ -22,9 +22,8 @@ specializations:
   - "Cloud Security"
   - "Security Operations"
 frameworks: []
-languages:
-  - "Rust"
-compensation: ""
+languages: []
+compensation: "$265,000 - $295,000"
 summary: "About Anthropic Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole...."
 ---
 

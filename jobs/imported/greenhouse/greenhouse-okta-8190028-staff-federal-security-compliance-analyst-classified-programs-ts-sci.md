@@ -30,8 +30,7 @@ frameworks:
 languages:
   - "Python"
   - "OSCAL"
-  - "Rust"
-compensation: ""
+compensation: "$156,000 - $214,500"
 summary: "Secure Every Identity, from AI to Human Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables..."
 ---
 

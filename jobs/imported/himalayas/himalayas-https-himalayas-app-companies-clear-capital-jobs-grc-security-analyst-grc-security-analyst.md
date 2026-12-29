@@ -27,8 +27,7 @@ frameworks:
   - "ISO 42001"
   - "NIST CSF"
   - "NIST RMF"
-languages:
-  - "Rust"
+languages: []
 compensation: "$114,000 - $139,000"
 summary: "As a GRC Security Analyst, you will serve as a fully qualified, experienced professional responsible for ensuring Clear Capital adheres to all relevant security standards,..."
 job_posting_schema: false

@@ -23,8 +23,7 @@ specializations:
   - "Audit & Assurance"
 frameworks:
   - "NIST AI RMF"
-languages:
-  - "Go"
+languages: []
 compensation: ""
 summary: "Why Keyrus, Why Now! Keyrus is an international group of 3,000 experts across 30 countries, built on a single conviction: AI does not transform businesses."
 job_posting_schema: false

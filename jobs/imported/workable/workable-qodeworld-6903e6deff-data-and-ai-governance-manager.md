@@ -27,44 +27,43 @@ frameworks:
   - "GDPR"
 languages:
   - "SQL"
-  - "Rust"
 compensation: ""
 summary: "1 - Job Description The role is responsible for establishing, operating, and continuously improving the bank’s Data & AI Governance Framework , ensuring that data and AI assets..."
 ---
 
-1 - Job Description
+**1 - Job Description**
 
-The role is responsible for establishing, operating, and continuously improving the bank’s Data & AI Governance Framework , ensuring that data and AI assets are trusted, secured, compliant, high ‑ quality, and used ethically .
+The role is responsible for establishing, operating, and continuously improving the bank’s **Data & AI Governance Framework**, ensuring that data and AI assets are **trusted, secured, compliant, high**‑**quality, and used ethically**.
 
 This position plays a crucial part in enabling data‑driven decision-making, regulatory compliance (SBV, GDPR‑equivalent, internal policies), and safe adoption of AI across the bank.
 
-2 - Key Responsibilities
+**2 - Key Responsibilities**
 
-A. Data Governance
+**A. Data Governance**
 
-Develop and maintain the bank’s Data Governance Framework , policies, and standards (data quality, metadata, data privacy, data lifecycle, model governance).
+Develop and maintain the bank’s **Data Governance Framework**, policies, and standards (data quality, metadata, data privacy, data lifecycle, model governance).
 
-Define data ownership, stewardship, and accountability across business units.
+Define **data ownership, stewardship, and accountability** across business units.
 
-Establish and operate Data Governance Council / Data Steward Community .
+Establish and operate **Data Governance Council / Data Steward Community**.
 
-Manage and ensure compliance with SBV regulations , internal audit requirements, and relevant international standards (e.g., Basel, ISO 27001, BCBS239).
+Manage and ensure compliance with **SBV regulations**, internal audit requirements, and relevant international standards (e.g., Basel, ISO 27001, BCBS239).
 
 Lead data risk assessments and support remediation plans.
 
-B. Data Stewardship
+**B. Data Stewardship**
 
-Coordinate with business data stewards to ensure consistent and accurate data definitions, business glossaries, and data catalogs .
+Coordinate with business data stewards to ensure consistent and accurate **data definitions, business glossaries, and data catalogs**.
 
-Monitor and remediate data quality issues , working closely with IT and business teams.
+Monitor and remediate **data quality issues**, working closely with IT and business teams.
 
 Oversee critical data elements (CDEs) for key domains such as customer, credit, risk, finance, AML/KYC.
 
-Provide subject‑matter expertise on data lineage, metadata management, and master data management (MDM) .
+Provide subject‑matter expertise on **data lineage, metadata management, and master data management (MDM)**.
 
-C. Data Management
+**C. Data Management**
 
-Define requirements and quality standards for data architecture, data integration, data lakes/warehouses , and analytical platforms.
+Define requirements and quality standards for **data architecture, data integration, data lakes/warehouses**, and analytical platforms.
 
 Partner with IT to ensure data platforms meet governance and regulatory needs.
 
@@ -72,17 +71,17 @@ Support enterprise data initiatives: data migration, data cleansing, data qualit
 
 Monitor data SLAs, data usage, retention, and lifecycle management.
 
-D. AI Governance
+**D. AI Governance**
 
-Develop and enforce AI governance frameworks , ensuring responsible, transparent, and accountable use of AI/ML models.
+Develop and enforce **AI governance frameworks**, ensuring responsible, transparent, and accountable use of AI/ML models.
 
-Define processes for model documentation, explainability, validation, bias detection, and monitoring .
+Define processes for **model documentation, explainability, validation, bias detection, and monitoring**.
 
 Collaborate with Risk, Compliance, and IT to ensure all AI/ML models follow regulatory expectations and ethical guidelines.
 
 Support deployment of generative AI, RPA, and machine learning use cases across the bank.
 
-E. Compliance & Risk Management
+**E. Compliance & Risk Management**
 
 Align with SBV regulations (e.g., data privacy, information security, reporting standards).
 
@@ -90,7 +89,7 @@ Ensure proper classification and handling of sensitive, confidential, and person
 
 Drive internal audits, compliance reviews, and regulatory reporting for data & AI.
 
-F. Stakeholder Management & Enablement
+**F. Stakeholder Management & Enablement**
 
 Act as the bridge between IT, business units, risk, compliance, and senior management.
 
@@ -98,15 +97,15 @@ Conduct training and awareness programs on data literacy, AI ethics, and governa
 
 Promote a data‑driven culture and responsible AI adoption across the organization.
 
-3 - Requirements
+**3 - Requirements**
 
-Education
+**Education**
 
 Bachelor’s degree in Information Technology, Data Science, Business Administration, or related fields.
 
 Master’s degree is a plus.
 
-Experience
+**Experience**
 
 5–10+ years in data governance, data management, analytics, or related roles.
 
@@ -114,7 +113,7 @@ Experience in financial services or banking is strongly preferred.
 
 Familiarity with banking regulations (SBV), consumer data protection, Basel frameworks.
 
-Technical Skills
+**Technical Skills**
 
 Strong knowledge of:
 

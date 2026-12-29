@@ -23,8 +23,7 @@ specializations:
   - "Audit & Assurance"
 frameworks:
   - "NIST RMF"
-languages:
-  - "Rust"
+languages: []
 compensation: "$129,000 - $241,000"
 summary: "About Definitive Healthcare: At Definitive Healthcare, our mission is simple: to connect with the real people who make healthcare happen."
 job_posting_schema: false

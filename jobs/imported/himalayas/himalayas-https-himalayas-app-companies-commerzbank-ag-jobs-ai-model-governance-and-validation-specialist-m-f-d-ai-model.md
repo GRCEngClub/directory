@@ -26,7 +26,6 @@ frameworks:
 languages:
   - "Python"
   - "SQL"
-  - "Rust"
 compensation: ""
 summary: "📢 Join our team as an AI Model Governance and Validation Specialist(m/f/d)!"
 job_posting_schema: false

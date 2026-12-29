@@ -29,6 +29,7 @@ languages:
   - "Python"
   - "Terraform"
   - "Bash"
+  - "Go"
 compensation: ""
 summary: "About Us At Armadin, we're a group of engineers, researchers, and security researchers on a mission to redefine what proactive security can do in the AI era. Cyberattacks are..."
 ---

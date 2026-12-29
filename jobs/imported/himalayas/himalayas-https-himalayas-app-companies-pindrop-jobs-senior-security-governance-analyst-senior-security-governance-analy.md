@@ -29,7 +29,6 @@ frameworks:
   - "PCI-DSS"
 languages:
   - "Python"
-  - "Rust"
 compensation: "$105,000 - $127,000"
 summary: "Who We Are Pindrop is a cybersecurity company delivering continuous identity verification across voice, video, and digital interactions."
 job_posting_schema: false

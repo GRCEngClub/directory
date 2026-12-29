@@ -22,8 +22,7 @@ specializations:
   - "Audit & Assurance"
   - "Identity & Access Management"
 frameworks: []
-languages:
-  - "Rust"
+languages: []
 compensation: ""
 summary: "Échelle salariale : 50 000$ - 80 000$ English description follows Le côté brillant de l'hypothèque nesto est le chef de file du financement hypothécaire résidentiel numérique au..."
 ---

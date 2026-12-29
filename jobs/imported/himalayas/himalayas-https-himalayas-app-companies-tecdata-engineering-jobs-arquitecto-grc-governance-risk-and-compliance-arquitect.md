@@ -36,30 +36,30 @@ Buscamos un Arquitecto GRC (Governance, Risk, and Compliance)
 
 ### Responsabilidades clave:
 
-- ### Diseño de la Arquitectura GRC
+1.  ### Diseño de la Arquitectura GRC
 
 ○ Evaluar la madurez actual del modelo GRC y definir un plan maestro de implementación.
 
 ○ Diseñar la arquitectura de procesos y tecnología para integrar el gobierno corporativo, la gestión de riesgos y el cumplimiento normativo.
 
-- ### Gestión de Riesgos
+1.  ### Gestión de Riesgos
 
 ○ Desarrollar e implementar un marco de gestión de riesgos alineado con estándares como ISO 31000, ISO 27005 o NIST.
 
 ○Mantener un registro de riesgos y planes de mitigación actualizados.
 
-- ### Cumplimiento y Auditoría
+1.  ### Cumplimiento y Auditoría
 
 ○ Asegurar la conformidad con regulaciones aplicables (GDPR, SOX, HIPAA, PCI-DSS, entre otras según el sector).
 
 ○ Coordinar auditorías internas y externas, garantizando la disponibilidad de evidencia y reportes claros.
 
-- ### Automatización y Herramientas GRC
+1.  ### Automatización y Herramientas GRC
 
 ○ Integrar flujos de trabajo automatizados para monitoreo continuo y reporting.
 
-- ### Capacitación y Cultura
+1.  ### Capacitación y Cultura
 
 ○ Diseñar y entregar programas de concientización sobre gobernanza, riesgo y cumplimiento.
 
-Originally posted on Himalayas (https://himalayas.app)
+Originally posted on [Himalayas](https://himalayas.app/)

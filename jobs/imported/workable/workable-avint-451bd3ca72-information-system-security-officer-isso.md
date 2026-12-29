@@ -29,7 +29,7 @@ summary: "Avint is seeking a dedicated Information System Security Officer (ISSO
 
 Avint is seeking a dedicated Information System Security Officer (ISSO) to support a critical government contract. In this role, you will maintain the operational security posture of information systems and enclaves by proposing, implementing, and enforcing information assurance policies and methodologies. Your core responsibilities include performing day-to-day security operations, managing configuration changes, conducting vulnerability and risk assessments, and evaluating security solutions for classified environments. You will also prepare and review essential security documentation, such as System Security Plans (SSPs), Risk Assessment Reports, and Assessment & Authorization (A&A) / Certification and Accreditation (C&A) packages
 
-Requirements
+**Requirements**
 
 ## Requirements & Capabilities
 
@@ -75,7 +75,7 @@ Requirements
 
 ## Qualifications
 
-· Clearance: Must be US citizen (without dual citizen) with Top Secret with SCI eligibility (TS/SCI); additionally, must be willing to submit to Full Scope Polygraph
+· Clearance: **Must be US citizen (without dual citizen) with Top Secret with SCI eligibility (TS/SCI); additionally, must be willing to submit to Full Scope Polygraph**
 
 · Experience: 6+ years of experience as an ISSO on programs and contracts of similar scope, type, and complexity is required. Experience must include at least two (2) of the following areas: knowledge of current security tools, hardware/software security implementation, communication protocols, and encryption techniques/tools.
 
@@ -85,6 +85,6 @@ Requirements
 
 Salary: 160,000-190,000 and eligible for performance incentives.
 
-Benefits
+**Benefits**
 
 Joining Avint is a win-win proposition! You will feel the personal touch of a small business and receive BIG business benefits, from competitive salaries, full health insurance, generous time off, and observation of federal holidays. Additionally, we encourage every Avint employee to further their professional development. To assist you in achieving your goals, we offer reimbursement for courses, exams, and tuition. Interested in a class, conference, program, or degree? Avint will invest in YOU and your professional development!

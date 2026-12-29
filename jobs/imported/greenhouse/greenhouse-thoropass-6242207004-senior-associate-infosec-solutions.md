@@ -26,9 +26,7 @@ frameworks:
   - "PCI-DSS"
   - "HIPAA"
   - "HITRUST"
-languages:
-  - "OPA/Rego"
-  - "Rust"
+languages: []
 compensation: ""
 summary: "Working at Thoropass At Thoropass, we are revolutionizing the compliance and audit industry by integrating cutting-edge AI technology with expert human insight. Our team is..."
 ---

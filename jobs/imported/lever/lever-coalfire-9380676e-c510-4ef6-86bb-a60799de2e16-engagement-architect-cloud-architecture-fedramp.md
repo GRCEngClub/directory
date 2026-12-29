@@ -28,7 +28,6 @@ frameworks:
   - "HITRUST"
 languages:
   - "OSCAL"
-  - "Rust"
 compensation: "$89,000 - $149,000"
 summary: "About Coalfire Coalfire is on a mission to make the world a safer place by solving our clients’ hardest cybersecurity challenges. We work at the cutting edge of technology to..."
 ---

@@ -29,21 +29,21 @@ job_posting_schema: false
 noindex: true
 ---
 
-Make Your Mark as a GRC Manager at SafePaaS (https://himalayas.app/companies/safepaas)
+Make Your Mark as a GRC Manager at [SafePaaS](https://himalayas.app/companies/safepaas)
 
 Read on to discover why this is your next big career move…
 
-### Why SafePaaS (https://himalayas.app/companies/safepaas)?
+### Why [SafePaaS](https://himalayas.app/companies/safepaas)?
 
-At SafePaaS (https://himalayas.app/companies/safepaas), every team member is more than just a cog in the machine—you’re a catalyst for innovation and impact. As our GRC Manager, you’ll be delivering GRC, ERM, Audit Management and Advanced ERP Controls Management Professional Services as required by SafePaaS (https://himalayas.app/companies/safepaas)’s client. Successfully complete key project mile stones such as scope audit projects, document business processes, identify risks and controls. Design audit test procedures and asses controls as required. Streamline and Automate GRC processes for SafePaaS (https://himalayas.app/companies/safepaas)’s clients to maximize ROI. Additionally, perform project management functions.
+At [SafePaaS](https://himalayas.app/companies/safepaas), every team member is more than just a cog in the machine—you’re a catalyst for innovation and impact. As our GRC Manager, you’ll be delivering GRC, ERM, Audit Management and Advanced ERP Controls Management Professional Services as required by [SafePaaS](https://himalayas.app/companies/safepaas)’s client. Successfully complete key project mile stones such as scope audit projects, document business processes, identify risks and controls. Design audit test procedures and asses controls as required. Streamline and Automate GRC processes for [SafePaaS](https://himalayas.app/companies/safepaas)’s clients to maximize ROI. Additionally, perform project management functions.
 
 ### RESPONSIBILITIES:
 
 Deliver project plan and manage resources and progress to the project plan
 
-Perform GRC technical and functional duties as required by SafePaaS (https://himalayas.app/companies/safepaas) clients.
+Perform GRC technical and functional duties as required by [SafePaaS](https://himalayas.app/companies/safepaas) clients.
 
-Setup internal controls environment based on SafePaaS (https://himalayas.app/companies/safepaas) client requirements
+Setup internal controls environment based on [SafePaaS](https://himalayas.app/companies/safepaas) client requirements
 
 ### Perform risk assessments
 
@@ -81,20 +81,16 @@ Recognize and communicate opportunities to sell 'add-on' work to client
 
 ### Contribute to a positive team attitude
 
-Contribute to SafePaaS (https://himalayas.app/companies/safepaas) Insight research to maintain thought leadership in the GRC area.
+Contribute to [SafePaaS](https://himalayas.app/companies/safepaas) Insight research to maintain thought leadership in the GRC area.
 
 ### QUALIFICATIONS:
 
-- Possess excellent oral and written communication skills.
+-   Possess excellent oral and written communication skills.
+-   Acquired a minimum of 10 years industry experience.
+-   Have managed at least 5 ERP, GRC, Audit, or Controls implementation engagements
+-   Ability to interact with management to make recommendations and to deliver information reports.
+-   Five to Ten years of Internal Controls management and audit experience required. Professional certifications such as CPA, CA, CIA, CISA, or CFE preferred
 
-- Acquired a minimum of 10 years industry experience.
+[SafePaaS](https://himalayas.app/companies/safepaas) is an equal opportunity employer and we are committed to diversity and inclusion in the workplace. We prohibit discrimination and harassment of any kind based on race, color, sex, religion, sexual orientation, national origin, disability, genetic information, pregnancy, or any other protected characteristic as outlined by federal, state, or local laws.
 
-- Have managed at least 5 ERP, GRC, Audit, or Controls implementation engagements
-
-- Ability to interact with management to make recommendations and to deliver information reports.
-
-- Five to Ten years of Internal Controls management and audit experience required. Professional certifications such as CPA, CA, CIA, CISA, or CFE preferred
-
-SafePaaS (https://himalayas.app/companies/safepaas) is an equal opportunity employer and we are committed to diversity and inclusion in the workplace. We prohibit discrimination and harassment of any kind based on race, color, sex, religion, sexual orientation, national origin, disability, genetic information, pregnancy, or any other protected characteristic as outlined by federal, state, or local laws.
-
-Originally posted on Himalayas (https://himalayas.app)
+Originally posted on [Himalayas](https://himalayas.app/)

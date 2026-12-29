@@ -27,8 +27,7 @@ frameworks:
   - "ISO 27001"
   - "ISO 42001"
   - "NIST 800-53"
-languages:
-  - "Rust"
+languages: []
 compensation: ""
 summary: "About Workstreet At Workstreet, we’re on an exciting journey to help businesses scale securely by designing and implementing cutting-edge security and compliance programs. As a..."
 ---

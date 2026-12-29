@@ -26,8 +26,7 @@ frameworks:
   - "NIST CSF"
   - "PCI-DSS"
   - "HITRUST"
-languages:
-  - "Rust"
+languages: []
 compensation: ""
 summary: "Director Cybersecurity Risk and Assurance Are you looking for a rewarding career with top-notch benefits?"
 job_posting_schema: false

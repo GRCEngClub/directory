@@ -27,8 +27,7 @@ frameworks:
   - "NIST RMF"
   - "PCI-DSS"
   - "HIPAA"
-languages:
-  - "Rust"
+languages: []
 compensation: "$134,000 - $202,000"
 summary: "About Vercel: Vercel is the agentic infrastructure company, freeing people and agents to ship what's next. For more than a decade we've helped builders move from idea to..."
 ---

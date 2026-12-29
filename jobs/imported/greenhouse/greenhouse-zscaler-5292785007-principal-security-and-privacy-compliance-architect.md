@@ -27,9 +27,8 @@ frameworks:
   - "ISO 42001"
   - "NIST 800-53"
   - "NIST AI RMF"
-languages:
-  - "Rust"
-compensation: ""
+languages: []
+compensation: "$196,000 - $245,000"
 summary: "Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile, efficient, resilient, and secure. The Zscaler Zero Trust Exchange platform protects..."
 ---
 

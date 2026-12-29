@@ -27,9 +27,8 @@ frameworks:
   - "ISO 42001"
   - "NIST CSF"
   - "NIST AI RMF"
-languages:
-  - "Rust"
-compensation: "$160K – $190K • Offers Equity"
+languages: []
+compensation: "$170K – $220K • Offers Equity"
 summary: "Applied Intuition, Inc. is powering the future of physical AI. Founded in 2017 and now valued at $15 billion, the Silicon Valley company is creating the digital infrastructure..."
 ---
 

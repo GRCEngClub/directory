@@ -24,8 +24,7 @@ specializations:
 frameworks:
   - "NIST 800-53"
   - "NIST RMF"
-languages:
-  - "Rust"
+languages: []
 compensation: "$65,000 - $75,000"
 summary: "About APTNEXUS Since our founding 2012, APTNEXUS has empowered federal agencies and commercial enterprises to navigate the complexities of the digital landscape."
 job_posting_schema: false

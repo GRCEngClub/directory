@@ -24,9 +24,8 @@ specializations:
 frameworks:
   - "SOC 2"
   - "ISO 27001"
-languages:
-  - "Rust"
-compensation: ""
+languages: []
+compensation: "$255,000 - $270,000"
 summary: "About Anthropic Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole...."
 ---
 

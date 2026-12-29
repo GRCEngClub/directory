@@ -22,9 +22,8 @@ specializations:
   - "Audit & Assurance"
   - "Identity & Access Management"
 frameworks: []
-languages:
-  - "Rust"
-compensation: ""
+languages: []
+compensation: "$80,000 - $110,000"
 summary: "At Two Six Technologies, we build, deploy, and implement innovative products that solve the world’s most complex challenges today. Through unrivaled collaboration and unwavering..."
 ---
 

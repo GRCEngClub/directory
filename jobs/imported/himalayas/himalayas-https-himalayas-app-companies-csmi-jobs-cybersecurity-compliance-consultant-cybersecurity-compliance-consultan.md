@@ -27,8 +27,7 @@ frameworks:
   - "PCI-DSS"
   - "HIPAA"
   - "CMMC"
-languages:
-  - "Rust"
+languages: []
 compensation: ""
 summary: "This is a remote position. Job Title:Cybersecurity Compliance Consultant Location: East Coast/West Coast preferred (Frequent Travel Required) Job Type: Full Time Reports To:..."
 job_posting_schema: false
