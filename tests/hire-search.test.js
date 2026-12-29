@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { eleventyComputed: { hireWorkModes } } = require("../engineers/engineers.11tydata");
 const { createHireSearch } = require("../site/assets/js/search");
+const { returnPosition } = require("../site/assets/js/directory-search");
 
 function candidate(name, role, where, details = {}) {
   const workModes = hireWorkModes({ hire_now: { role, where } });
@@ -46,14 +47,29 @@ test("the Remote choice requires an explicit positive work preference", () => {
   assert.deepEqual(hireWorkModes({ location: "Remote" }), []);
   assert.deepEqual(hireWorkModes({ hire_now: { where: "Remote" } }), []);
   const locations = [
-    "Austin or REMOTE", "Remote, Canada", "Remote",
+    "Austin or REMOTE", "Remote, Canada", "Remote", "Working remotely", "London or remotely",
     undefined, "Raleigh, NC", "No remote", "Non-remote", "Remote not available",
-    "Not open to remote", "Remote is not an option"
+    "Not open to remote", "Remote is not an option", "Not remotely", "Not open to working remotely",
+    "Cannot work remotely", "Working remotely is not an option"
   ];
   const search = createHireSearch(locations.map(where => candidate("Alex", "Analyst", where)));
-  const expected = [0, 1, 2];
+  const expected = [0, 1, 2, 3, 4];
   assert.deepEqual(search({ filters: { workModes: ["remote"] } }), expected);
   assert.deepEqual(search({ location: "Remote" }), expected);
+  assert.deepEqual(search({ query: "Remote" }), expected);
+});
+
+test("returning from a shared profile only restores the originating listing and search", () => {
+  const profile = "https://example.com/engineers/adele-grc/";
+  const saved = { from: "/hire/?q=risk", to: profile, y: 460 };
+  assert.equal(returnPosition(saved, saved.from, profile), 460);
+  assert.equal(returnPosition(saved, "/", profile), null);
+  assert.equal(returnPosition(saved, "/hire/", profile), null);
+  assert.equal(returnPosition(saved, saved.from, profile + "other/"), null);
+  assert.equal(returnPosition(null, saved.from, profile), null);
+  const engineers = { from: "/", to: profile, y: 0 };
+  assert.equal(returnPosition(engineers, "/hire/", profile), null);
+  assert.equal(returnPosition(engineers, "/", profile), 0);
 });
 
 test("Hire now combines preferences with skill alternatives and keeps role sorting stable", () => {

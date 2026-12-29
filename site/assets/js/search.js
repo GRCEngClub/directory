@@ -35,7 +35,7 @@
     var groups = readGroups(data, hireGroups);
     var location = data.hireLocation || "";
     // Keep typed searches consistent with the checkbox for "no remote" listings.
-    if (!groups.workModes.includes("remote")) location = location.replace(/\bremote\b/gi, "");
+    if (!groups.workModes.includes("remote")) location = location.replace(/\bremote(?:ly)?\b/gi, "");
     return {
       fields: [data.name, data.hireRole, data.github],
       role: data.hireRole || "",

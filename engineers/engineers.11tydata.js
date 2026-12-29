@@ -33,9 +33,9 @@ function buildSeoTitle(data) {
 // Only the opt-in's preferred location describes where someone wants to work.
 // The general profile location may describe a different, current arrangement.
 function hireWorkModes(data) {
-  const where = String(data.hire_now?.where || "");
+  const where = String(data.hire_now?.where || "").replace(/\b(?:work(?:ing)?\s+)?remotely\b/gi, "remote");
   if (!data.hire_now?.role || !/\bremote\b/i.test(where)) return [];
-  if (/\b(?:no|not|non|except|excluding)[\s-]+(?:(?:open to|fully)\s+)?remote\b/i.test(where)) return [];
+  if (/\b(?:no|not|non|except|excluding|cannot|can't)[\s-]+(?:(?:open to|fully)\s+)?remote\b/i.test(where)) return [];
   if (/\bremote\s+(?:is\s+)?(?:not|unavailable)\b/i.test(where)) return [];
   return ["Remote"];
 }
