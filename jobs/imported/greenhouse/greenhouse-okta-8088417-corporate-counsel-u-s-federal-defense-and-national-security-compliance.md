@@ -29,38 +29,58 @@ compensation: ""
 summary: "Secure Every Identity, from AI to Human Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables..."
 ---
 
-&lt;div class="content-intro"&gt;&lt;p&gt;&lt;strong&gt;Secure Every Identity, from AI to Human&lt;br&gt;&lt;br&gt;&lt;/strong&gt;Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. This work requires a relentless drive to solve complex challenges with real-world stakes. We are looking for builders and owners who operate with speed and urgency and execute with excellence.&lt;br&gt;&lt;br&gt;This is an opportunity to do career-defining work. We're all in on this mission. If you are too, let's talk.&lt;/p&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Role Overview&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;As Corporate Counsel on Okta’s Public Sector and Regulated Products Legal Team, you will serve as the front-line legal counsel enabling Okta’s identity and access management (IAM) solutions to operate within the most sensitive U.S. federal, defense, and intelligence environments. You will embed directly with Product, Engineering, Security, and Go-To-Market teams to guide new cloud and AI capabilities through rigorous authorization frameworks—including FedRAMP High, GovRAMP, and DoD Impact Level 5 (IL5) as well as Secret and Top Secret enclaves.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;What You’ll Do&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Architect Regulated Product Launches:&lt;/strong&gt; Embed with engineering, security, and compliance teams from product conception through deployment to navigate FedRAMP High, DoD Cloud Computing SRG (IL5), and classified delivery requirements.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Federal Regulatory Strategy:&lt;/strong&gt; Serve as Okta’s frontline legal contact on U.S. government cloud policies, cybersecurity mandates, and emerging regulatory standards, translating complex compliance rules into actionable product requirements.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Drive Pragmatic Risk Mitigation:&lt;/strong&gt; Counsel leadership and sales teams on Federal Acquisition Regulation (FAR) and Defense Federal Acquisition Regulation Supplement (DFARS) obligations, balancing commercial velocity with strict public-sector compliance.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Modernize Legal Workflows:&lt;/strong&gt; Leverage AI tools and scalable legal operations frameworks to streamline regulatory assessments and cross-functional review cycles.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;strong&gt;What We’re Looking For&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Legal Foundation:&lt;/strong&gt; J.D. from an accredited law school with active Bar admission in good standing, plus 5+ years of legal practice.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Public Sector &amp; Cloud Authorization Depth:&lt;/strong&gt; At least 2+ years of direct experience advising SaaS or cloud infrastructure companies on U.S. federal compliance, specifically FedRAMP authorizations, DoD CCSRG (IL5), FAR, and DFARS.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Product &amp; Technical Fluency:&lt;/strong&gt; Proven track record partnering with engineering and security teams on cloud architecture, SaaS business models, or classified product delivery.&nbsp;&lt;/li&gt;
-&lt;ul&gt;
-&lt;li&gt;Military JAG / federal civilian agency attorney-advisor background is a strong plus.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;li&gt;&lt;strong&gt;Autonomous Judgment:&lt;/strong&gt; Demonstrated ability to resolve novel legal questions of first impression independently, delivering clear, business-enabling guidance under tight deadlines.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Security Clearance:&lt;/strong&gt; U.S. Citizenship and an active &lt;strong&gt;Top Secret&lt;/strong&gt; security clearance or ability to obtain/maintain a TS clearance.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;strong&gt;Why Join Us&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;High-Impact Mission:&lt;/strong&gt; Directly shape how federal agencies, the DoD and IC entities adopt identity security.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Builder Culture:&lt;/strong&gt; Join a lean, high-trust legal team where you own end-to-end regulatory strategy rather than sitting in a siloed review queue.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Flexibility &amp; Ownership:&lt;/strong&gt; Operate in a remote-friendly environment with direct access to senior product and security leadership.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&nbsp;&lt;/p&gt;
-&lt;p&gt;P24911_3504358&lt;/p&gt;
-&lt;p&gt;&nbsp;&lt;/p&gt;&lt;div class="content-pay-transparency"&gt;&lt;div class="pay-input"&gt;&lt;div class="description"&gt;&lt;p&gt;Below is the annual base salary range for candidates located in California (excluding San Francisco Bay Area), Colorado, Illinois, New York and Washington. Your actual base salary will depend on factors such as your skills, qualifications, experience, and work location. In addition, Okta offers equity (where applicable), bonus, and benefits, including health, dental and vision insurance, 401(k), flexible spending account, and paid leave (including PTO and parental leave) in accordance with our applicable plans and policies. To learn more about our Total Rewards program please visit:&lt;a href="https://rewards.okta.com/us"&gt; https://rewards.okta.com/us&lt;/a&gt;.&nbsp;&nbsp;&nbsp;&lt;/p&gt;&lt;/div&gt;&lt;div class="title"&gt;The annual base salary range for this position for candidates located in California (excluding San Francisco Bay Area), Colorado, Illinois, New York, and Washington is between:&lt;/div&gt;&lt;div class="pay-range"&gt;&lt;span&gt;$180,000&lt;/span&gt;&lt;span class="divider"&gt;&mdash;&lt;/span&gt;&lt;span&gt;$248,000 USD&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="content-conclusion"&gt;&lt;p&gt;&lt;strong&gt;The Okta Experience&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href="http://rewards.okta.com"&gt;Supporting Your Well-Being&lt;/a&gt;&nbsp;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://www.okta.com/company/okta-for-good/"&gt;Driving Social Impact&nbsp;&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://www.okta.com/company/talent-connection-community/"&gt;Developing Talent and Fostering Connection + Community&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;We are intentional about connection. Our global community, spanning over 20 offices worldwide, is united by a drive to innovate. Your journey begins with an immersive, in-person onboarding experience designed to accelerate your impact and connect you to our mission and team from day one.&lt;br&gt;&lt;br&gt;Okta is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, ancestry, marital status, age, physical or mental disability, or status as a protected veteran. We also consider for employment qualified applicants with arrest and convictions records, consistent with applicable laws.&lt;br&gt;&lt;br&gt;If reasonable accommodation is needed to complete any part of the job application, interview process, or onboarding please&nbsp;&lt;a href="https://docs.google.com/forms/d/1EfiEYZrIyhA2X4Fijk0R3RKYOzNoS3wtvyM4nhbZnXE/edit"&gt;use this Form&lt;/a&gt; to request an accommodation.&lt;br&gt;&lt;br&gt;Notice for New York City Applicants &amp; Employees: Okta may use Automated Employment Decision Tools (AEDT), as defined by New York City Local Law 144, that use artificial intelligence, machine learning, or other automated processes to assist in our recruitment and hiring process. In accordance with NYC Local Law 144, if you are an applicant or employee residing in New York City, please&nbsp;&lt;a href="https://talent.okta.com/new-york-city-aedt-notice.html"&gt;click here&lt;/a&gt; to view our full NYC AEDT Notice.&lt;/p&gt;&lt;/div&gt;
+**Secure Every Identity, from AI to Human**
+
+Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. This work requires a relentless drive to solve complex challenges with real-world stakes. We are looking for builders and owners who operate with speed and urgency and execute with excellence.
+
+This is an opportunity to do career-defining work. We're all in on this mission. If you are too, let's talk.
+
+**Role Overview**
+
+As Corporate Counsel on Okta’s Public Sector and Regulated Products Legal Team, you will serve as the front-line legal counsel enabling Okta’s identity and access management (IAM) solutions to operate within the most sensitive U.S. federal, defense, and intelligence environments. You will embed directly with Product, Engineering, Security, and Go-To-Market teams to guide new cloud and AI capabilities through rigorous authorization frameworks—including FedRAMP High, GovRAMP, and DoD Impact Level 5 (IL5) as well as Secret and Top Secret enclaves.
+
+**What You’ll Do**
+
+-   **Architect Regulated Product Launches:** Embed with engineering, security, and compliance teams from product conception through deployment to navigate FedRAMP High, DoD Cloud Computing SRG (IL5), and classified delivery requirements.
+-   **Federal Regulatory Strategy:** Serve as Okta’s frontline legal contact on U.S. government cloud policies, cybersecurity mandates, and emerging regulatory standards, translating complex compliance rules into actionable product requirements.
+-   **Drive Pragmatic Risk Mitigation:** Counsel leadership and sales teams on Federal Acquisition Regulation (FAR) and Defense Federal Acquisition Regulation Supplement (DFARS) obligations, balancing commercial velocity with strict public-sector compliance.
+-   **Modernize Legal Workflows:** Leverage AI tools and scalable legal operations frameworks to streamline regulatory assessments and cross-functional review cycles.
+
+**What We’re Looking For**
+
+-   **Legal Foundation:** J.D. from an accredited law school with active Bar admission in good standing, plus 5+ years of legal practice.
+-   **Public Sector & Cloud Authorization Depth:** At least 2+ years of direct experience advising SaaS or cloud infrastructure companies on U.S. federal compliance, specifically FedRAMP authorizations, DoD CCSRG (IL5), FAR, and DFARS.
+-   **Product & Technical Fluency:** Proven track record partnering with engineering and security teams on cloud architecture, SaaS business models, or classified product delivery.
+
+-   Military JAG / federal civilian agency attorney-advisor background is a strong plus.
+
+-   **Autonomous Judgment:** Demonstrated ability to resolve novel legal questions of first impression independently, delivering clear, business-enabling guidance under tight deadlines.
+-   **Security Clearance:** U.S. Citizenship and an active **Top Secret** security clearance or ability to obtain/maintain a TS clearance.
+
+**Why Join Us**
+
+-   **High-Impact Mission:** Directly shape how federal agencies, the DoD and IC entities adopt identity security.
+-   **Builder Culture:** Join a lean, high-trust legal team where you own end-to-end regulatory strategy rather than sitting in a siloed review queue.
+-   **Flexibility & Ownership:** Operate in a remote-friendly environment with direct access to senior product and security leadership.
+
+P24911\_3504358
+
+Below is the annual base salary range for candidates located in California (excluding San Francisco Bay Area), Colorado, Illinois, New York and Washington. Your actual base salary will depend on factors such as your skills, qualifications, experience, and work location. In addition, Okta offers equity (where applicable), bonus, and benefits, including health, dental and vision insurance, 401(k), flexible spending account, and paid leave (including PTO and parental leave) in accordance with our applicable plans and policies. To learn more about our Total Rewards program please visit: [https://rewards.okta.com/us](https://rewards.okta.com/us).
+
+The annual base salary range for this position for candidates located in California (excluding San Francisco Bay Area), Colorado, Illinois, New York, and Washington is between:
+
+$180,000—$248,000 USD
+
+**The Okta Experience**
+
+-   [Supporting Your Well-Being](http://rewards.okta.com/)
+-   [Driving Social Impact](https://www.okta.com/company/okta-for-good/)
+-   [Developing Talent and Fostering Connection + Community](https://www.okta.com/company/talent-connection-community/)
+
+We are intentional about connection. Our global community, spanning over 20 offices worldwide, is united by a drive to innovate. Your journey begins with an immersive, in-person onboarding experience designed to accelerate your impact and connect you to our mission and team from day one.
+
+Okta is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, ancestry, marital status, age, physical or mental disability, or status as a protected veteran. We also consider for employment qualified applicants with arrest and convictions records, consistent with applicable laws.
+
+If reasonable accommodation is needed to complete any part of the job application, interview process, or onboarding please [use this Form](https://docs.google.com/forms/d/1EfiEYZrIyhA2X4Fijk0R3RKYOzNoS3wtvyM4nhbZnXE/edit) to request an accommodation.
+
+Notice for New York City Applicants & Employees: Okta may use Automated Employment Decision Tools (AEDT), as defined by New York City Local Law 144, that use artificial intelligence, machine learning, or other automated processes to assist in our recruitment and hiring process. In accordance with NYC Local Law 144, if you are an applicant or employee residing in New York City, please [click here](https://talent.okta.com/new-york-city-aedt-notice.html) to view our full NYC AEDT Notice.

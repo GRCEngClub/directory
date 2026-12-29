@@ -1,5 +1,7 @@
 const fs = require("fs/promises");
 const path = require("path");
+const { decodeHTMLStrict } = require("entities");
+const TurndownService = require("turndown");
 const { greenhouseBoards: catalogGreenhouseBoards, ashbyBoards: catalogAshbyBoards, workableBoards: catalogWorkableBoards, leverBoards: catalogLeverBoards, ripplingBoards: catalogRipplingBoards, boardCompanyNames } = require("./job-board-sources");
 
 const ROOT = process.cwd();
@@ -76,7 +78,10 @@ function configuredBoards(envName, catalogBoards) {
 
 function toIsoDate(value) {
   if (!value) return new Date().toISOString().slice(0, 10);
-  const date = new Date(value);
+  // USAJOBS supplies local deadlines without an offset. Keep the calendar
+  // date on the posting regardless of the machine running the import.
+  const unzoned = typeof value === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?$/.test(value);
+  const date = new Date(unzoned ? value + "Z" : value);
   if (Number.isNaN(date.getTime())) return new Date().toISOString().slice(0, 10);
   return date.toISOString().slice(0, 10);
 }
@@ -84,7 +89,7 @@ function toIsoDate(value) {
 function addDays(value, days) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return null;
-  date.setDate(date.getDate() + days);
+  date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 }
 
@@ -104,73 +109,79 @@ function titleCaseFromSlug(value) {
     .join(" ");
 }
 
-function stripHtml(value) {
-  return String(value || "")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, "\"")
-    .replace(/&#39;/g, "'")
-    .replace(/\s+/g, " ")
-    .trim();
+// Greenhouse escapes the entire HTML fragment. Only unwrap encoded formatting
+// tags, so literal comparisons and escaped examples in ordinary text stay text.
+const HTML_TAG = /<[a-z][^>]*>/i;
+const ENCODED_FORMATTING = /&(?:amp;)?(?:lt|#60|#x3c);(?:div|section|article|p|h[1-6]|ul|ol|li|br|blockquote|table|strong|b|span|a)\b/i;
+
+function jobHtml(value) {
+  let html = String(value || "").trim();
+  for (let i = 0; i < 2 && !HTML_TAG.test(html) && ENCODED_FORMATTING.test(html); i++) {
+    html = decodeHTMLStrict(html);
+  }
+  return html;
 }
 
+function stripHtml(value) {
+  const text = jobHtml(value)
+    .replace(/<(script|style|iframe|object|template)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<!--[\s\S]*?-->|<\/?[a-z][^>]*>/gi, " ");
+  return decodeHTMLStrict(text).replace(/\s+/g, " ").trim();
+}
+
+const jobMarkdown = new TurndownService({
+  headingStyle: "atx",
+  bulletListMarker: "-"
+});
+
+// Never carry embeds, tracking images or executable links into the job page.
+jobMarkdown.addRule("discard", {
+  filter: ["script", "style", "iframe", "object", "embed", "template", "svg", "img", "noscript"],
+  replacement: () => ""
+});
+jobMarkdown.addRule("link", {
+  filter: "a",
+  replacement(content, node) {
+    const href = (node.getAttribute("href") || "").trim();
+    if (!/^(?:https?:\/\/|mailto:)/i.test(href) || !URL.canParse(href)) return content;
+    const url = new URL(href).href.replace(/[()]/g, "\\$&");
+    return content ? "[" + content + "](" + url + ")" : url;
+  }
+});
+
+// Rich-text editors often nest emphasis or split a label across adjacent
+// spans. Keep breaks and heading markers outside the Markdown delimiters.
+jobMarkdown.addRule("emphasis", {
+  filter: ["strong", "b", "em", "i"],
+  replacement(content, node) {
+    const text = content.trim();
+    const next = node.nextSibling;
+    const adjacent = next?.matches?.("b,strong,i,em");
+    const needsSpace = /^[\p{L}\p{N}]/u.test(next?.textContent || "") &&
+      (/[.!?:●]$/.test(text) || (adjacent && /[\p{L}\p{N}]$/u.test(text)));
+    const gap = needsSpace && !/\s$/.test(node.textContent) ? " " : "";
+    if (!text || adjacent || content.includes("\n\n") || node.parentNode.closest("h1,h2,h3,h4,h5,h6,b,strong,i,em")) {
+      return content + gap;
+    }
+    const marker = /^(B|STRONG)$/.test(node.nodeName) ? "**" : "_";
+    return content.replace(text, () => marker + text + marker) + gap;
+  }
+});
+
 function htmlToMarkdown(value) {
-  const headingLevels = {
-    h1: "#",
-    h2: "##",
-    h3: "###",
-    h4: "####",
-    h5: "#####",
-    h6: "######"
-  };
-
-  let html = String(value || "");
-  if (!html.trim()) return "";
-
-  html = html
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/<style[\s\S]*?<\/style>/gi, "")
-    .replace(/<a [^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_, href, text) => {
-      const label = stripHtml(text);
-      if (!label) return href;
-      return `${label} (${href})`;
-    });
-
-  Object.entries(headingLevels).forEach(([tag, marker]) => {
-    const regex = new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "gi");
-    html = html.replace(regex, (_, text) => `\n\n${marker} ${stripHtml(text)}\n\n`);
-  });
-
-  html = html
-    .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_, text) => `\n- ${stripHtml(text)}`)
-    .replace(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/gi, (_, text) => `\n> ${stripHtml(text)}\n`)
-    .replace(/<(p|div|section|article|header|footer|aside|table|tr|tbody|thead)[^>]*>([\s\S]*?)<\/\1>/gi, (_, _tag, text) => {
-      const cleaned = stripHtml(text);
-      return cleaned ? `\n\n${cleaned}\n\n` : "\n";
-    })
-    .replace(/<\/?(ul|ol)[^>]*>/gi, "\n")
-    .replace(/<(br|hr)\s*\/?>/gi, "\n")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, "\"")
-    .replace(/&#39;/g, "'")
-    // Entity decoding above can reintroduce active HTML; keep Markdown text-only.
+  const html = jobHtml(value);
+  // Plain text feeds already have useful paragraph breaks and list markers.
+  const markdown = HTML_TAG.test(html)
+    ? jobMarkdown.turndown(html)
+      // Preserve hard breaks without leaving trailing spaces in generated files.
+      .replace(/^[ \t]+$/gm, "")
+      .replace(/ {2}\n(?!\n)/g, "\\\n")
+    : decodeHTMLStrict(html).replace(/>/g, "&gt;");
+  return markdown
     .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
+    .replace(/\u00a0/g, " ")
     .replace(/\r/g, "")
-    .replace(/[ \t]+\n/g, "\n")
-    .replace(/\n{3,}/g, "\n\n");
-
-  return html
-    .split("\n")
-    .map((line) => line.trim())
-    .join("\n")
+    .replace(/[ \t]+$/gm, "")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 }
@@ -703,7 +714,6 @@ function normalizeRemoteOkJob(job) {
 }
 
 function normalizeGreenhouseJob(boardToken, job) {
-  const body = htmlToMarkdown(job.content || "");
   const summary = stripHtml(job.content || "");
   const text = [job.title, summary, job.location && job.location.name, boardToken].join(" ");
   if (!looksRelevant(job.title, text)) return null;
@@ -726,13 +736,12 @@ function normalizeGreenhouseJob(boardToken, job) {
     work_modes: /remote/i.test(summary + " " + ((job.location && job.location.name) || "")) ? ["Remote"] : ["Hybrid / On-site"],
     job_types: ["Full-time"],
     summary,
-    body: body
+    body: htmlToMarkdown(job.content || "")
   });
 }
 
 function normalizeAshbyJob(boardName, job) {
   const rawDescription = job.descriptionHtml || job.descriptionPlain || "";
-  const description = htmlToMarkdown(rawDescription);
   const summary = stripHtml(rawDescription);
   const text = [job.title, job.jobTitle, job.location, summary, boardName].join(" ");
   if (!looksRelevant(job.title || job.jobTitle, text)) return null;
@@ -759,7 +768,7 @@ function normalizeAshbyJob(boardName, job) {
     job_types: [normalizeJobType(job.employmentType)],
     compensation: job.compensation && job.compensation.summary ? job.compensation.summary : "",
     summary,
-    body: description
+    body: htmlToMarkdown(rawDescription)
   });
 }
 
@@ -1163,7 +1172,6 @@ async function importAshby() {
 }
 
 function normalizeWorkableJob(boardSlug, job) {
-  const body = htmlToMarkdown(job.description || "");
   const summary = stripHtml(job.description || "");
   const locationParts = [job.city, job.state, job.country].filter(Boolean);
   const location = locationParts.join(", ") || "Remote";
@@ -1188,7 +1196,7 @@ function normalizeWorkableJob(boardSlug, job) {
     work_modes: job.telecommuting ? ["Remote"] : /remote/i.test(location + " " + summary) ? ["Remote"] : ["Hybrid / On-site"],
     job_types: [normalizeJobType(job.employment_type)],
     summary,
-    body
+    body: htmlToMarkdown(job.description || "")
   });
 }
 
@@ -1223,7 +1231,6 @@ function normalizeLeverJob(boardSlug, job) {
   }
   bodyParts.push(job.additional || "");
   const rawHtml = bodyParts.join("\n");
-  const body = htmlToMarkdown(rawHtml);
   const summary = stripHtml(rawHtml);
   const location = (job.categories && job.categories.location) || job.country || "Remote";
   const text = [job.text, boardSlug, location, summary].join(" ");
@@ -1254,7 +1261,7 @@ function normalizeLeverJob(boardSlug, job) {
     job_types: [normalizeJobType((job.categories && job.categories.commitment) || "")],
     compensation,
     summary,
-    body
+    body: htmlToMarkdown(rawHtml)
   });
 }
 
@@ -1302,7 +1309,6 @@ function normalizeRipplingJob(boardSlug, detail) {
     }
   }
   const rawHtml = descParts.join("\n");
-  const body = htmlToMarkdown(rawHtml);
   const summary = stripHtml(rawHtml);
 
   const location = Array.isArray(detail.workLocations) && detail.workLocations.length
@@ -1343,7 +1349,7 @@ function normalizeRipplingJob(boardSlug, detail) {
     job_types: [normalizeJobType(empType)],
     compensation,
     summary,
-    body
+    body: htmlToMarkdown(rawHtml)
   });
 }
 
@@ -1655,7 +1661,6 @@ function normalizeUsaJob(item, options) {
     || seriesCodes.some(function(code) { return /\b2210\b/.test(String(code)); });
   const location = usajobsLocation(descriptor);
   const rawBody = usajobsBody(descriptor);
-  const body = htmlToMarkdown(rawBody);
   const summary = stripHtml(rawBody);
   const seriesNote = in2210 ? "2210" : seriesCodes.join(" ");
   const text = [title, seriesNote, location, summary].join(" ");
@@ -1692,7 +1697,7 @@ function normalizeUsaJob(item, options) {
     job_types: [normalizeJobType(schedule)],
     compensation: usajobsCompensation(descriptor),
     summary: summary,
-    body: body
+    body: htmlToMarkdown(rawBody)
   });
 }
 
