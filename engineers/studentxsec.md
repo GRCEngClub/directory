@@ -14,8 +14,8 @@ title: "Cloud & Infrastructure Engineering | Security & Automation | U.S. Navy V
 location: "Greater Houston Area, TX, USA"
 linkedin: "https://www.linkedin.com/in/chrischarles-tech"
 frameworks:
-  - "NIST SP 800-53"
   - "SOC 2"
+  - "NIST SP 800-53"
 languages:
   - "Bash"
   - "Python"
@@ -40,6 +40,9 @@ certifications:
   - "CGE-Foundations"
   - "Google Cybersecurity Professional Certificate"
   - "Lean Six Sigma Green Belt (LSSGB)"
+hire_now:
+  role: "Junior / Associate Cloud Infrastructure Engineer, DevOps Engineer or GRC Engineer"
+  where: "Greater Houston Area (On-site / Hybrid), Remote US, Austin, Dallas, San Antonio"
 projects:
   - name: "AWS Continuous Control Monitoring"
     url: "https://github.com/StudentXSec/job-driven-engineering/tree/main/aws-continuous-control-monitoring"
